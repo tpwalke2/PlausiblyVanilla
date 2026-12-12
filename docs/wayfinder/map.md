@@ -25,6 +25,7 @@ Three artifacts, then stop (no implementation):
 
 ## Decisions so far
 
+- [26.x game-test setup facts](tickets/14-game-test-setup-26x.md): `fabric-gametest-api-v1` + Loom 1.19 `configureTests`; `check` runs `runGameTest`, so `build` covers server game tests headless; ArchUnit 1.5.1 OK on Java 25. See `docs/research/game-test-setup-26x.md`.
 - [Feature map core](tickets/13-feature-map-core.md): `docs/feature-map.md`: F0-F7 build order, locked 9-ingredient machine recipes, Breaker Head / Placer Arm, zero-mixin target, per-feature code-over-data exceptions.
 
 - [Architecture Charter: mod organization paradigm](tickets/12-architecture-charter.md): Portable rules in `docs/architecture-charter.md`: core/content/fabric layers (ArchUnit-enforced), thin mixins, datapack-first, reloadable tuning, generic loot injection, three test tiers (server game tests in CI).
