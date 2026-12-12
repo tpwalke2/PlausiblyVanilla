@@ -34,6 +34,10 @@
 
 **Ghost grid**: The Item Press's stored 3x3 pattern of non-consumed items that fixes the recipe it crafts.
 
+**Breaker Head**: Tool item of the Block Breaker. Tiers follow vanilla tools; its tier gates which blocks the Breaker can harvest.
+
+**Placer Arm**: Tool item of the Block Placer. Tiers follow vanilla tools; tier sets speed only.
+
 **Silverfish Scale**: The mod's one Completion item; dropped by silverfish killed by a player, brewed into Haste.
 
 **Mob Farm**: Placeable Machine that spawns real mobs like a vanilla spawner, running on Blaze Power. Mob type comes from its Spawner Heart.

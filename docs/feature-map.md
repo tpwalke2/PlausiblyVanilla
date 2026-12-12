@@ -1,0 +1,99 @@
+# Feature Map
+
+Build-ready scope per feature. Vocabulary in `GLOSSARY.md`; rules in `docs/charter.md` (design) and `docs/architecture-charter.md` (code). Balance numbers deferred to build; all tuning data-driven.
+
+## Build order
+
+F0 → F1 → F2 → F3 → F4 → F5 → F6 → F7
+
+| Feature | Depends on |
+|---------|-----------|
+| F0 Foundation | research: 26.x game-test setup |
+| F1 Blaze Power | F0 |
+| F2 Ore Grinder | F1 |
+| F3 Fuel Efficiency | F1, at least one tool item (F2) |
+| F4 Item Press | F1 |
+| F5 Block Breaker + Block Placer | F1 |
+| F6 Mob Farm + Spawner Heart | F1, F5 |
+| F7 Silverfish Scale + Haste | F0 only; order free |
+
+F3's tag (`#plausiblyvanilla:enchantable/fuel_efficiency`) grows as F4, F5 tool items land.
+
+## Machine recipes (draft)
+
+All 9 ingredients, all include one Blaze Power Core. Ingredient sets locked; layouts chosen at build. Shipped as datapack JSON, tunable.
+
+| Machine | Ingredients |
+|---------|-------------|
+| Ore Grinder | Core, grindstone, 3 iron ingots, 4 cobblestone |
+| Item Press | Core, crafter, piston, 2 iron ingots, 4 cobblestone |
+| Block Breaker | Core, piston, 3 iron ingots, 4 cobblestone |
+| Block Placer | Core, dropper, piston, 2 iron ingots, 4 cobblestone |
+| Mob Farm | Core, 4 iron bars, 2 blaze rods, 2 nether bricks |
+
+Tool item recipes follow closed tickets (tier ladder, ring upgrades). Blaze Power Core recipe: default per Blaze Power model ticket.
+
+## Mixin policy
+
+Target: zero mixins. Reasons:
+- **Version churn**: Minecraft ships often; mixins break when internals move, events and registries stay stable.
+- **Modpack friendliness**: mixins are the main cross-mod conflict source.
+- **Portability**: `core`/`content` stay loader-neutral; each mixin is extra port work.
+
+Any mixin MUST be listed under its feature as a justified exception. Currently none.
+
+## Features
+
+### F0 Foundation
+
+- Scope: Gradle scaffold, `gradle.properties` versions, three layers, ArchUnit layer test, reloadable tuning listener, catch-log-continue wrapper, generic loot injection (`<modid>:inject/<ns>/<path>`), config with schema version, all CI (GitHub Actions `build`: JUnit, ArchUnit, JSON-load check, server game tests).
+- Hooks: reload listener, loot-table modify event. Mixins: none.
+- Code over data: tuning listener and codec, loot-injection loop (data cannot express either).
+- Prerequisite: research ticket on 26.x game-test setup.
+
+### F1 Blaze Power
+
+- Scope: Blaze Power Core item, shared machine base (20 units per powder, Reserve cap 20, spend at start, lost on break), fuel slot, furnace-style hopper sides, vanilla comparator.
+- Hooks: registration loop, block entity ticker. Mixins: none.
+- Code over data: machine base block entity, Reserve logic, `WorldlyContainer` sides.
+
+### F2 Ore Grinder
+
+- Scope: block, Grinding gear set (vanilla tier ladder, netherite hard gate, ring upgrades, Mending allowed), one-step doubling (Silk Touch ore block → raw ore chunks, gear Fortune applied), blaze rod 2–4 by tier, ×0.8 speed, no-loop rule.
+- Hooks: none beyond F1. Mixins: none.
+- Code over data: loot-table recipe type + serializer (Fortune via synthetic `TOOL`), no-loop enforcement. Tier gates and item list are data.
+
+### F3 Fuel Efficiency
+
+- Scope: enchantment (weight 2, all tool items via tag), loot (II max) in mineshaft, nether fortress, fishing treasure; librarian I–III vanilla pricing; no exclusivity.
+- Hooks: generic loot injection only. Mixins: none.
+- Code over data: custom enchantment-effect component reducing fuel surcharge (never the 1-unit baseline). Enchantment, tag, trades, loot injection are data.
+
+### F4 Item Press
+
+- Scope: block, Printing Platen (tier gates recipes via tag), 3x3 ghost grid stored in block, recipe-book fill, exact-item matching, fuel 1 + 1 per 3 ingredients, hopper-fed, no redstone clock.
+- Hooks: possible client-side recipe-book fill hook. To confirm at build; any mixin becomes a justified exception.
+- Code over data: ghost-grid storage, exact matching, fill handling, crafting cycle.
+
+### F5 Block Breaker + Block Placer
+
+- Scope: both Machines, config cycle paused by redstone, loop-exempt, no output buffer. Breaker Head (tier-gated; Fortune, Silk Touch, Efficiency, Unbreaking, Mending, Fuel Efficiency; fuel 1 + surcharge, spawner 20). Placer Arm (tier = speed only). Breaker destroying a spawner drops a Spawner Heart.
+- Spawner Heart drop: loot table using `copy_components` from the block entity, conditioned on Breaker Head as synthetic tool. If `copy_components` cannot carry the mob type, becomes a named code exception.
+- Hooks: none expected. Mixins: none.
+- Code over data: breaking and placing logic (loot context with synthetic tool).
+
+### F6 Mob Farm + Spawner Heart
+
+- Scope: placeable Blaze-Powered spawner, real mobs, vanilla defaults, config, active within 128 blocks, non-persistent mobs. Spawner Heart: one item with mob-type, enchantable (Efficiency, Fuel Efficiency), no durability. Cycle cost 1 + extras. Breaker needs diamond+, fixed 20 units.
+- Hooks: none expected; use public spawner API. Mixin only if proven necessary, as a justified exception.
+- Code over data: spawn logic, Heart-to-block mob-type transfer.
+
+### F7 Silverfish Scale + Haste potions
+
+- Scope: player-kill-only 15% scale drop (+5% per Looting). Awkward + scale = Haste (3:00 / 8:00 / II 1:30, vanilla splash/lingering scaling). Fermented spider eye on Haste = Mining Fatigue (1:30 / 4:00, no tier II). One advancement hook, no machine interaction.
+- Hooks: none. Mixins: none.
+- Code over data: Haste and Mining Fatigue potion registration (no vanilla potion exists). Loot, brewing, advancement are data.
+
+## Testing per feature
+
+JUnit 5 for `core` logic. Server game test: one happy path per machine, one per non-trivial rule. Client game tests not required.

@@ -25,6 +25,8 @@ Three artifacts, then stop (no implementation):
 
 ## Decisions so far
 
+- [Feature map core](tickets/13-feature-map-core.md): `docs/feature-map.md`: F0-F7 build order, locked 9-ingredient machine recipes, Breaker Head / Placer Arm, zero-mixin target, per-feature code-over-data exceptions.
+
 - [Architecture Charter: mod organization paradigm](tickets/12-architecture-charter.md): Portable rules in `docs/architecture-charter.md`: core/content/fabric layers (ArchUnit-enforced), thin mixins, datapack-first, reloadable tuning, generic loot injection, three test tiers (server game tests in CI).
 
 - [Fuel Efficiency sources](tickets/10-fuel-efficiency-sources.md): Enchanting table (weight 2, all tool items via `#plausiblyvanilla:enchantable/fuel_efficiency`), loot (II max) in mineshaft/nether fortress/fishing treasure only, librarian I-III vanilla pricing, no exclusivity, datapack-only tuning.
@@ -40,12 +42,9 @@ Three artifacts, then stop (no implementation):
 
 ## Not yet specified
 
-- Applying the Architecture Charter to this mod's features: feature map MUST list each adapter hook/mixin and each code-over-data exception with reason. Needs 26.x game-test setup facts (platform research only covers 1.21.11 docs).
 - Advancement tree (progression guided by advancements, not docs).
 - Mod-awareness of other mods (standalone MUST, optional integration MAY): shape unknown.
 - Texture/asset guidelines detail (vanilla-like defaults, enchanted overlay, animated fronts).
-- Machine recipes (Mob Farm, Item Press, Ore Grinder, Block Placer/Breaker): deliberately not locked; decide in feature map.
-- Names for Breaker and Placer tool items (working: Breaker Head, Mason's Trowel).
 - Release slicing / versioning of the mod.
 
 ## Out of scope
