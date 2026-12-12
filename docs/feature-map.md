@@ -46,7 +46,7 @@ Any mixin MUST be listed under its feature as a justified exception. Currently n
 
 ### F0 Foundation
 
-- Scope: Gradle scaffold, `gradle.properties` versions, three layers, ArchUnit layer test, reloadable tuning listener, catch-log-continue wrapper, generic loot injection (`<modid>:inject/<ns>/<path>`), config with schema version, all CI (GitHub Actions `build`: JUnit, ArchUnit, JSON-load check, server game tests).
+- Scope: Gradle scaffold, `gradle.properties` versions, three layers, ArchUnit layer test, reloadable tuning listener, catch-log-continue wrapper, generic loot injection (`<modid>:inject/<ns>/<path>`), config with schema version, all CI (GitHub Actions `build`: JUnit, ArchUnit, JSON-load check, server game tests). Plus manual Modrinth publish workflow (`publish.yml`, `modrinth-publish` environment, Minotaur, channels by ref) per Architecture Charter "Releases and versioning".
 - Hooks: reload listener, loot-table modify event. Mixins: none.
 - Code over data: tuning listener and codec, loot-injection loop (data cannot express either).
 - Prerequisite: research ticket on 26.x game-test setup.
@@ -93,6 +93,13 @@ Any mixin MUST be listed under its feature as a justified exception. Currently n
 - Scope: player-kill-only 15% scale drop (+5% per Looting). Awkward + scale = Haste (3:00 / 8:00 / II 1:30, vanilla splash/lingering scaling). Fermented spider eye on Haste = Mining Fatigue (1:30 / 4:00, no tier II). One advancement hook, no machine interaction.
 - Hooks: none. Mixins: none.
 - Code over data: Haste and Mining Fatigue potion registration (no vanilla potion exists). Loot, brewing, advancement are data.
+
+## Advancements
+
+All datapack JSON, vanilla criteria only, no new root tab (hang off vanilla tabs; parents chosen at build). About 10: one obtain/place per feature F1-F7, plus first-tool-upgrade for Ore Grinder, Block Breaker, Block Placer.
+- Blaze rod obtained unlocks Core recipe + "Blaze Power" advancement. Core obtained unlocks all Machine recipes. Machine obtained unlocks its tool item recipes.
+- All visible; Spawner Heart hidden until a Block Breaker first destroys a spawner.
+- Custom criterion only as a named exception (none planned). Detail: `docs/wayfinder/tickets/16-advancement-tree.md`.
 
 ## Testing per feature
 

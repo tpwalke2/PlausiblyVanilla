@@ -56,6 +56,14 @@ Three top-level packages under the mod root, dependencies one-way: `fabric` → 
 - Client game tests MUST NOT be required. Reason: extra CI setup and known flakiness.
 - No coverage number is mandated.
 
+## Releases and versioning
+
+- `mod_version` MUST be plain semver (`1.0.0`). Published versions MUST carry the Minecraft version as build metadata: release `1.0.0+26.4`, beta `1.0.0-beta.<run>+26.4`, alpha `1.0.0-alpha.<run>+26.4`. `<run>` is the CI run number.
+- Channels MUST derive from the ref: `main` → alpha, `releases/**` → beta, tag → release. The ref guard MUST reject any other branch.
+- Publishing MUST be a separate, manual (`workflow_dispatch`), environment-gated workflow. It MUST NOT run automatically. `build` CI stays separate.
+- Only the pinned Minecraft drop MUST be supported. Port forward; MUST NOT backport.
+- Compatibility promise starts at the first beta: registry IDs frozen (rename needs migration), config schema migrates forward, datapack tuning paths stable. Alphas carry no promise. Beta breaking changes MUST be in the changelog. After 1.0, breaking changes MUST bump major.
+
 ## Repo
 
 - MUST contain `AGENTS.md`, root `GLOSSARY.md`, and `docs/adr/` (ADRs only for hard-to-reverse, surprising trade-offs).

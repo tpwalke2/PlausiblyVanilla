@@ -25,6 +25,8 @@ Three artifacts, then stop (no implementation):
 
 ## Decisions so far
 
+- [Advancement tree](tickets/16-advancement-tree.md): No new tab, vanilla-tab hooks; ~10 advancements (one per feature + tool-upgrade for tiered ones); blaze rod unlocks Core recipe, Core unlocks Machine recipes; all visible except hidden Spawner Heart; datapack-only, vanilla criteria.
+- [Release slicing and versioning](tickets/15-release-slicing-and-versioning.md): No 0.x slices; 1.0 after F0-F7. Alpha (`main`) / beta (`releases/**`) / release (tag) via manual Modrinth pipeline in F0. Semver + `+26.4` metadata, pinned-drop support, compat promise from first beta. Rules in `docs/architecture-charter.md`.
 - [26.x game-test setup facts](tickets/14-game-test-setup-26x.md): `fabric-gametest-api-v1` + Loom 1.19 `configureTests`; `check` runs `runGameTest`, so `build` covers server game tests headless; ArchUnit 1.5.1 OK on Java 25. See `docs/research/game-test-setup-26x.md`.
 - [Feature map core](tickets/13-feature-map-core.md): `docs/feature-map.md`: F0-F7 build order, locked 9-ingredient machine recipes, Breaker Head / Placer Arm, zero-mixin target, per-feature code-over-data exceptions.
 
@@ -43,10 +45,8 @@ Three artifacts, then stop (no implementation):
 
 ## Not yet specified
 
-- Advancement tree (progression guided by advancements, not docs).
 - Mod-awareness of other mods (standalone MUST, optional integration MAY): shape unknown.
 - Texture/asset guidelines detail (vanilla-like defaults, enchanted overlay, animated fronts).
-- Release slicing / versioning of the mod.
 
 ## Out of scope
 

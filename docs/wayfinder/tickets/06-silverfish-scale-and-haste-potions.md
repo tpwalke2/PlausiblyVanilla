@@ -1,7 +1,7 @@
 ---
 title: Silverfish scale and Haste potions
 label: wayfinder:grilling
-status: resolved
+status: closed
 blocked-by: []
 assignee: Tom
 ---
