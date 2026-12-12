@@ -25,6 +25,7 @@ Three artifacts, then stop (no implementation):
 
 ## Decisions so far
 
+- [Texture and asset guidelines](tickets/17-texture-and-asset-guidelines.md): Vanilla-reuse placeholders tracked in a manifest (1.0 ships none); shared machine base + front-face icon, lit/unlit variants; tier-recolored tool heads; vanilla glint only; tinted Spawner Heart; vanilla GUIs; vanilla-shaped asset paths. Rules in `docs/charter.md` "Assets".
 - [Advancement tree](tickets/16-advancement-tree.md): No new tab, vanilla-tab hooks; ~10 advancements (one per feature + tool-upgrade for tiered ones); blaze rod unlocks Core recipe, Core unlocks Machine recipes; all visible except hidden Spawner Heart; datapack-only, vanilla criteria.
 - [Release slicing and versioning](tickets/15-release-slicing-and-versioning.md): No 0.x slices; 1.0 after F0-F7. Alpha (`main`) / beta (`releases/**`) / release (tag) via manual Modrinth pipeline in F0. Semver + `+26.4` metadata, pinned-drop support, compat promise from first beta. Rules in `docs/architecture-charter.md`.
 - [26.x game-test setup facts](tickets/14-game-test-setup-26x.md): `fabric-gametest-api-v1` + Loom 1.19 `configureTests`; `check` runs `runGameTest`, so `build` covers server game tests headless; ArchUnit 1.5.1 OK on Java 25. See `docs/research/game-test-setup-26x.md`.
@@ -45,12 +46,11 @@ Three artifacts, then stop (no implementation):
 
 ## Not yet specified
 
-- Mod-awareness of other mods (standalone MUST, optional integration MAY): shape unknown.
-- Texture/asset guidelines detail (vanilla-like defaults, enchanted overlay, animated fronts).
 
 ## Out of scope
 
 - Implementation, final balance numbers, texture creation.
+- Larger-scale mod awareness beyond data-only (convention tags, optional datapack recipes; see [Design Charter](tickets/02-design-charter-ethos-and-inclusion-test.md)): not needed now. Grill in depth if requested.
 - [Smeltery / Crucible](tickets/11-smeltery-brewery-silicon-inclusion.md): out. Fluid/molten metal alien to vanilla (fails 1); furnace already covers ground ore → ingot.
 - [Brewery / Brewer / Kettle](tickets/11-smeltery-brewery-silicon-inclusion.md): separate mod. Brewing stand already hopper-automatable (fails 2, 4).
 - [Silicon](tickets/11-smeltery-brewery-silicon-inclusion.md): out. Implies circuits/electronics (fails 1); no consumer.
