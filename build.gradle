@@ -33,7 +33,8 @@ fabricApi {
 
 dependencies {
     // Fabric API is pulled per module so the list shows exactly which hooks the mod touches.
-    // Main code touches none yet; the game-test module serves the gametest source set.
+    // resource-loader: reloadable tuning listener. The game-test module serves the gametest source set.
+    implementation fabricApi.module("fabric-resource-loader-v1", project.fabric_api_version)
     gametestImplementation fabricApi.module("fabric-gametest-api-v1", project.fabric_api_version)
 }
 

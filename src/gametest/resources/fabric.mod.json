@@ -5,7 +5,10 @@
   "name": "${mod_name} game tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["io.github.tpwalke2.plausiblyvanilla.gametest.SmokeGameTest"]
+    "fabric-gametest": [
+      "io.github.tpwalke2.plausiblyvanilla.gametest.SmokeGameTest",
+      "io.github.tpwalke2.plausiblyvanilla.gametest.TuningReloadGameTest"
+    ]
   },
   "depends": {
     "${mod_id}": "*"
