@@ -1,0 +1,31 @@
+package io.github.tpwalke2.plausiblyvanilla.fabric;
+
+import io.github.tpwalke2.plausiblyvanilla.content.ContentCatalog;
+import io.github.tpwalke2.plausiblyvanilla.content.Declaration;
+import io.github.tpwalke2.plausiblyvanilla.core.ModInfo;
+import java.util.List;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+
+/** Loops over content declarations and registers them. Any failure aborts startup. */
+final class ContentRegistrar {
+    private ContentRegistrar() {}
+
+    static void registerAll() {
+        register(BuiltInRegistries.BLOCK, ContentCatalog.blocks());
+        register(BuiltInRegistries.ITEM, ContentCatalog.items());
+    }
+
+    private static <T> void register(Registry<T> registry, List<Declaration<T>> declarations) {
+        for (Declaration<T> declaration : declarations) {
+            Identifier id = Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, declaration.path());
+            try {
+                Registry.register(registry, id, declaration.factory().apply(id));
+            } catch (RuntimeException e) {
+                // Fail fast: a half-loaded mod is worse than a crash at boot.
+                throw new IllegalStateException("Failed to register " + id + " in " + registry.key(), e);
+            }
+        }
+    }
+}
