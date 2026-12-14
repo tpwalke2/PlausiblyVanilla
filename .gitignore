@@ -28,3 +28,10 @@ replay_pid*
 
 .scratch/
 .claude/settings.local.json
+
+# Gradle / Fabric Loom
+.gradle/
+build/
+run/
+logs/
+!gradle/wrapper/gradle-wrapper.jar
