@@ -1,0 +1,6 @@
+{
+  "type": "plausiblyvanilla:grinding",
+  "ingredient": ["minecraft:redstone_ore", "minecraft:deepslate_redstone_ore"],
+  "min_tier": "iron",
+  "loot_table": "plausiblyvanilla:grinding/redstone"
+}

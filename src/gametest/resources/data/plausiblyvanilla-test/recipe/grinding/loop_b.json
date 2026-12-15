@@ -1,0 +1,6 @@
+{
+  "type": "plausiblyvanilla:grinding",
+  "ingredient": "minecraft:dandelion",
+  "min_tier": "wood",
+  "loot_table": "plausiblyvanilla-test:grinding/loop_b"
+}

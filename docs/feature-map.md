@@ -62,8 +62,12 @@ Any mixin MUST be listed under its feature as a justified exception. Currently n
 ### F2 Ore Grinder
 
 - Scope: block, Grinding gear set (vanilla tier ladder, netherite hard gate, ring upgrades, Mending allowed), one-step doubling (Silk Touch ore block → raw ore chunks, gear Fortune applied), blaze rod 2–4 by tier, ×0.8 speed, no-loop rule.
-- Hooks: none beyond F1. Mixins: none.
+- Hooks: none beyond F1 (see Built, below). Mixins: none.
 - Code over data: loot-table recipe type + serializer (Fortune via synthetic `TOOL`), no-loop enforcement. Tier gates and item list are data.
+- Built (ticket 07): `content/grinder` (`OreGrinder` declarations, block, block entity on the F1 base, menu, client screen, `GrindingRecipe` type + serializer `plausiblyvanilla:grinding`, `GrindingRecipes` index, `GrindingLoot`), `core/grinding` (`NoLoop`, `LootOutputs`, `GrindingTiming`, `OreGrinderTuning`). Slots: 1 input, fuel, 1 output, 1 gear (gear slot not hopper-reachable). Recipe JSON: `ingredient` (item, list or tag), `min_tier`, `loot_table`. Gear tier read from the cumulative `#plausiblyvanilla:grinding_gear/tier_<id>` tags; among matching recipes the one with the highest `min_tier` the gear meets wins (this is how blaze rods pay 2 / 2-3 / 3 / 3-4 powder by tier). Shipped: 10 ore recipes (coal, copper, iron, gold, redstone, lapis, diamond, emerald, nether gold, nether quartz; normal + deepslate in one recipe) and 4 blaze rod recipes, each with a mod-owned `type: minecraft:block` table under `loot_table/grinding/`. Fortune is the gear's level on a fresh synthetic tool stack (no Silk Touch, per `docs/research/fortune-synthetic-tool.md`). 1 gear durability per Operation (vanilla Unbreaking).
+- Tuning: `.../tuning/ore_grinder.json`: `base_ticks` (300), `time_multiplier` (0.8), `fuel_cost` (1). Duration = `base_ticks x time_multiplier / vanilla tool mining speed of the gear tier`. Not built yet: Efficiency speed-up and the fuel surcharge per Fortune/Efficiency level (surcharge arrives with F3, Fuel Efficiency).
+- Recipe validation: built once per data reload. A recipe whose loot table does not exist, or that sits on a loop (output reaches its own input directly or through other recipes; outputs come from the table's authored JSON via `LootOutputs`), is disabled with an error log.
+- Hooks: client entrypoint (`PlausiblyVanillaClient`) binds the menu to its screen in `BuiltInClientRegistries.MENU_SCREEN`; class tweaker `plausiblyvanilla.classtweaker` opens `MenuType`'s private constructor (menu types have no public factory in 26.4); `fabric-registry-sync-v0` is a required module because blocks cannot register on the client without it. Mixins: none.
 
 ### F3 Fuel Efficiency
 

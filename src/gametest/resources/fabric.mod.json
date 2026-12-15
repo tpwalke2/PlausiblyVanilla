@@ -10,7 +10,9 @@
       "io.github.tpwalke2.plausiblyvanilla.gametest.TuningReloadGameTest",
       "io.github.tpwalke2.plausiblyvanilla.gametest.LootInjectionGameTest",
       "io.github.tpwalke2.plausiblyvanilla.gametest.MachineBaseGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.BlazePowerCoreGameTest"
+      "io.github.tpwalke2.plausiblyvanilla.gametest.BlazePowerCoreGameTest",
+      "io.github.tpwalke2.plausiblyvanilla.gametest.GrindingGearGameTest",
+      "io.github.tpwalke2.plausiblyvanilla.gametest.OreGrinderGameTest"
     ],
     "main": [
       "io.github.tpwalke2.plausiblyvanilla.gametest.fixture.FixtureMachine"

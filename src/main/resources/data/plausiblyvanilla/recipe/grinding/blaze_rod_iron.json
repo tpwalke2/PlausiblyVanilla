@@ -1,0 +1,6 @@
+{
+  "type": "plausiblyvanilla:grinding",
+  "ingredient": "minecraft:blaze_rod",
+  "min_tier": "iron",
+  "loot_table": "plausiblyvanilla:grinding/blaze_rod_iron"
+}

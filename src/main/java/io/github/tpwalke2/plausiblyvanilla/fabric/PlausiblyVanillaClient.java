@@ -1,0 +1,22 @@
+package io.github.tpwalke2.plausiblyvanilla.fabric;
+
+import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinder;
+import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinderMenu;
+import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinderScreen;
+import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+
+/** Fabric client entrypoint: binds each menu type to its screen. A failure stops the client at boot. */
+public final class PlausiblyVanillaClient implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        // Vanilla keeps screens in a registry keyed by menu type id (MenuScreens.register is private).
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN,
+                ResourceKey.create(ClientRegistries.MENU_SCREEN, OreGrinder.id()),
+                (MenuScreens.ScreenConstructor<OreGrinderMenu, OreGrinderScreen>) OreGrinderScreen::new);
+    }
+}
