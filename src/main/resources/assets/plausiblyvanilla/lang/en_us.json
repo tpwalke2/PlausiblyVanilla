@@ -1,3 +1,9 @@
 {
-  "item.plausiblyvanilla.blaze_power_core": "Blaze Power Core"
+  "item.plausiblyvanilla.blaze_power_core": "Blaze Power Core",
+  "item.plausiblyvanilla.grinding_gear_wood": "Wooden Grinding Gear",
+  "item.plausiblyvanilla.grinding_gear_stone": "Stone Grinding Gear",
+  "item.plausiblyvanilla.grinding_gear_gold": "Golden Grinding Gear",
+  "item.plausiblyvanilla.grinding_gear_iron": "Iron Grinding Gear",
+  "item.plausiblyvanilla.grinding_gear_diamond": "Diamond Grinding Gear",
+  "item.plausiblyvanilla.grinding_gear_netherite": "Netherite Grinding Gear"
 }

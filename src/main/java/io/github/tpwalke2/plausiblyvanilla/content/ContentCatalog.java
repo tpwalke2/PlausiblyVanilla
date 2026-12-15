@@ -1,6 +1,8 @@
 package io.github.tpwalke2.plausiblyvanilla.content;
 
 import io.github.tpwalke2.plausiblyvanilla.content.blazepower.BlazePowerItems;
+import io.github.tpwalke2.plausiblyvanilla.content.gear.GrindingGearItems;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -17,6 +19,9 @@ public final class ContentCatalog {
     }
 
     public static List<Declaration<Item>> items() {
-        return List.of(BlazePowerItems.BLAZE_POWER_CORE);
+        List<Declaration<Item>> items = new ArrayList<>();
+        items.add(BlazePowerItems.BLAZE_POWER_CORE);
+        items.addAll(GrindingGearItems.ALL);
+        return List.copyOf(items);
     }
 }
