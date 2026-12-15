@@ -22,7 +22,9 @@
 
 **Fuel unit**: Smallest measure of Blaze Power. One Blaze Powder provides 20; each operation costs at least 1.
 
-**Reserve**: A machine's stored fuel units (cap 20), refilled from its fuel slot. Lost when the machine is broken.
+**Reserve**: A machine's stored fuel units (cap from tuning, default 20), refilled from its fuel slot one fuel item at a time, only when empty. Lowering the cap never takes stored units away. Lost when the machine is broken.
+
+**Operation**: One unit of a Machine's work, with a fuel cost (at least 1) and a duration. Cost is spent whole at start and may span several fuel items: an Operation starts only when the Reserve plus the fuel slot cover it. Inputs are consumed on completion; if the work changes or becomes impossible mid-way, it aborts with no refund.
 
 **Fuel Efficiency**: Enchantment on a machine's tool item that reduces the operation's fuel surcharge; never the 1-unit baseline.
 

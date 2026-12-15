@@ -8,6 +8,6 @@ class ModInfoTest {
     @Test
     void loggersAreNamedFromModId() {
         assertEquals("plausiblyvanilla", ModInfo.logger().getName());
-        assertEquals("plausiblyvanilla/config", ModInfo.logger("config").getName());
+        assertEquals("plausiblyvanilla/config", ModInfo.logger(ModInfo.LOG_CONFIG).getName());
     }
 }

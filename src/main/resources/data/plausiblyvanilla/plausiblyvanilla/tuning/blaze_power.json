@@ -1,0 +1,6 @@
+{
+  "reserve_cap": 20,
+  "fuel_units": {
+    "minecraft:blaze_powder": 20
+  }
+}

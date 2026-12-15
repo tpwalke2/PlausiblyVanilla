@@ -8,7 +8,12 @@
     "fabric-gametest": [
       "io.github.tpwalke2.plausiblyvanilla.gametest.SmokeGameTest",
       "io.github.tpwalke2.plausiblyvanilla.gametest.TuningReloadGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.LootInjectionGameTest"
+      "io.github.tpwalke2.plausiblyvanilla.gametest.LootInjectionGameTest",
+      "io.github.tpwalke2.plausiblyvanilla.gametest.MachineBaseGameTest",
+      "io.github.tpwalke2.plausiblyvanilla.gametest.BlazePowerCoreGameTest"
+    ],
+    "main": [
+      "io.github.tpwalke2.plausiblyvanilla.gametest.fixture.FixtureMachine"
     ]
   },
   "depends": {

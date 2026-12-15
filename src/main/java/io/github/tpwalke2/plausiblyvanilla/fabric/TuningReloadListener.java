@@ -24,7 +24,7 @@ import org.slf4j.Logger;
 final class TuningReloadListener extends SimpleReloadListener<TuningSet> {
     static final String DIRECTORY = ModInfo.MOD_ID + "/tuning";
     private static final String SUFFIX = ".json";
-    private static final Logger LOG = ModInfo.logger("tuning");
+    private static final Logger LOG = ModInfo.logger(ModInfo.LOG_TUNING);
 
     static void register() {
         Identifier id = Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, "tuning");

@@ -18,7 +18,7 @@ public final class PlausiblyVanillaMod implements ModInitializer {
     @Override
     public void onInitialize() {
         // ConfigLoader never throws: bad files fall back to defaults with a log line.
-        config = new ConfigLoader(FabricLoader.getInstance().getConfigDir(), ModInfo.logger("config")).load();
+        config = new ConfigLoader(FabricLoader.getInstance().getConfigDir(), ModInfo.logger(ModInfo.LOG_CONFIG)).load();
         ContentRegistrar.registerAll();
         TuningReloadListener.register();
         LootInjection.register();
