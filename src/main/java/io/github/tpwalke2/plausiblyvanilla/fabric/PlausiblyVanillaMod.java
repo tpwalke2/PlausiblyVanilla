@@ -21,6 +21,7 @@ public final class PlausiblyVanillaMod implements ModInitializer {
         config = new ConfigLoader(FabricLoader.getInstance().getConfigDir(), ModInfo.logger("config")).load();
         ContentRegistrar.registerAll();
         TuningReloadListener.register();
+        LootInjection.register();
         ModInfo.logger().info("Loaded {}", ModInfo.MOD_ID);
     }
 }
