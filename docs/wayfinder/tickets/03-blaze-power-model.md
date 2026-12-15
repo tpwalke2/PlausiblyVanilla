@@ -25,3 +25,17 @@ Common rules for every machine (per-machine numbers stay in machine tickets):
 - **Blaze Power Core**: crafting-table recipe, datapack-configurable, vanilla ingredients only. Starting default: Blaze Rod center, 4 Blaze Powder cardinal, 4 Iron Nuggets corners, yields 1 Core. Hard ingredient in every machine recipe. Retune when machine recipes are built.
 
 Brewing-stand plausibility: holds. Every rule mirrors brewing stand or furnace behavior except Fuel Efficiency (new enchantment, tool-item scoped).
+
+## Build refinement (ticket 05, 2026-12-15)
+
+Brewing stand costs 1 per brew, so a part-full reserve always pays. Machines cost more than 1, so ticket 05 grilling settled the gap. Rules above stand; these extend them:
+
+- **Cost spans fuel items**: pay what the reserve holds; when it empties, refill from one fuel item (still only at 0, never past the cap) and keep paying. Nothing wasted. E.g. reserve 2, cost 6: pay 2, refill 20, pay 4, reserve 16.
+- **Affordability**: an operation starts only if reserve + fuel-slot items × units per item (capped) covers the whole cost. Otherwise it waits; nothing spent, no fuel taken. Only the fuel slot counts.
+- **Cap limits storage only**: never what an operation costs. Lowered by `/reload`, a reserve above it drains through use; load floors at 0, never clamps.
+- **Minimum cost**: the machine base raises any cost below 1 to 1.
+- **Abort**: also when the operation's cost or duration changes mid-way (swap exploit). Same-price swaps continue.
+- **Stale fuel**: bottom face may pull fuel-slot items no longer fuel (tuning changed), like furnace buckets. Bottom never inserts.
+- **Remainders**: each fuel item consumed drops its crafting remainder on top of the machine.
+- **Idle refill kept**: an empty reserve takes one fuel item at once, working or not. No decay.
+- **Creative pick-block** copies the reserve, as vanilla does for furnace burn time. Accepted.

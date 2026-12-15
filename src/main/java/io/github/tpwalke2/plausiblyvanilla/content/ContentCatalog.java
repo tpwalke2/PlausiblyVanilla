@@ -1,5 +1,6 @@
 package io.github.tpwalke2.plausiblyvanilla.content;
 
+import io.github.tpwalke2.plausiblyvanilla.content.blazepower.BlazePowerItems;
 import java.util.List;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -16,6 +17,6 @@ public final class ContentCatalog {
     }
 
     public static List<Declaration<Item>> items() {
-        return List.of();
+        return List.of(BlazePowerItems.BLAZE_POWER_CORE);
     }
 }

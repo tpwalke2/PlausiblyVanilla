@@ -31,7 +31,7 @@ import org.slf4j.Logger;
  * not picked up; ship them in a mod.
  */
 final class LootInjection {
-    private static final Logger LOG = ModInfo.logger("loot");
+    private static final Logger LOG = ModInfo.logger(ModInfo.LOG_LOOT);
     private static final String INJECT_DIR = "data/" + ModInfo.MOD_ID + "/loot_table/inject";
     private static final String SUFFIX = ".json";
     private static volatile Set<String> known = Set.of();

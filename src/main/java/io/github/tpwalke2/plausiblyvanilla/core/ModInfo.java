@@ -7,6 +7,12 @@ import org.slf4j.LoggerFactory;
 public final class ModInfo {
     public static final String MOD_ID = "plausiblyvanilla";
 
+    /** Logger areas: each is its own logger, {@code <MOD_ID>/<area>}, so admins can tune levels per area. */
+    public static final String LOG_CONFIG = "config";
+    public static final String LOG_TUNING = "tuning";
+    public static final String LOG_LOOT = "loot";
+    public static final String LOG_MACHINE = "machine";
+
     private ModInfo() {}
 
     /** Logger named from {@link #MOD_ID}; pass the owning area, or null for the root logger. */

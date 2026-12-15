@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:blaze_rod",
+    "P": "minecraft:blaze_powder",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "NPN",
+    "P#P",
+    "NPN"
+  ],
+  "result": {
+    "id": "plausiblyvanilla:blaze_power_core"
+  }
+}

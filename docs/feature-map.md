@@ -54,7 +54,9 @@ Any mixin MUST be listed under its feature as a justified exception. Currently n
 ### F1 Blaze Power
 
 - Scope: Blaze Power Core item, shared machine base (20 units per powder, Reserve cap 20, spend at start, lost on break), fuel slot, furnace-style hopper sides, vanilla comparator.
-- Hooks: registration loop, block entity ticker. Mixins: none.
+- Built (ticket 05): `content/machine` `MachineBlock` + `MachineBlockEntity` (vanilla `WorldlyContainer`), `core/blazepower` `Reserve` + `MachineSlots`. Slot order: inputs, fuel, outputs, tools; top → inputs, sides → fuel, bottom → outputs then stale fuel (never inserts), no face reaches tools. Reserve refills one fuel item only when empty (brewing stand, even idle); an Operation's cost (min 1) may span fuel items and starts only when Reserve plus fuel slot cover it; the cap limits storage, never cost; crafting remainders drop. An Operation re-plans each tick; a changed or missing plan aborts it without refund (swap exploit closed). Rules: `docs/wayfinder/tickets/03-blaze-power-model.md` "Build refinement". `lit` = operation running. Machine tickets supply `plan` (cost, duration) and `complete`.
+- Tuning: `data/plausiblyvanilla/plausiblyvanilla/tuning/blaze_power.json`: `reserve_cap`, `fuel_units.<item id>` (fuel-slot items are those with units > 0; default Blaze Powder = 20 only). Core recipe: `data/plausiblyvanilla/recipe/blaze_power_core.json`.
+- Hooks: registration loop, block entity ticker (runs through `Guard`). Mixins: none.
 - Code over data: machine base block entity, Reserve logic, `WorldlyContainer` sides.
 
 ### F2 Ore Grinder
