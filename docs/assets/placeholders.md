@@ -11,3 +11,7 @@ Every placeholder texture shipped, with its source. Rules: `docs/charter.md` "As
 | `assets/plausiblyvanilla/textures/item/grinding_gear_iron.png` | vanilla `item/iron_pickaxe` | ticket 06 |
 | `assets/plausiblyvanilla/textures/item/grinding_gear_diamond.png` | vanilla `item/diamond_pickaxe` | ticket 06 |
 | `assets/plausiblyvanilla/textures/item/grinding_gear_netherite.png` | vanilla `item/netherite_pickaxe` | ticket 06 |
+| `assets/plausiblyvanilla/textures/block/ore_grinder_front.png` | vanilla `block/furnace_front`, greys warm-tinted | ticket 07 |
+| `assets/plausiblyvanilla/textures/block/ore_grinder_front_on.png` | vanilla `block/furnace_front_on`, greys warm-tinted | ticket 07 |
+| `assets/plausiblyvanilla/textures/block/ore_grinder_side.png` | vanilla `block/furnace_side`, greys warm-tinted | ticket 07 |
+| `assets/plausiblyvanilla/textures/block/ore_grinder_top.png` | vanilla `block/furnace_top`, greys warm-tinted | ticket 07 |

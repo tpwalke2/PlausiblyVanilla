@@ -1,0 +1,6 @@
+{
+  "type": "plausiblyvanilla:grinding",
+  "ingredient": "minecraft:blaze_rod",
+  "min_tier": "netherite",
+  "loot_table": "plausiblyvanilla:grinding/blaze_rod_netherite"
+}

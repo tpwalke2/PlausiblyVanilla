@@ -5,5 +5,7 @@
   "item.plausiblyvanilla.grinding_gear_gold": "Golden Grinding Gear",
   "item.plausiblyvanilla.grinding_gear_iron": "Iron Grinding Gear",
   "item.plausiblyvanilla.grinding_gear_diamond": "Diamond Grinding Gear",
-  "item.plausiblyvanilla.grinding_gear_netherite": "Netherite Grinding Gear"
+  "item.plausiblyvanilla.grinding_gear_netherite": "Netherite Grinding Gear",
+  "block.plausiblyvanilla.ore_grinder": "Ore Grinder",
+  "container.plausiblyvanilla.ore_grinder": "Ore Grinder"
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "plausiblyvanilla:block/ore_grinder_front_on",
+    "side": "plausiblyvanilla:block/ore_grinder_side",
+    "top": "plausiblyvanilla:block/ore_grinder_top"
+  }
+}

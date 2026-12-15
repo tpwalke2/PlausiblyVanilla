@@ -7,13 +7,16 @@
   "authors": ["tpwalke2"],
   "license": "MIT",
   "environment": "*",
+  "classTweaker": "plausiblyvanilla.classtweaker",
   "entrypoints": {
-    "main": ["io.github.tpwalke2.plausiblyvanilla.fabric.PlausiblyVanillaMod"]
+    "main": ["io.github.tpwalke2.plausiblyvanilla.fabric.PlausiblyVanillaMod"],
+    "client": ["io.github.tpwalke2.plausiblyvanilla.fabric.PlausiblyVanillaClient"]
   },
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-resource-loader-v1": "*",
     "fabric-loot-api-v3": "*",
+    "fabric-registry-sync-v0": "*",
     "minecraft": "~${minecraft_version}",
     "java": ">=${java_version}"
   }

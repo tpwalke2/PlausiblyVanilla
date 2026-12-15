@@ -1,0 +1,6 @@
+{
+  "type": "plausiblyvanilla:grinding",
+  "ingredient": "minecraft:cornflower",
+  "min_tier": "wood",
+  "loot_table": "plausiblyvanilla-test:grinding/does_not_exist"
+}

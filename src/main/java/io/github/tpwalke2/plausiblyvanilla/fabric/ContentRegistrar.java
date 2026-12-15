@@ -15,6 +15,10 @@ final class ContentRegistrar {
     static void registerAll() {
         register(BuiltInRegistries.BLOCK, ContentCatalog.blocks());
         register(BuiltInRegistries.ITEM, ContentCatalog.items());
+        register(BuiltInRegistries.BLOCK_ENTITY_TYPE, ContentCatalog.blockEntityTypes());
+        register(BuiltInRegistries.MENU, ContentCatalog.menuTypes());
+        register(BuiltInRegistries.RECIPE_TYPE, ContentCatalog.recipeTypes());
+        register(BuiltInRegistries.RECIPE_SERIALIZER, ContentCatalog.recipeSerializers());
     }
 
     private static <T> void register(Registry<T> registry, List<Declaration<T>> declarations) {

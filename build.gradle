@@ -22,6 +22,11 @@ dependencies {
     testImplementation "com.tngtech.archunit:archunit-junit5:${project.archunit_version}"
 }
 
+loom {
+    // Menu types have no public constructor; see the file for the two entries.
+    accessWidenerPath = file("src/main/resources/plausiblyvanilla.classtweaker")
+}
+
 fabricApi {
     configureTests {
         createSourceSet = true
@@ -37,6 +42,8 @@ dependencies {
     // resource-loader: reloadable tuning listener. The game-test module serves the gametest source set.
     implementation fabricApi.module("fabric-resource-loader-v1", project.fabric_api_version)
     implementation fabricApi.module("fabric-loot-api-v3", project.fabric_api_version)
+    // registry-sync: lets a mod register blocks on the client (vanilla has frozen block intrusive holders by then).
+    implementation fabricApi.module("fabric-registry-sync-v0", project.fabric_api_version)
     gametestImplementation fabricApi.module("fabric-gametest-api-v1", project.fabric_api_version)
 }
 
