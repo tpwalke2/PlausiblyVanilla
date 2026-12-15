@@ -1,6 +1,7 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
     id 'java'
+    id 'com.modrinth.minotaur' version '2.8.7'
 }
 
 version = "${project.mod_version}+${project.minecraft_version}"
@@ -80,5 +81,20 @@ tasks.named('processGametestResources') {
 
     filesMatching('fabric.mod.json') {
         expand project.properties.subMap(['version', 'mod_id', 'mod_name'])
+    }
+}
+
+// Publishing: driven by .github/workflows/publish.yml (manual, environment-gated).
+// MODRINTH_TOKEN and MODRINTH_VERSION_TYPE (release|beta|alpha) come from the workflow.
+modrinth {
+    token = System.getenv('MODRINTH_TOKEN')
+    projectId = project.modrinth_project_id
+    versionNumber = project.version.toString()
+    versionType = System.getenv('MODRINTH_VERSION_TYPE') ?: 'alpha'
+    uploadFile = tasks.jar
+    gameVersions = [project.minecraft_version]
+    loaders = ['fabric']
+    dependencies {
+        required.project 'fabric-api'
     }
 }
