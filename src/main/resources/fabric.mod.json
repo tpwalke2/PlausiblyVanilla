@@ -13,6 +13,7 @@
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-resource-loader-v1": "*",
+    "fabric-loot-api-v3": "*",
     "minecraft": "~${minecraft_version}",
     "java": ">=${java_version}"
   }
