@@ -78,7 +78,7 @@ Any mixin MUST be listed under its feature as a justified exception. Currently n
 ### F5 Block Breaker + Block Placer
 
 - Scope: both Machines, config cycle paused by redstone, loop-exempt, no output buffer. Breaker Head (tier-gated; Fortune, Silk Touch, Efficiency, Unbreaking, Mending, Fuel Efficiency; fuel 1 + surcharge, spawner 20). Placer Arm (tier = speed only). Breaker destroying a spawner drops a Spawner Heart.
-- Spawner Heart drop: loot table using `copy_components` from the block entity, conditioned on Breaker Head as synthetic tool. If `copy_components` cannot carry the mob type, becomes a named code exception.
+- Spawner Heart drop: mod-owned loot table using `copy_custom_data` (source `block_entity`) to carry `SpawnData`/`SpawnPotentials` into the Heart's `custom_data`, conditioned on Breaker Head as synthetic tool. `copy_components` cannot carry the mob type (`SpawnerBlockEntity` exposes no component; `docs/research/copy-components-spawners.md`). Datapack-only, no code exception. Mob Farm code reads the Heart's `custom_data` back. A typed component would need a named code exception (mod loot function, no mixin). Bytecode-read only, game test pending.
 - Hooks: none expected. Mixins: none.
 - Code over data: breaking and placing logic (loot context with synthetic tool).
 
