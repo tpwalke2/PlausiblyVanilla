@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "plausiblyvanilla:item/breaker_head_diamond"
+  }
+}

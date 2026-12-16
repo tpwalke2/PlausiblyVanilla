@@ -109,6 +109,14 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     /** Finishes {@code operation}: consume inputs, produce outputs. Fuel was already spent. */
     protected abstract void complete(ServerLevel level, Operation operation);
 
+    /**
+     * Whether the Machine holds still this tick: no progress and no new Operation, but nothing is aborted
+     * or refunded (hopper-lock style). The Reserve still refills from the fuel slot. Default: never.
+     */
+    protected boolean isPaused(ServerLevel level, BlockPos pos) {
+        return false;
+    }
+
     /** Whether {@code stack} may go into input slot {@code slot}. Default: anything. */
     protected boolean isValidInput(int slot, ItemStack stack) {
         return true;
@@ -143,7 +151,8 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         // Brewing stand: an empty Reserve takes one fuel item at once, working or not.
         boolean changed = reserve.refillIfEmpty(unitsPerFuel, cap) && consumeFuel(level, pos, 1);
 
-        if (isWorking()) {
+        boolean paused = isPaused(level, pos);
+        if (isWorking() && !paused) {
             Operation current = plan(level);
             if (!running.equals(current)) {
                 stop(); // aborted (input gone or swapped): the units spent at start are lost
@@ -153,7 +162,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             }
             changed = true;
         }
-        if (!isWorking()) {
+        if (!isWorking() && !paused) {
             Operation next = plan(level);
             if (next != null) {
                 // Whole cost at start, spanning fuel items if needed; unaffordable means wait, spend nothing.
@@ -167,8 +176,9 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             }
         }
 
-        if (state.getValue(MachineBlock.LIT) != isWorking()) {
-            state = state.setValue(MachineBlock.LIT, isWorking());
+        boolean active = isWorking() && !paused;
+        if (state.getValue(MachineBlock.LIT) != active) {
+            state = state.setValue(MachineBlock.LIT, active);
             level.setBlock(pos, state, Block.UPDATE_ALL);
         }
         if (changed) {

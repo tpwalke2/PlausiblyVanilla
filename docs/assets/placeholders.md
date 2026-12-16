@@ -25,3 +25,13 @@ Every placeholder texture shipped, with its source. Rules: `docs/charter.md` "As
 | `assets/plausiblyvanilla/textures/block/item_press_front_on.png` | copy of `ore_grinder_front_on.png`; needs its own front icon | ticket 09 |
 | `assets/plausiblyvanilla/textures/block/item_press_side.png` | copy of `ore_grinder_side.png`; needs its own front icon | ticket 09 |
 | `assets/plausiblyvanilla/textures/block/item_press_top.png` | copy of `ore_grinder_top.png`; needs its own front icon | ticket 09 |
+| `assets/plausiblyvanilla/textures/item/breaker_head_wood.png` | copy of `grinding_gear_wood.png` (vanilla `item/wooden_pickaxe`); needs its own head art | ticket 11 |
+| `assets/plausiblyvanilla/textures/item/breaker_head_stone.png` | copy of `grinding_gear_stone.png` (vanilla `item/stone_pickaxe`); needs its own head art | ticket 11 |
+| `assets/plausiblyvanilla/textures/item/breaker_head_gold.png` | copy of `grinding_gear_gold.png` (vanilla `item/golden_pickaxe`); needs its own head art | ticket 11 |
+| `assets/plausiblyvanilla/textures/item/breaker_head_iron.png` | copy of `grinding_gear_iron.png` (vanilla `item/iron_pickaxe`); needs its own head art | ticket 11 |
+| `assets/plausiblyvanilla/textures/item/breaker_head_diamond.png` | copy of `grinding_gear_diamond.png` (vanilla `item/diamond_pickaxe`); needs its own head art | ticket 11 |
+| `assets/plausiblyvanilla/textures/item/breaker_head_netherite.png` | copy of `grinding_gear_netherite.png` (vanilla `item/netherite_pickaxe`); needs its own head art | ticket 11 |
+| `assets/plausiblyvanilla/textures/block/block_breaker_front.png` | copy of `ore_grinder_front.png`; needs its own front icon | ticket 11 |
+| `assets/plausiblyvanilla/textures/block/block_breaker_front_on.png` | copy of `ore_grinder_front_on.png`; needs its own front icon | ticket 11 |
+| `assets/plausiblyvanilla/textures/block/block_breaker_side.png` | copy of `ore_grinder_side.png`; needs its own side art | ticket 11 |
+| `assets/plausiblyvanilla/textures/block/block_breaker_top.png` | copy of `ore_grinder_top.png`; needs its own top art | ticket 11 |
