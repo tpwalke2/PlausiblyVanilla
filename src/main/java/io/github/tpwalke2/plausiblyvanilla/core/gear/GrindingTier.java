@@ -6,7 +6,8 @@ import java.util.Optional;
 
 /**
  * The Grinding gear set's tier ladder, mirroring vanilla tools: wood, stone, gold, iron, diamond,
- * netherite. Durability is the vanilla pickaxe durability times {@link #DURABILITY_MULTIPLIER}.
+ * netherite. Durability is the vanilla pickaxe durability times {@link #DURABILITY_MULTIPLIER}. The
+ * Printing Platen set shares the ladder and its stats.
  */
 public enum GrindingTier {
     WOOD("wood", 59, 15, 2),
@@ -19,6 +20,7 @@ public enum GrindingTier {
     /** Default from the gear model: tool durability is vanilla pickaxe durability x 3.5. */
     public static final double DURABILITY_MULTIPLIER = 3.5;
     public static final String ITEM_PATH_PREFIX = "grinding_gear_";
+    public static final String PLATEN_PATH_PREFIX = "printing_platen_";
 
     private final String id;
     private final int pickaxeDurability;
@@ -62,5 +64,10 @@ public enum GrindingTier {
 
     public String itemPath() {
         return ITEM_PATH_PREFIX + id;
+    }
+
+    /** Item path of this tier's Printing Platen. */
+    public String platenPath() {
+        return PLATEN_PATH_PREFIX + id;
     }
 }

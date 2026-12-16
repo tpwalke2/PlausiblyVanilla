@@ -13,7 +13,8 @@
       "io.github.tpwalke2.plausiblyvanilla.gametest.BlazePowerCoreGameTest",
       "io.github.tpwalke2.plausiblyvanilla.gametest.GrindingGearGameTest",
       "io.github.tpwalke2.plausiblyvanilla.gametest.OreGrinderGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.FuelEfficiencyGameTest"
+      "io.github.tpwalke2.plausiblyvanilla.gametest.FuelEfficiencyGameTest",
+      "io.github.tpwalke2.plausiblyvanilla.gametest.ItemPressGameTest"
     ],
     "main": [
       "io.github.tpwalke2.plausiblyvanilla.gametest.fixture.FixtureMachine"
