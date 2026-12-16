@@ -27,10 +27,13 @@ public final class BreakerHead {
     private static final String HEAD_TAG_PREFIX = "breaker_head/tier_";
     private static final String MINEABLE_TAG = "breaker_mineable";
     private static final String REFUSED_TAG = "breaker_refused";
+    private static final String SPAWNERS_TAG = "breaker_spawners";
     private static final String INCORRECT_TAG_PREFIX = "incorrect_for_";
     private static final String INCORRECT_TAG_SUFFIX = "_tool";
     /** A head with this much durability left or less stops working, so it is never lost to the machine. */
     public static final int RESERVED_DURABILITY = 1;
+    /** The least tier of head that may destroy a spawner (for a Spawner Heart). */
+    public static final GrindingTier SPAWNER_MIN_TIER = GrindingTier.DIAMOND;
 
     private BreakerHead() {}
 
@@ -45,11 +48,23 @@ public final class BreakerHead {
 
     /**
      * Blocks a Block Breaker never breaks, whatever the tier: vanilla drops nothing for them, so breaking
-     * one would only destroy it. Seeded with spawners and vaults; the Spawner Heart feature takes spawners
-     * out of it.
+     * one would only destroy it. Seeded with trial spawners and vaults.
      */
     public static TagKey<Block> refusedTag() {
         return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, REFUSED_TAG));
+    }
+
+    /**
+     * Blocks that drop a Spawner Heart instead of items: a head of {@link #SPAWNER_MIN_TIER} or better may
+     * break them, for a fixed fuel cost, and lower heads refuse them.
+     */
+    public static TagKey<Block> spawnersTag() {
+        return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, SPAWNERS_TAG));
+    }
+
+    /** Whether {@code state} is a spawner the Breaker turns into a Spawner Heart. */
+    public static boolean isSpawner(BlockState state) {
+        return state.is(spawnersTag());
     }
 
     /** Vanilla's tag of blocks a tool of {@code tier}'s material cannot harvest. */
@@ -85,11 +100,14 @@ public final class BreakerHead {
 
     /** Whether a head of {@code tier} may break {@code state} at {@code pos}; a refused block is left untouched. */
     public static boolean canBreak(ServerLevel level, BlockPos pos, BlockState state, GrindingTier tier) {
+        boolean spawner = isSpawner(state);
         return !state.isAir()
                 && state.is(mineableTag())
                 && !state.is(refusedTag())
                 && state.getDestroySpeed(level, pos) >= 0.0F
-                && (!state.requiresCorrectToolForDrops() || !state.is(incorrectTag(tier)));
+                && (spawner
+                        ? tier.ordinal() >= SPAWNER_MIN_TIER.ordinal()
+                        : !state.requiresCorrectToolForDrops() || !state.is(incorrectTag(tier)));
     }
 
     /** Level of {@code enchantment} on {@code head}; 0 when it is absent or not in the loaded datapacks. */

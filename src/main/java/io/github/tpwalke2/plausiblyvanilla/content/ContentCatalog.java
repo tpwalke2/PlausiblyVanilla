@@ -3,6 +3,7 @@ package io.github.tpwalke2.plausiblyvanilla.content;
 import io.github.tpwalke2.plausiblyvanilla.content.blazepower.BlazePowerItems;
 import io.github.tpwalke2.plausiblyvanilla.content.breaker.BlockBreaker;
 import io.github.tpwalke2.plausiblyvanilla.content.breaker.BreakerHeadItems;
+import io.github.tpwalke2.plausiblyvanilla.content.breaker.SpawnerHeart;
 import io.github.tpwalke2.plausiblyvanilla.content.placer.BlockPlacer;
 import io.github.tpwalke2.plausiblyvanilla.content.placer.PlacerArmItems;
 import io.github.tpwalke2.plausiblyvanilla.content.efficiency.FuelEfficiency;
@@ -41,6 +42,7 @@ public final class ContentCatalog {
         items.add(ItemPress.ITEM);
         items.addAll(BreakerHeadItems.ALL);
         items.add(BlockBreaker.ITEM);
+        items.add(SpawnerHeart.ITEM);
         items.addAll(PlacerArmItems.ALL);
         items.add(BlockPlacer.ITEM);
         return List.copyOf(items);

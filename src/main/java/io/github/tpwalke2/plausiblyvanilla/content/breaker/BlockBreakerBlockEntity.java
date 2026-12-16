@@ -68,7 +68,7 @@ public class BlockBreakerBlockEntity extends MachineBlockEntity {
             return null; // never load a chunk from a tick
         }
         BlockState state = level.getBlockState(target);
-        if (!BreakerHead.canBreak(level, target, state, tier.get())) {
+        if (!BreakerHead.canBreak(level, target, state, tier.get()) || (BreakerHead.isSpawner(state) && !SpawnerHeartLoot.canDrop(level, level.getBlockEntity(target)))) {
             return null;
         }
         int efficiency = BreakerHead.enchantmentLevel(level, head, Enchantments.EFFICIENCY);
@@ -77,7 +77,9 @@ public class BlockBreakerBlockEntity extends MachineBlockEntity {
         var tuning = Tunings.current();
         int surcharge = BreakCost.surcharge(BreakCost.surchargeLevels(efficiency, fortune, silkTouch),
                 tuning.getInt(BlockBreakerTuning.FUEL_SURCHARGE_PER_LEVEL, BlockBreakerTuning.DEFAULT_FUEL_SURCHARGE_PER_LEVEL));
-        int cost = FuelCost.total(tuning.getInt(BlockBreakerTuning.FUEL_COST, BlockBreakerTuning.DEFAULT_FUEL_COST),
+        int cost = BreakerHead.isSpawner(state)
+                ? Math.max(1, tuning.getInt(BlockBreakerTuning.SPAWNER_FUEL_COST, BlockBreakerTuning.DEFAULT_SPAWNER_FUEL_COST))
+                : FuelCost.total(tuning.getInt(BlockBreakerTuning.FUEL_COST, BlockBreakerTuning.DEFAULT_FUEL_COST),
                 surcharge, FuelEfficiency.surchargeFactor(level, head));
         int duration = BreakTiming.ticks(state.getDestroySpeed(level, target), BreakTiming.speed(tier.get(), efficiency),
                 tuning.getDouble(BlockBreakerTuning.TIME_MULTIPLIER, BlockBreakerTuning.DEFAULT_TIME_MULTIPLIER));
@@ -96,7 +98,16 @@ public class BlockBreakerBlockEntity extends MachineBlockEntity {
         }
         // The block entity must be read before the block goes; the drops are rolled with the real head.
         BlockEntity targetEntity = level.getBlockEntity(target);
-        List<ItemStack> drops = Block.getDrops(state, level, target, targetEntity, null, head);
+        List<ItemStack> drops;
+        if (BreakerHead.isSpawner(state)) {
+            Optional<List<ItemStack>> hearts = SpawnerHeartLoot.roll(level, target, state, targetEntity, head);
+            if (hearts.isEmpty()) {
+                return; // table missing: leave the spawner alone rather than destroy it for nothing
+            }
+            drops = hearts.get();
+        } else {
+            drops = Block.getDrops(state, level, target, targetEntity, null, head);
+        }
         level.destroyBlock(target, false);
         head.hurtAndBreak(HEAD_WEAR_PER_OPERATION, level, null, broken -> {});
         drops.forEach(drop -> Block.popResource(level, target, drop));

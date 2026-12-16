@@ -16,5 +16,9 @@ public final class BlockBreakerTuning {
     public static final String FUEL_SURCHARGE_PER_LEVEL = "block_breaker.fuel_surcharge_per_level";
     public static final int DEFAULT_FUEL_SURCHARGE_PER_LEVEL = 1;
 
+    /** Fixed fuel units destroying a spawner costs; no surcharge, so Fuel Efficiency does not cut it. */
+    public static final String SPAWNER_FUEL_COST = "block_breaker.spawner_fuel_cost";
+    public static final int DEFAULT_SPAWNER_FUEL_COST = 20;
+
     private BlockBreakerTuning() {}
 }
