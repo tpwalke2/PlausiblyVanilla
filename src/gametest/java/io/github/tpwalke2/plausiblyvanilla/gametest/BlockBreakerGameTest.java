@@ -160,7 +160,7 @@ public class BlockBreakerGameTest {
         helper.assertFalse(canBreak(level, pos, Blocks.BEDROCK, GrindingTier.NETHERITE), "bedrock has no hardness");
         helper.assertFalse(canBreak(level, pos, Blocks.AIR, GrindingTier.NETHERITE), "air is nothing to break");
         helper.assertFalse(canBreak(level, pos, Blocks.WATER, GrindingTier.NETHERITE), "fluids are not breakable");
-        helper.assertFalse(canBreak(level, pos, Blocks.SPAWNER, GrindingTier.NETHERITE), "spawners are refused until the Spawner Heart feature");
+        helper.assertFalse(canBreak(level, pos, Blocks.TRIAL_SPAWNER, GrindingTier.NETHERITE), "trial spawners are refused");
         helper.assertFalse(canBreak(level, pos, Blocks.END_PORTAL_FRAME, GrindingTier.NETHERITE), "portal frames are unbreakable");
         helper.succeed();
     }
@@ -168,10 +168,10 @@ public class BlockBreakerGameTest {
     @GameTest(maxTicks = 80)
     public void aRefusedBlockIsNeverDestroyed(GameTestHelper helper) {
         BlockBreakerBlockEntity machine = placeMachine(helper, Direction.NORTH);
-        helper.setBlock(TARGET, Blocks.SPAWNER);
+        helper.setBlock(TARGET, Blocks.VAULT);
         arm(machine, head(GrindingTier.NETHERITE));
         helper.runAfterDelay(60, () -> {
-            helper.assertBlockPresent(Blocks.SPAWNER, TARGET);
+            helper.assertBlockPresent(Blocks.VAULT, TARGET);
             helper.assertFalse(machine.isWorking(), "does not run");
             helper.assertValueEqual(machine.reserveUnits(), 20, "no Reserve spent");
             helper.succeed();
