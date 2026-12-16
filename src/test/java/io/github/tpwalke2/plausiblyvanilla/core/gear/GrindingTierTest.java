@@ -33,4 +33,9 @@ class GrindingTierTest {
     void itemPathNamesTheTier() {
         assertEquals("grinding_gear_iron", GrindingTier.IRON.itemPath());
     }
+
+    @Test
+    void breakerHeadPathNamesTheTier() {
+        assertEquals("breaker_head_iron", GrindingTier.IRON.breakerHeadPath());
+    }
 }

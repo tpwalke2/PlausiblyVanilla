@@ -1,5 +1,8 @@
 package io.github.tpwalke2.plausiblyvanilla.fabric;
 
+import io.github.tpwalke2.plausiblyvanilla.content.breaker.BlockBreaker;
+import io.github.tpwalke2.plausiblyvanilla.content.breaker.BlockBreakerMenu;
+import io.github.tpwalke2.plausiblyvanilla.content.breaker.BlockBreakerScreen;
 import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinder;
 import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinderMenu;
 import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinderScreen;
@@ -24,5 +27,8 @@ public final class PlausiblyVanillaClient implements ClientModInitializer {
         Registry.register(BuiltInClientRegistries.MENU_SCREEN,
                 ResourceKey.create(ClientRegistries.MENU_SCREEN, ItemPress.id()),
                 (MenuScreens.ScreenConstructor<ItemPressMenu, ItemPressScreen>) ItemPressScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN,
+                ResourceKey.create(ClientRegistries.MENU_SCREEN, BlockBreaker.id()),
+                (MenuScreens.ScreenConstructor<BlockBreakerMenu, BlockBreakerScreen>) BlockBreakerScreen::new);
     }
 }

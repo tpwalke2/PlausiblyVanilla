@@ -21,6 +21,7 @@ public enum GrindingTier {
     public static final double DURABILITY_MULTIPLIER = 3.5;
     public static final String ITEM_PATH_PREFIX = "grinding_gear_";
     public static final String PLATEN_PATH_PREFIX = "printing_platen_";
+    public static final String BREAKER_HEAD_PATH_PREFIX = "breaker_head_";
 
     private final String id;
     private final int pickaxeDurability;
@@ -69,5 +70,10 @@ public enum GrindingTier {
     /** Item path of this tier's Printing Platen. */
     public String platenPath() {
         return PLATEN_PATH_PREFIX + id;
+    }
+
+    /** Item path of this tier's Breaker Head. */
+    public String breakerHeadPath() {
+        return BREAKER_HEAD_PATH_PREFIX + id;
     }
 }
