@@ -13,7 +13,6 @@ import io.github.tpwalke2.plausiblyvanilla.core.gear.GrindingTier;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
@@ -54,13 +53,7 @@ public class BlockBreakerBlockEntity extends MachineBlockEntity {
     @Override
     protected boolean isPaused(ServerLevel level, BlockPos pos) {
         // Power from the block being broken does not count, or a redstone block in front could never be broken.
-        Direction front = getBlockState().getValue(MachineBlock.FACING);
-        for (Direction side : Direction.values()) {
-            if (side != front && level.getSignal(pos.relative(side), side) > 0) {
-                return true;
-            }
-        }
-        return false;
+        return isPoweredExceptFront(level, pos);
     }
 
     @Override

@@ -16,6 +16,7 @@
       "io.github.tpwalke2.plausiblyvanilla.gametest.FuelEfficiencyGameTest",
       "io.github.tpwalke2.plausiblyvanilla.gametest.ItemPressGameTest",
       "io.github.tpwalke2.plausiblyvanilla.gametest.BlockBreakerGameTest",
+      "io.github.tpwalke2.plausiblyvanilla.gametest.BlockPlacerGameTest",
       "io.github.tpwalke2.plausiblyvanilla.gametest.ItemPressRecipeFillGameTest"
     ],
     "main": [

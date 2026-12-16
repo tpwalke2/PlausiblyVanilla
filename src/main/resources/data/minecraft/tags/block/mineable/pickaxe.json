@@ -2,6 +2,7 @@
   "values": [
     "plausiblyvanilla:ore_grinder",
     "plausiblyvanilla:item_press",
-    "plausiblyvanilla:block_breaker"
+    "plausiblyvanilla:block_breaker",
+    "plausiblyvanilla:block_placer"
   ]
 }

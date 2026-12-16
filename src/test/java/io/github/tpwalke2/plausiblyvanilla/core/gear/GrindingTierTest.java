@@ -35,6 +35,11 @@ class GrindingTierTest {
     }
 
     @Test
+    void placerArmPathNamesTheTier() {
+        assertEquals("placer_arm_iron", GrindingTier.IRON.placerArmPath());
+    }
+
+    @Test
     void breakerHeadPathNamesTheTier() {
         assertEquals("breaker_head_iron", GrindingTier.IRON.breakerHeadPath());
     }
