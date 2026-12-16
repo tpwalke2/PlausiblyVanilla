@@ -7,5 +7,6 @@
   "item.plausiblyvanilla.grinding_gear_diamond": "Diamond Grinding Gear",
   "item.plausiblyvanilla.grinding_gear_netherite": "Netherite Grinding Gear",
   "block.plausiblyvanilla.ore_grinder": "Ore Grinder",
-  "container.plausiblyvanilla.ore_grinder": "Ore Grinder"
+  "container.plausiblyvanilla.ore_grinder": "Ore Grinder",
+  "enchantment.plausiblyvanilla.fuel_efficiency": "Fuel Efficiency"
 }
