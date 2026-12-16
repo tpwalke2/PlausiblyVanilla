@@ -17,6 +17,7 @@ import org.jspecify.annotations.Nullable;
 public class GhostGrid extends SimpleContainer {
     public static final int SIZE = 9;
     public static final int WIDTH = 3;
+    public static final int HEIGHT = 3;
     private static final String TAG_GHOSTS = "ghost_grid";
 
     private final @Nullable Runnable onChange;

@@ -2,7 +2,9 @@ package io.github.tpwalke2.plausiblyvanilla.content.press;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.navigation.ScreenPosition;
+import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
+import net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -12,7 +14,7 @@ import net.minecraft.world.entity.player.Inventory;
  * Item Press screen, drawn on the vanilla four-row container background (vanilla GUI layout). The furnace
  * flame shows the Reserve; the arrow shows progress.
  */
-public class ItemPressScreen extends AbstractContainerScreen<ItemPressMenu> {
+public class ItemPressScreen extends AbstractRecipeBookScreen<ItemPressMenu> {
     private static final Identifier BACKGROUND = Identifier.withDefaultNamespace("textures/gui/container/generic_54.png");
     private static final Identifier FLAME_SPRITE = Identifier.withDefaultNamespace("container/furnace/lit_progress");
     private static final Identifier ARROW_SPRITE = Identifier.withDefaultNamespace("container/furnace/burn_progress");
@@ -30,10 +32,27 @@ public class ItemPressScreen extends AbstractContainerScreen<ItemPressMenu> {
     private static final int ARROW_HEIGHT = 16;
     private static final int ARROW_X = 98;
     private static final int ARROW_Y = 72;
+    private static final int BOOK_BUTTON_X = 34;
 
     public ItemPressScreen(ItemPressMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, IMAGE_WIDTH, IMAGE_HEIGHT);
+        super(menu, new CraftingRecipeBookComponent(menu), inventory, title);
         inventoryLabelY = IMAGE_HEIGHT - 94;
+    }
+
+    /** Beside the platen slot, clear of the ghost grid (the vanilla spot would sit on top of it). */
+    @Override
+    protected ScreenPosition getRecipeBookButtonPosition() {
+        return new ScreenPosition(leftPos + BOOK_BUTTON_X, topPos + ItemPressMenu.TOOL_ROW_Y);
+    }
+
+    /**
+     * The recipe-book screen base class fixes the image at vanilla's 176 x 166, shorter than this four-row
+     * layout; without this the bottom strip of the player hotbar would count as outside the window.
+     */
+    @Override
+    protected boolean hasClickedOutside(double mouseX, double mouseY) {
+        boolean inside = mouseX >= leftPos && mouseX < leftPos + IMAGE_WIDTH && mouseY >= topPos && mouseY < topPos + IMAGE_HEIGHT;
+        return !inside && super.hasClickedOutside(mouseX, mouseY);
     }
 
     @Override

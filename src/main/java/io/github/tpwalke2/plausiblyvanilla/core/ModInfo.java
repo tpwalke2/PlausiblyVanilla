@@ -13,6 +13,7 @@ public final class ModInfo {
     public static final String LOG_LOOT = "loot";
     public static final String LOG_MACHINE = "machine";
     public static final String LOG_GRINDING = "grinding";
+    public static final String LOG_PRESS = "press";
 
     private ModInfo() {}
 
