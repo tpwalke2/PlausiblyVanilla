@@ -1,0 +1,6 @@
+{
+  "base_ticks": 200,
+  "time_multiplier": 0.8,
+  "fuel_cost": 1,
+  "ingredients_per_surcharge_unit": 3
+}

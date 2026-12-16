@@ -6,7 +6,15 @@
   "item.plausiblyvanilla.grinding_gear_iron": "Iron Grinding Gear",
   "item.plausiblyvanilla.grinding_gear_diamond": "Diamond Grinding Gear",
   "item.plausiblyvanilla.grinding_gear_netherite": "Netherite Grinding Gear",
+  "item.plausiblyvanilla.printing_platen_wood": "Wooden Printing Platen",
+  "item.plausiblyvanilla.printing_platen_stone": "Stone Printing Platen",
+  "item.plausiblyvanilla.printing_platen_gold": "Golden Printing Platen",
+  "item.plausiblyvanilla.printing_platen_iron": "Iron Printing Platen",
+  "item.plausiblyvanilla.printing_platen_diamond": "Diamond Printing Platen",
+  "item.plausiblyvanilla.printing_platen_netherite": "Netherite Printing Platen",
   "block.plausiblyvanilla.ore_grinder": "Ore Grinder",
+  "block.plausiblyvanilla.item_press": "Item Press",
+  "container.plausiblyvanilla.item_press": "Item Press",
   "container.plausiblyvanilla.ore_grinder": "Ore Grinder",
   "enchantment.plausiblyvanilla.fuel_efficiency": "Fuel Efficiency"
 }

@@ -4,6 +4,8 @@ import io.github.tpwalke2.plausiblyvanilla.content.blazepower.BlazePowerItems;
 import io.github.tpwalke2.plausiblyvanilla.content.efficiency.FuelEfficiency;
 import io.github.tpwalke2.plausiblyvanilla.content.gear.GrindingGearItems;
 import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinder;
+import io.github.tpwalke2.plausiblyvanilla.content.press.ItemPress;
+import io.github.tpwalke2.plausiblyvanilla.content.press.PrintingPlatenItems;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.component.DataComponentType;
@@ -23,7 +25,7 @@ public final class ContentCatalog {
     private ContentCatalog() {}
 
     public static List<Declaration<Block>> blocks() {
-        return List.of(OreGrinder.BLOCK);
+        return List.of(OreGrinder.BLOCK, ItemPress.BLOCK);
     }
 
     public static List<Declaration<Item>> items() {
@@ -31,15 +33,17 @@ public final class ContentCatalog {
         items.add(BlazePowerItems.BLAZE_POWER_CORE);
         items.addAll(GrindingGearItems.ALL);
         items.add(OreGrinder.ITEM);
+        items.addAll(PrintingPlatenItems.ALL);
+        items.add(ItemPress.ITEM);
         return List.copyOf(items);
     }
 
     public static List<Declaration<BlockEntityType<?>>> blockEntityTypes() {
-        return List.of(OreGrinder.BLOCK_ENTITY_TYPE);
+        return List.of(OreGrinder.BLOCK_ENTITY_TYPE, ItemPress.BLOCK_ENTITY_TYPE);
     }
 
     public static List<Declaration<MenuType<?>>> menuTypes() {
-        return List.of(OreGrinder.MENU_TYPE);
+        return List.of(OreGrinder.MENU_TYPE, ItemPress.MENU_TYPE);
     }
 
     public static List<Declaration<RecipeType<?>>> recipeTypes() {

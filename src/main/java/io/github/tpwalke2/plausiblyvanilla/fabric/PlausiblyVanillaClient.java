@@ -3,6 +3,9 @@ package io.github.tpwalke2.plausiblyvanilla.fabric;
 import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinder;
 import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinderMenu;
 import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinderScreen;
+import io.github.tpwalke2.plausiblyvanilla.content.press.ItemPress;
+import io.github.tpwalke2.plausiblyvanilla.content.press.ItemPressMenu;
+import io.github.tpwalke2.plausiblyvanilla.content.press.ItemPressScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.core.registries.ClientRegistries;
@@ -18,5 +21,8 @@ public final class PlausiblyVanillaClient implements ClientModInitializer {
         Registry.register(BuiltInClientRegistries.MENU_SCREEN,
                 ResourceKey.create(ClientRegistries.MENU_SCREEN, OreGrinder.id()),
                 (MenuScreens.ScreenConstructor<OreGrinderMenu, OreGrinderScreen>) OreGrinderScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN,
+                ResourceKey.create(ClientRegistries.MENU_SCREEN, ItemPress.id()),
+                (MenuScreens.ScreenConstructor<ItemPressMenu, ItemPressScreen>) ItemPressScreen::new);
     }
 }

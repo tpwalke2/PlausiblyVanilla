@@ -15,3 +15,13 @@ Every placeholder texture shipped, with its source. Rules: `docs/charter.md` "As
 | `assets/plausiblyvanilla/textures/block/ore_grinder_front_on.png` | vanilla `block/furnace_front_on`, greys warm-tinted | ticket 07 |
 | `assets/plausiblyvanilla/textures/block/ore_grinder_side.png` | vanilla `block/furnace_side`, greys warm-tinted | ticket 07 |
 | `assets/plausiblyvanilla/textures/block/ore_grinder_top.png` | vanilla `block/furnace_top`, greys warm-tinted | ticket 07 |
+| `assets/plausiblyvanilla/textures/item/printing_platen_wood.png` | copy of `grinding_gear_wood.png` (vanilla `item/wooden_pickaxe`); needs its own platen art | ticket 09 |
+| `assets/plausiblyvanilla/textures/item/printing_platen_stone.png` | copy of `grinding_gear_stone.png` (vanilla `item/stone_pickaxe`); needs its own platen art | ticket 09 |
+| `assets/plausiblyvanilla/textures/item/printing_platen_gold.png` | copy of `grinding_gear_gold.png` (vanilla `item/gold_pickaxe`); needs its own platen art | ticket 09 |
+| `assets/plausiblyvanilla/textures/item/printing_platen_iron.png` | copy of `grinding_gear_iron.png` (vanilla `item/iron_pickaxe`); needs its own platen art | ticket 09 |
+| `assets/plausiblyvanilla/textures/item/printing_platen_diamond.png` | copy of `grinding_gear_diamond.png` (vanilla `item/diamond_pickaxe`); needs its own platen art | ticket 09 |
+| `assets/plausiblyvanilla/textures/item/printing_platen_netherite.png` | copy of `grinding_gear_netherite.png` (vanilla `item/netherite_pickaxe`); needs its own platen art | ticket 09 |
+| `assets/plausiblyvanilla/textures/block/item_press_front.png` | copy of `ore_grinder_front.png`; needs its own front icon | ticket 09 |
+| `assets/plausiblyvanilla/textures/block/item_press_front_on.png` | copy of `ore_grinder_front_on.png`; needs its own front icon | ticket 09 |
+| `assets/plausiblyvanilla/textures/block/item_press_side.png` | copy of `ore_grinder_side.png`; needs its own front icon | ticket 09 |
+| `assets/plausiblyvanilla/textures/block/item_press_top.png` | copy of `ore_grinder_top.png`; needs its own front icon | ticket 09 |
