@@ -35,3 +35,13 @@ Every placeholder texture shipped, with its source. Rules: `docs/charter.md` "As
 | `assets/plausiblyvanilla/textures/block/block_breaker_front_on.png` | copy of `ore_grinder_front_on.png`; needs its own front icon | ticket 11 |
 | `assets/plausiblyvanilla/textures/block/block_breaker_side.png` | copy of `ore_grinder_side.png`; needs its own side art | ticket 11 |
 | `assets/plausiblyvanilla/textures/block/block_breaker_top.png` | copy of `ore_grinder_top.png`; needs its own top art | ticket 11 |
+| `assets/plausiblyvanilla/textures/item/placer_arm_wood.png` | copy of `breaker_head_wood.png`; needs its own arm art | ticket 12 |
+| `assets/plausiblyvanilla/textures/item/placer_arm_stone.png` | copy of `breaker_head_stone.png`; needs its own arm art | ticket 12 |
+| `assets/plausiblyvanilla/textures/item/placer_arm_gold.png` | copy of `breaker_head_gold.png`; needs its own arm art | ticket 12 |
+| `assets/plausiblyvanilla/textures/item/placer_arm_iron.png` | copy of `breaker_head_iron.png`; needs its own arm art | ticket 12 |
+| `assets/plausiblyvanilla/textures/item/placer_arm_diamond.png` | copy of `breaker_head_diamond.png`; needs its own arm art | ticket 12 |
+| `assets/plausiblyvanilla/textures/item/placer_arm_netherite.png` | copy of `breaker_head_netherite.png`; needs its own arm art | ticket 12 |
+| `assets/plausiblyvanilla/textures/block/block_placer_front.png` | copy of `block_breaker_front.png`; needs its own art | ticket 12 |
+| `assets/plausiblyvanilla/textures/block/block_placer_front_on.png` | copy of `block_breaker_front_on.png`; needs its own art | ticket 12 |
+| `assets/plausiblyvanilla/textures/block/block_placer_side.png` | copy of `block_breaker_side.png`; needs its own art | ticket 12 |
+| `assets/plausiblyvanilla/textures/block/block_placer_top.png` | copy of `block_breaker_top.png`; needs its own art | ticket 12 |

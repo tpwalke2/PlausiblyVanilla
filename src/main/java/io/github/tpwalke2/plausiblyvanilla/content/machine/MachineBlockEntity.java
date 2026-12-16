@@ -117,6 +117,20 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         return false;
     }
 
+    /**
+     * Whether a redstone signal reaches the Machine from any side but its front. Power from the block at
+     * the front does not count, or a redstone block placed or standing there would pause the Machine forever.
+     */
+    protected final boolean isPoweredExceptFront(ServerLevel level, BlockPos pos) {
+        Direction front = getBlockState().getValue(MachineBlock.FACING);
+        for (Direction side : Direction.values()) {
+            if (side != front && level.getSignal(pos.relative(side), side) > 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Whether {@code stack} may go into input slot {@code slot}. Default: anything. */
     protected boolean isValidInput(int slot, ItemStack stack) {
         return true;

@@ -3,6 +3,8 @@ package io.github.tpwalke2.plausiblyvanilla.content;
 import io.github.tpwalke2.plausiblyvanilla.content.blazepower.BlazePowerItems;
 import io.github.tpwalke2.plausiblyvanilla.content.breaker.BlockBreaker;
 import io.github.tpwalke2.plausiblyvanilla.content.breaker.BreakerHeadItems;
+import io.github.tpwalke2.plausiblyvanilla.content.placer.BlockPlacer;
+import io.github.tpwalke2.plausiblyvanilla.content.placer.PlacerArmItems;
 import io.github.tpwalke2.plausiblyvanilla.content.efficiency.FuelEfficiency;
 import io.github.tpwalke2.plausiblyvanilla.content.gear.GrindingGearItems;
 import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinder;
@@ -27,7 +29,7 @@ public final class ContentCatalog {
     private ContentCatalog() {}
 
     public static List<Declaration<Block>> blocks() {
-        return List.of(OreGrinder.BLOCK, ItemPress.BLOCK, BlockBreaker.BLOCK);
+        return List.of(OreGrinder.BLOCK, ItemPress.BLOCK, BlockBreaker.BLOCK, BlockPlacer.BLOCK);
     }
 
     public static List<Declaration<Item>> items() {
@@ -39,15 +41,17 @@ public final class ContentCatalog {
         items.add(ItemPress.ITEM);
         items.addAll(BreakerHeadItems.ALL);
         items.add(BlockBreaker.ITEM);
+        items.addAll(PlacerArmItems.ALL);
+        items.add(BlockPlacer.ITEM);
         return List.copyOf(items);
     }
 
     public static List<Declaration<BlockEntityType<?>>> blockEntityTypes() {
-        return List.of(OreGrinder.BLOCK_ENTITY_TYPE, ItemPress.BLOCK_ENTITY_TYPE, BlockBreaker.BLOCK_ENTITY_TYPE);
+        return List.of(OreGrinder.BLOCK_ENTITY_TYPE, ItemPress.BLOCK_ENTITY_TYPE, BlockBreaker.BLOCK_ENTITY_TYPE, BlockPlacer.BLOCK_ENTITY_TYPE);
     }
 
     public static List<Declaration<MenuType<?>>> menuTypes() {
-        return List.of(OreGrinder.MENU_TYPE, ItemPress.MENU_TYPE, BlockBreaker.MENU_TYPE);
+        return List.of(OreGrinder.MENU_TYPE, ItemPress.MENU_TYPE, BlockBreaker.MENU_TYPE, BlockPlacer.MENU_TYPE);
     }
 
     public static List<Declaration<RecipeType<?>>> recipeTypes() {
