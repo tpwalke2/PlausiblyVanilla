@@ -19,6 +19,7 @@ final class ContentRegistrar {
         register(BuiltInRegistries.MENU, ContentCatalog.menuTypes());
         register(BuiltInRegistries.RECIPE_TYPE, ContentCatalog.recipeTypes());
         register(BuiltInRegistries.RECIPE_SERIALIZER, ContentCatalog.recipeSerializers());
+        register(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, ContentCatalog.enchantmentEffectComponents());
     }
 
     private static <T> void register(Registry<T> registry, List<Declaration<T>> declarations) {

@@ -1,10 +1,12 @@
 package io.github.tpwalke2.plausiblyvanilla.content;
 
 import io.github.tpwalke2.plausiblyvanilla.content.blazepower.BlazePowerItems;
+import io.github.tpwalke2.plausiblyvanilla.content.efficiency.FuelEfficiency;
 import io.github.tpwalke2.plausiblyvanilla.content.gear.GrindingGearItems;
 import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinder;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -46,5 +48,9 @@ public final class ContentCatalog {
 
     public static List<Declaration<RecipeSerializer<?>>> recipeSerializers() {
         return List.of(OreGrinder.RECIPE_SERIALIZER);
+    }
+
+    public static List<Declaration<DataComponentType<?>>> enchantmentEffectComponents() {
+        return List.of(FuelEfficiency.EFFECT);
     }
 }

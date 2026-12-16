@@ -2,6 +2,8 @@ package io.github.tpwalke2.plausiblyvanilla.content.grinder;
 
 import io.github.tpwalke2.plausiblyvanilla.content.Tunings;
 import io.github.tpwalke2.plausiblyvanilla.content.machine.MachineBlockEntity;
+import io.github.tpwalke2.plausiblyvanilla.content.efficiency.FuelEfficiency;
+import io.github.tpwalke2.plausiblyvanilla.core.blazepower.FuelCost;
 import io.github.tpwalke2.plausiblyvanilla.core.blazepower.MachineSlots;
 import io.github.tpwalke2.plausiblyvanilla.core.gear.GrindingTier;
 import io.github.tpwalke2.plausiblyvanilla.core.grinding.GrindingTiming;
@@ -47,7 +49,10 @@ public class OreGrinderBlockEntity extends MachineBlockEntity {
             return null;
         }
         var tuning = Tunings.current();
-        int cost = tuning.getInt(OreGrinderTuning.FUEL_COST, OreGrinderTuning.DEFAULT_FUEL_COST);
+        int surcharge = GrindingLoot.fortuneLevel(level, gear)
+                * tuning.getInt(OreGrinderTuning.FUEL_SURCHARGE_PER_FORTUNE, OreGrinderTuning.DEFAULT_FUEL_SURCHARGE_PER_FORTUNE);
+        int cost = FuelCost.total(tuning.getInt(OreGrinderTuning.FUEL_COST, OreGrinderTuning.DEFAULT_FUEL_COST),
+                surcharge, FuelEfficiency.surchargeFactor(level, gear));
         int duration = GrindingTiming.ticks(tier.get(),
                 tuning.getInt(OreGrinderTuning.BASE_TICKS, OreGrinderTuning.DEFAULT_BASE_TICKS),
                 tuning.getDouble(OreGrinderTuning.TIME_MULTIPLIER, OreGrinderTuning.DEFAULT_TIME_MULTIPLIER));
