@@ -1,0 +1,11 @@
+{
+  "min_spawn_delay": 200,
+  "max_spawn_delay": 800,
+  "spawn_count": 4,
+  "max_nearby_entities": 6,
+  "spawn_range": 4,
+  "required_player_range": 128,
+  "fuel_cost": 1,
+  "fuel_surcharge_per_efficiency_level": 1,
+  "efficiency_speedup_per_level": 0.2
+}

@@ -2,6 +2,7 @@ package io.github.tpwalke2.plausiblyvanilla.content.breaker;
 
 import io.github.tpwalke2.plausiblyvanilla.content.Declaration;
 import io.github.tpwalke2.plausiblyvanilla.core.ModInfo;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.component.DataComponents;
@@ -31,7 +32,8 @@ public final class SpawnerHeart {
     public static final String SPAWN_DATA_KEY = "SpawnData";
     public static final String SPAWN_POTENTIALS_KEY = "SpawnPotentials";
     private static final String ENTITY_KEY = "entity";
-    private static final String DATA_KEY = "data";
+    /** Key of a {@code SpawnPotentials} entry's spawn data. */
+    public static final String POTENTIAL_DATA_KEY = "data";
     private static final String ID_KEY = "id";
     private static final int ENCHANTABILITY = 15;
     private static final String ALLOWED_MOBS_TAG = "spawner_heart_mobs";
@@ -42,6 +44,14 @@ public final class SpawnerHeart {
             .enchantable(ENCHANTABILITY)));
 
     private SpawnerHeart() {}
+
+    public static Identifier id() {
+        return Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, PATH);
+    }
+
+    public static boolean isHeart(ItemStack stack) {
+        return !stack.isEmpty() && stack.getItem() == BuiltInRegistries.ITEM.getValue(id());
+    }
 
     /**
      * The mob entity id a Heart's {@code custom_data} names: the current {@code SpawnData} when present,
@@ -61,8 +71,33 @@ public final class SpawnerHeart {
         return tag.getList(SPAWN_POTENTIALS_KEY)
                 .filter(potentials -> !potentials.isEmpty())
                 .flatMap(potentials -> potentials.getCompound(0))
-                .flatMap(entry -> entry.getCompound(DATA_KEY))
+                .flatMap(entry -> entry.getCompound(POTENTIAL_DATA_KEY))
                 .flatMap(SpawnerHeart::entityId);
+    }
+
+    /**
+     * The one mob entity id a Heart's {@code custom_data} (or a spawner's saved tag) names, when its
+     * {@code SpawnData} and every {@code SpawnPotentials} entry agree. A Heart carries one mob type, so data
+     * naming two (only made by command) or none gives empty; never throws.
+     */
+    public static Optional<String> soleMobId(CompoundTag tag) {
+        List<String> ids = mobIds(tag).stream().distinct().toList();
+        return ids.size() == 1 ? Optional.of(ids.getFirst()) : Optional.empty();
+    }
+
+    /**
+     * Every mob entity id a Heart's {@code custom_data} (or a spawner's saved tag) names: the {@code SpawnData}
+     * entity, then each {@code SpawnPotentials} entry's. An entry without an id is skipped; never throws.
+     */
+    private static List<String> mobIds(CompoundTag tag) {
+        List<String> ids = new ArrayList<>();
+        tag.getCompound(SPAWN_DATA_KEY).flatMap(SpawnerHeart::entityId).ifPresent(ids::add);
+        tag.getList(SPAWN_POTENTIALS_KEY).ifPresent(potentials -> {
+            for (int i = 0; i < potentials.size(); i++) {
+                potentials.getCompound(i).flatMap(entry -> entry.getCompound(POTENTIAL_DATA_KEY)).flatMap(SpawnerHeart::entityId).ifPresent(ids::add);
+            }
+        });
+        return ids;
     }
 
     /** Stamps the mob id into {@code custom_model_data} for the item model's tint selector; a Heart with no mob id is left as is. */

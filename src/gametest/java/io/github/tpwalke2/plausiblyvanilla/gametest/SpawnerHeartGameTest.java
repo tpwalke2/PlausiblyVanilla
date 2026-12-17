@@ -79,6 +79,13 @@ public class SpawnerHeartGameTest {
         refused(helper, run(helper, GrindingTier.NETHERITE, UNKNOWN));
     }
 
+    /** A Heart carries one mob type: a spawner whose potentials name a second type is left in place. */
+    @GameTest(maxTicks = 80)
+    public void aSpawnerHoldingTwoMobTypesIsRefused(GameTestHelper helper) {
+        refused(helper, run(helper, GrindingTier.NETHERITE, "{SpawnData:{entity:{id:\"minecraft:zombie\"}},"
+                + "SpawnPotentials:[{weight:1,data:{entity:{id:\"minecraft:zombie\"}}},{weight:1,data:{entity:{id:\"minecraft:skeleton\"}}}]}"));
+    }
+
     @GameTest(maxTicks = 80)
     public void mobsNoVanillaSpawnerHoldsAreRefused(GameTestHelper helper) {
         refused(helper, run(helper, GrindingTier.NETHERITE, "{SpawnData:{entity:{id:\"minecraft:husk\"}}}"));
