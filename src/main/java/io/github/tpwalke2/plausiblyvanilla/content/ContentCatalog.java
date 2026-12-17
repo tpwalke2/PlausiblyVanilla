@@ -7,6 +7,7 @@ import io.github.tpwalke2.plausiblyvanilla.content.breaker.SpawnerHeart;
 import io.github.tpwalke2.plausiblyvanilla.content.placer.BlockPlacer;
 import io.github.tpwalke2.plausiblyvanilla.content.placer.PlacerArmItems;
 import io.github.tpwalke2.plausiblyvanilla.content.efficiency.FuelEfficiency;
+import io.github.tpwalke2.plausiblyvanilla.content.farm.MobFarm;
 import io.github.tpwalke2.plausiblyvanilla.content.gear.GrindingGearItems;
 import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinder;
 import io.github.tpwalke2.plausiblyvanilla.content.press.ItemPress;
@@ -30,7 +31,7 @@ public final class ContentCatalog {
     private ContentCatalog() {}
 
     public static List<Declaration<Block>> blocks() {
-        return List.of(OreGrinder.BLOCK, ItemPress.BLOCK, BlockBreaker.BLOCK, BlockPlacer.BLOCK);
+        return List.of(OreGrinder.BLOCK, ItemPress.BLOCK, BlockBreaker.BLOCK, BlockPlacer.BLOCK, MobFarm.BLOCK);
     }
 
     public static List<Declaration<Item>> items() {
@@ -45,15 +46,17 @@ public final class ContentCatalog {
         items.add(SpawnerHeart.ITEM);
         items.addAll(PlacerArmItems.ALL);
         items.add(BlockPlacer.ITEM);
+        items.add(MobFarm.ITEM);
         return List.copyOf(items);
     }
 
     public static List<Declaration<BlockEntityType<?>>> blockEntityTypes() {
-        return List.of(OreGrinder.BLOCK_ENTITY_TYPE, ItemPress.BLOCK_ENTITY_TYPE, BlockBreaker.BLOCK_ENTITY_TYPE, BlockPlacer.BLOCK_ENTITY_TYPE);
+        return List.of(OreGrinder.BLOCK_ENTITY_TYPE, ItemPress.BLOCK_ENTITY_TYPE, BlockBreaker.BLOCK_ENTITY_TYPE, BlockPlacer.BLOCK_ENTITY_TYPE,
+                MobFarm.BLOCK_ENTITY_TYPE);
     }
 
     public static List<Declaration<MenuType<?>>> menuTypes() {
-        return List.of(OreGrinder.MENU_TYPE, ItemPress.MENU_TYPE, BlockBreaker.MENU_TYPE, BlockPlacer.MENU_TYPE);
+        return List.of(OreGrinder.MENU_TYPE, ItemPress.MENU_TYPE, BlockBreaker.MENU_TYPE, BlockPlacer.MENU_TYPE, MobFarm.MENU_TYPE);
     }
 
     public static List<Declaration<RecipeType<?>>> recipeTypes() {

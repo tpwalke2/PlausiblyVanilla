@@ -33,12 +33,12 @@ public final class SpawnerHeartLoot {
     private SpawnerHeartLoot() {}
 
     /**
-     * Whether the Breaker may destroy this spawner for a Heart: the table is loaded and the spawner holds a mob
-     * in {@code #plausiblyvanilla:spawner_heart_mobs}. Otherwise it is refused and spends nothing.
+     * Whether the Breaker may destroy this spawner for a Heart: the table is loaded and the spawner holds one
+     * mob type, in {@code #plausiblyvanilla:spawner_heart_mobs}. Otherwise it is refused and spends nothing.
      */
     public static boolean canDrop(ServerLevel level, @Nullable BlockEntity spawner) {
         return lookup(level).isPresent() && spawner != null
-                && SpawnerHeart.mobId(spawner.saveWithFullMetadata(level.registryAccess())).filter(SpawnerHeart::isAllowedMob).isPresent();
+                && SpawnerHeart.soleMobId(spawner.saveWithFullMetadata(level.registryAccess())).filter(SpawnerHeart::isAllowedMob).isPresent();
     }
 
     private static Optional<LootTable> lookup(ServerLevel level) {

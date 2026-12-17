@@ -46,3 +46,7 @@ Every placeholder texture shipped, with its source. Rules: `docs/charter.md` "As
 | `assets/plausiblyvanilla/textures/block/block_placer_front_on.png` | copy of `block_breaker_front_on.png`; needs its own art | ticket 12 |
 | `assets/plausiblyvanilla/textures/block/block_placer_side.png` | copy of `block_breaker_side.png`; needs its own art | ticket 12 |
 | `assets/plausiblyvanilla/textures/block/block_placer_top.png` | copy of `block_breaker_top.png`; needs its own art | ticket 12 |
+| `assets/plausiblyvanilla/textures/block/mob_farm_front.png` | copy of `block_breaker_front.png`; needs its own art | ticket 14 |
+| `assets/plausiblyvanilla/textures/block/mob_farm_front_on.png` | copy of `block_breaker_front_on.png`; needs its own art | ticket 14 |
+| `assets/plausiblyvanilla/textures/block/mob_farm_side.png` | copy of `block_breaker_side.png`; needs its own art | ticket 14 |
+| `assets/plausiblyvanilla/textures/block/mob_farm_top.png` | copy of `block_breaker_top.png`; needs its own art | ticket 14 |
