@@ -19,7 +19,8 @@
       "io.github.tpwalke2.plausiblyvanilla.gametest.SpawnerHeartGameTest",
       "io.github.tpwalke2.plausiblyvanilla.gametest.BlockPlacerGameTest",
       "io.github.tpwalke2.plausiblyvanilla.gametest.MobFarmGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.ItemPressRecipeFillGameTest"
+      "io.github.tpwalke2.plausiblyvanilla.gametest.ItemPressRecipeFillGameTest",
+      "io.github.tpwalke2.plausiblyvanilla.gametest.SilverfishScaleGameTest"
     ],
     "main": [
       "io.github.tpwalke2.plausiblyvanilla.gametest.fixture.FixtureMachine",

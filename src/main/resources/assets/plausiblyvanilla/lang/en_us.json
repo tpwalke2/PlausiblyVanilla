@@ -35,5 +35,14 @@
   "container.plausiblyvanilla.block_breaker": "Block Breaker",
   "container.plausiblyvanilla.item_press": "Item Press",
   "container.plausiblyvanilla.ore_grinder": "Ore Grinder",
-  "enchantment.plausiblyvanilla.fuel_efficiency": "Fuel Efficiency"
+  "enchantment.plausiblyvanilla.fuel_efficiency": "Fuel Efficiency",
+  "item.plausiblyvanilla.silverfish_scale": "Silverfish Scale",
+  "item.minecraft.potion.effect.plausiblyvanilla.haste": "Potion of Haste",
+  "item.minecraft.splash_potion.effect.plausiblyvanilla.haste": "Splash Potion of Haste",
+  "item.minecraft.lingering_potion.effect.plausiblyvanilla.haste": "Lingering Potion of Haste",
+  "item.minecraft.tipped_arrow.effect.plausiblyvanilla.haste": "Arrow of Haste",
+  "item.minecraft.potion.effect.plausiblyvanilla.mining_fatigue": "Potion of Mining Fatigue",
+  "item.minecraft.splash_potion.effect.plausiblyvanilla.mining_fatigue": "Splash Potion of Mining Fatigue",
+  "item.minecraft.lingering_potion.effect.plausiblyvanilla.mining_fatigue": "Lingering Potion of Mining Fatigue",
+  "item.minecraft.tipped_arrow.effect.plausiblyvanilla.mining_fatigue": "Arrow of Mining Fatigue"
 }

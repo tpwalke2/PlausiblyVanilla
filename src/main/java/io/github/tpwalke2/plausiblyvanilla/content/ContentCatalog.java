@@ -10,6 +10,8 @@ import io.github.tpwalke2.plausiblyvanilla.content.efficiency.FuelEfficiency;
 import io.github.tpwalke2.plausiblyvanilla.content.farm.MobFarm;
 import io.github.tpwalke2.plausiblyvanilla.content.gear.GrindingGearItems;
 import io.github.tpwalke2.plausiblyvanilla.content.grinder.OreGrinder;
+import io.github.tpwalke2.plausiblyvanilla.content.haste.HastePotions;
+import io.github.tpwalke2.plausiblyvanilla.content.haste.SilverfishScale;
 import io.github.tpwalke2.plausiblyvanilla.content.press.ItemPress;
 import io.github.tpwalke2.plausiblyvanilla.content.press.PrintingPlatenItems;
 import java.util.ArrayList;
@@ -17,6 +19,7 @@ import java.util.List;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
@@ -47,6 +50,7 @@ public final class ContentCatalog {
         items.addAll(PlacerArmItems.ALL);
         items.add(BlockPlacer.ITEM);
         items.add(MobFarm.ITEM);
+        items.add(SilverfishScale.ITEM);
         return List.copyOf(items);
     }
 
@@ -65,6 +69,10 @@ public final class ContentCatalog {
 
     public static List<Declaration<RecipeSerializer<?>>> recipeSerializers() {
         return List.of(OreGrinder.RECIPE_SERIALIZER);
+    }
+
+    public static List<Declaration<Potion>> potions() {
+        return HastePotions.ALL;
     }
 
     public static List<Declaration<DataComponentType<?>>> enchantmentEffectComponents() {
