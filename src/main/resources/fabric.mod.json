@@ -9,8 +9,8 @@
   "environment": "*",
   "classTweaker": "plausiblyvanilla.classtweaker",
   "entrypoints": {
-    "main": ["io.github.tpwalke2.plausiblyvanilla.fabric.PlausiblyVanillaMod"],
-    "client": ["io.github.tpwalke2.plausiblyvanilla.fabric.PlausiblyVanillaClient"]
+    "main": ["com.tpwalke2.plausiblyvanilla.fabric.PlausiblyVanillaMod"],
+    "client": ["com.tpwalke2.plausiblyvanilla.fabric.PlausiblyVanillaClient"]
   },
   "depends": {
     "fabricloader": ">=${loader_version}",

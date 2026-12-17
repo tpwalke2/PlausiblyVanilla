@@ -2,7 +2,6 @@
 
 Unscheduled. Not in the 1.0 spec; each needs the Charter inclusion test before it becomes a ticket.
 
-- Rename package namespace `io.github.tpwalke2` to `com.tpwalke2`.
 - Quartz doors and trapdoors.
 - Glass block variants (slabs, stairs, etc.).
 - Documentation per audience: players, server admins, datapack authors, modpack editors, potential contributors. List is non-exhaustive; needs a grilling session to settle the right set of audiences first.
