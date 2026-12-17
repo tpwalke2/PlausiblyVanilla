@@ -1,0 +1,42 @@
+{
+  "parent": "plausiblyvanilla:blaze_power_core",
+  "display": {
+    "icon": {
+      "id": "plausiblyvanilla:block_breaker"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla.block_breaker.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla.block_breaker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "plausiblyvanilla:block_breaker"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "plausiblyvanilla:breaker_head_wood",
+      "plausiblyvanilla:breaker_head_stone",
+      "plausiblyvanilla:breaker_head_gold",
+      "plausiblyvanilla:breaker_head_iron",
+      "plausiblyvanilla:breaker_head_diamond",
+      "plausiblyvanilla:breaker_head_netherite"
+    ]
+  }
+}

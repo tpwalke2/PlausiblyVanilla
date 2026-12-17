@@ -114,6 +114,7 @@ All datapack JSON, vanilla criteria only, no new root tab (hang off vanilla tabs
 - Blaze rod obtained unlocks Core recipe + "Blaze Power" advancement. Core obtained unlocks all Machine recipes. Machine obtained unlocks its tool item recipes.
 - All visible; Spawner Heart hidden until a Block Breaker first destroys a spawner.
 - Custom criterion only as a named exception (none planned). Detail: `docs/wayfinder/tickets/16-advancement-tree.md`.
+- Built (ticket 16): 13 advancements under `data/plausiblyvanilla/advancement/`, all `inventory_changed`, no code. Chain: `blaze_power` (parent `minecraft:nether/obtain_blaze_rod`, blaze rod, unlocks Core recipe) > `blaze_power_core` (unlocks the 5 Machine recipes) > one per Machine (unlocks its 6 tool recipes; Mob Farm has none) with `*_upgrade` children for Grinder, Breaker, Placer (any tier-stone-or-better tool tag); `fuel_efficiency` (book or enchanted item), `silverfish_scale` (child of `blaze_power`), `spawner_heart` (hidden, goal frame, child of `block_breaker`; completes on obtaining a Heart, which only a Breaker destroying a spawner yields). Tree is 13 not ~10: Blaze Power entry and Core are separate so the rod hint and the Machine unlock each have a trigger. Game tests: `AdvancementTreeGameTest` (load check, parents, hidden flag, reward recipes exist, unlock chain, hidden trigger).
 
 ## Testing per feature
 

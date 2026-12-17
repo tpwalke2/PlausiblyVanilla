@@ -1,0 +1,32 @@
+{
+  "parent": "plausiblyvanilla:blaze_power",
+  "display": {
+    "icon": {
+      "id": "plausiblyvanilla:silverfish_scale"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla.silverfish_scale.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla.silverfish_scale.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "scale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "plausiblyvanilla:silverfish_scale"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
