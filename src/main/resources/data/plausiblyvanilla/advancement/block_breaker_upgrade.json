@@ -1,0 +1,30 @@
+{
+  "parent": "plausiblyvanilla:block_breaker",
+  "display": {
+    "icon": {
+      "id": "plausiblyvanilla:breaker_head_iron"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla.block_breaker_upgrade.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla.block_breaker_upgrade.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "head": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#plausiblyvanilla:breaker_head/tier_stone"
+          }
+        ]
+      }
+    }
+  }
+}
