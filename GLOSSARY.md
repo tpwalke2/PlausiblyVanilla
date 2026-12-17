@@ -10,6 +10,10 @@
 
 **Gap**: A vanilla automation shortfall the mod addresses. Seed gaps: ore doubling, item processing, autocrafting, mob farming. Not an exhaustive list.
 
+**Mod family**: Plausibly Vanilla's three standalone mods (Machines, Brewing, Blocks) sharing ethos, Minecraft pin and pipeline; no hard dependency between them. ADR 0002.
+
+**Pattern-copy rule**: Blocks' scope test. A block qualifies if Mojang already makes that pattern for a comparable block family; it may recombine existing behaviors but invents no new system.
+
 **Inclusion test**: The Charter test deciding whether an idea belongs in this mod, a separate mod, or nowhere.
 
 **Grinding gear set**: Tool item of the Ore Grinder. Tiers follow vanilla tools (wood, stone, gold, iron, diamond, netherite). Its tier gates which recipes run; its enchantments shape the result.
