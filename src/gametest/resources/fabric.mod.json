@@ -6,26 +6,26 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [
-      "io.github.tpwalke2.plausiblyvanilla.gametest.SmokeGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.TuningReloadGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.LootInjectionGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.MachineBaseGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.BlazePowerCoreGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.GrindingGearGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.OreGrinderGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.FuelEfficiencyGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.ItemPressGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.BlockBreakerGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.SpawnerHeartGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.BlockPlacerGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.MobFarmGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.ItemPressRecipeFillGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.SilverfishScaleGameTest",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.AdvancementTreeGameTest"
+      "com.tpwalke2.plausiblyvanilla.gametest.SmokeGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.TuningReloadGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.LootInjectionGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.MachineBaseGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.BlazePowerCoreGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.GrindingGearGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.OreGrinderGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.FuelEfficiencyGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.ItemPressGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.BlockBreakerGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.SpawnerHeartGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.BlockPlacerGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.MobFarmGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.ItemPressRecipeFillGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.SilverfishScaleGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.AdvancementTreeGameTest"
     ],
     "main": [
-      "io.github.tpwalke2.plausiblyvanilla.gametest.fixture.FixtureMachine",
-      "io.github.tpwalke2.plausiblyvanilla.gametest.fixture.FarmEnvironment"
+      "com.tpwalke2.plausiblyvanilla.gametest.fixture.FixtureMachine",
+      "com.tpwalke2.plausiblyvanilla.gametest.fixture.FarmEnvironment"
     ]
   },
   "depends": {
