@@ -46,7 +46,7 @@ Any mixin MUST be listed under its feature as a justified exception. Currently n
 
 ### F0 Foundation
 
-- Scope: Gradle scaffold, `gradle.properties` versions, three layers, ArchUnit layer test, reloadable tuning listener, catch-log-continue wrapper, generic loot injection (`<modid>:inject/<ns>/<path>`), config with schema version, all CI (GitHub Actions `build`: JUnit, ArchUnit, JSON-load check, server game tests). Plus manual Modrinth publish workflow (`publish.yml`, `modrinth-publish` environment, Minotaur, channels by ref) per Architecture Charter "Releases and versioning".
+- Scope: Gradle scaffold, `gradle.properties` versions, three layers, ArchUnit layer test, reloadable tuning listener, catch-log-continue wrapper, generic loot injection (`<modid>:inject/<ns>/<path>`), all CI (GitHub Actions `build`: JUnit, ArchUnit, JSON-load check, server game tests). Plus manual Modrinth publish workflow (`publish.yml`, `modrinth-publish` environment, Minotaur, channels by ref) per Architecture Charter "Releases and versioning".
 - Hooks: reload listener (`fabric-resource-loader-v1`; applies tuning on `/reload`, datapack registries load only with the world), `LootTableEvents.MODIFY` (`fabric-loot-api-v3`; appends the inject pool, runs through `Guard`). Inject tables are indexed from loaded mods at startup because the loot-table registry lookup cannot test existence mid-load (a missing reference aborts the reload), so inject tables in world datapacks are not picked up. Mixins: none.
 - Code over data: tuning listener and codec, loot-injection loop (data cannot express either).
 - Prerequisite: research ticket on 26.x game-test setup.

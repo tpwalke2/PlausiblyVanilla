@@ -53,7 +53,9 @@ Fails 1 or 3: out. Passes 1 and 3 but neither 2 nor 4: separate mod.
 - Mod icon: pixel icon derived from the Blaze Power Core texture, listed in the manifest. Not required for alpha or beta; final art required for 1.0.
 
 ### Progression
-- Progression MUST be guided by advancements and recipe-book unlocks.
+- Every crafting recipe MUST have a recipe-book unlock, triggered by obtaining its direct ingredient unless a mod's progression gates it (e.g. Blaze Power Core).
+- A mod with progression MUST guide it with visible advancements. A mod without progression ships recipe-book unlocks only.
+- MUST NOT create an advancement tab; advancements hang off vanilla tabs.
 - MUST NOT ship a guidebook. Tooltips stay minimal (vanilla-style lore only).
 
 ### Configurability
