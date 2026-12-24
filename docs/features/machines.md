@@ -1,10 +1,10 @@
-# Feature Map
+# Machines Feature Map
 
-Build-ready scope per feature. Vocabulary in `GLOSSARY.md`; rules in `docs/charter.md` (design) and `docs/architecture-charter.md` (code). Balance numbers deferred to build; all tuning data-driven.
+Build-ready scope per feature. Vocabulary in `GLOSSARY.md`; rules in `docs/charter.md` and `docs/charters/machines.md` (design), `docs/architecture-charter.md` (code). Balance numbers deferred to build; all tuning data-driven.
 
 ## Build order
 
-F0 → F1 → F2 → F3 → F4 → F5 → F6 → F7
+F0 → F1 → F2 → F3 → F4 → F5 → F6. Machines 1.0 needs all of them. F7 is moving to Brewing (ADR 0002, issue #49) and does not gate Machines 1.0.
 
 | Feature | Depends on |
 |---------|-----------|
@@ -15,7 +15,7 @@ F0 → F1 → F2 → F3 → F4 → F5 → F6 → F7
 | F4 Item Press | F1 |
 | F5 Block Breaker + Block Placer | F1 |
 | F6 Mob Farm + Spawner Heart | F1, F5 |
-| F7 Silverfish Scale + Haste | F0 only; order free |
+| F7 Silverfish Scale + Haste (moving to Brewing) | F0 only; order free |
 
 F3's tag (`#plausiblyvanilla:enchantable/fuel_efficiency`) grows as F4, F5 tool items land.
 
@@ -101,7 +101,7 @@ Any mixin MUST be listed under its feature as a justified exception. Currently n
 - Code over data: spawn logic, Heart-to-block mob-type transfer.
 - Built (ticket 14): `content/farm` `MobFarmBlockEntity` (fuel slot + one Spawner Heart slot, no inputs, no outputs; hoppers never reach the Heart) over the machine base. One Operation = one spawner cycle: a delay rolled like a vanilla spawner's (min-max inclusive, kept until the cycle completes, saved as `cycle_delay`), then one vanilla spawn wave. `FarmSpawner` reads the Heart's `custom_data`, checks `SpawnData`/`SpawnPotentials` with `SpawnData.CODEC`/`LIST_CODEC`, loads them with the tuned settings and `Delay` 0 into a fresh vanilla `BaseSpawner` and calls `serverTick` once, so spawn rules, positions, the per-wave cap and `finalizeSpawn` are vanilla's. With non-empty `SpawnPotentials` the `SpawnData` is dropped, so each wave draws a weighted potential (vanilla redraws after every wave). `PersistenceRequired` is stripped from every entity tag, so farm mobs always despawn normally. A Heart is refused (no Operation, nothing spent) when it names no mob, more than one mob type, a mob outside `#plausiblyvanilla:spawner_heart_mobs`, or data that does not parse. The farm pauses (holds progress, spends nothing, aborts nothing) while no player is within `required_player_range` (128, vanilla's `hasNearbyAlivePlayer` check), while its mob cap is full (mobs of the Heart's type within `spawn_range` of the block, as vanilla counts), or while the `spawnerBlocksWork` gamerule is off. Cost: `fuel_cost` + Efficiency level x `fuel_surcharge_per_efficiency_level`, Fuel Efficiency scales the surcharge (`FuelCost`); cycle: `core/farm/MobFarmCycle` (delay / (1 + Efficiency x `efficiency_speedup_per_level`)). The Heart never wears. Unlike the other Machines the farm gives off no light when lit: a vanilla spawner gives none, and light 13 beside it lifts its spawn area past the monster light limit and stops monster spawns. Tuning: `tuning/mob_farm.json` (vanilla spawner defaults: delay 200-800, count 4, cap 6, range 4; player range 128). Machine recipe: Core, 4 iron bars, 2 blaze rods, 2 nether bricks (block). Placeholder art. Game tests needing a player run in their own test environments (`plausiblyvanilla-test:mob_farm`, `:mob_farm_range`, midnight), because players are level-wide and a farm only runs near one; Their environments hold the test-only type `plausiblyvanilla-test:farm_session` (`FarmEnvironment`): setup shortens the cycle via `Tunings.currentSet()`, teardown removes every player and restores the tuning, and the runner tears down passed or failed batches alike.
 
-### F7 Silverfish Scale + Haste potions
+### F7 Silverfish Scale + Haste potions (moving to Brewing)
 
 - Scope: player-kill-only 15% scale drop (+5% per Looting). Awkward + scale = Haste (3:00 / 8:00 / II 1:30, vanilla splash/lingering scaling). Fermented spider eye on Haste = Mining Fatigue (1:30 / 4:00, no tier II). One advancement hook, no machine interaction.
 - Hooks: none. Mixins: none.
