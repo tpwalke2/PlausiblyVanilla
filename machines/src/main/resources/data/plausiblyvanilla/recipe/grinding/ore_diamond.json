@@ -1,6 +1,0 @@
-{
-  "type": "plausiblyvanilla:grinding",
-  "ingredient": ["minecraft:diamond_ore", "minecraft:deepslate_diamond_ore"],
-  "min_tier": "iron",
-  "loot_table": "plausiblyvanilla:grinding/diamond"
-}

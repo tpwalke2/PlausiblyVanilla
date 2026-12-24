@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "input": "plausiblyvanilla_machines:printing_platen_stone",
+  "material": "#minecraft:gold_tool_materials",
+  "material_count": 8,
+  "result": {
+    "id": "plausiblyvanilla_machines:printing_platen_gold"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "plausiblyvanilla_machines:grinding",
+  "ingredient": ["minecraft:gold_ore", "minecraft:deepslate_gold_ore"],
+  "min_tier": "iron",
+  "loot_table": "plausiblyvanilla_machines:grinding/gold"
+}

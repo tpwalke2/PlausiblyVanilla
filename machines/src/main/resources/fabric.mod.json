@@ -7,10 +7,10 @@
   "authors": ["tpwalke2"],
   "license": "MIT",
   "environment": "*",
-  "classTweaker": "plausiblyvanilla.classtweaker",
+  "classTweaker": "plausiblyvanilla_machines.classtweaker",
   "entrypoints": {
-    "main": ["com.tpwalke2.plausiblyvanilla.fabric.PlausiblyVanillaMod"],
-    "client": ["com.tpwalke2.plausiblyvanilla.fabric.PlausiblyVanillaClient"]
+    "main": ["com.tpwalke2.plausiblyvanilla.machines.fabric.PlausiblyVanillaMod"],
+    "client": ["com.tpwalke2.plausiblyvanilla.machines.fabric.PlausiblyVanillaClient"]
   },
   "depends": {
     "fabricloader": ">=${loader_version}",

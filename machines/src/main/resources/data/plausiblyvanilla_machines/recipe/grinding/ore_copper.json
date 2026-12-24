@@ -1,0 +1,6 @@
+{
+  "type": "plausiblyvanilla_machines:grinding",
+  "ingredient": ["minecraft:copper_ore", "minecraft:deepslate_copper_ore"],
+  "min_tier": "stone",
+  "loot_table": "plausiblyvanilla_machines:grinding/copper"
+}

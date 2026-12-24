@@ -1,6 +1,0 @@
-{
-  "type": "plausiblyvanilla:grinding",
-  "ingredient": "minecraft:amethyst_block",
-  "min_tier": "netherite",
-  "loot_table": "plausiblyvanilla-test:grinding/netherite_only"
-}

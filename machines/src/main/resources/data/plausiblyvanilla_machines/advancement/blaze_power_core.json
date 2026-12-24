@@ -1,0 +1,41 @@
+{
+  "parent": "plausiblyvanilla_machines:blaze_power",
+  "display": {
+    "icon": {
+      "id": "plausiblyvanilla_machines:blaze_power_core"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla_machines.blaze_power_core.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla_machines.blaze_power_core.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "plausiblyvanilla_machines:blaze_power_core"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "plausiblyvanilla_machines:ore_grinder",
+      "plausiblyvanilla_machines:item_press",
+      "plausiblyvanilla_machines:block_breaker",
+      "plausiblyvanilla_machines:block_placer",
+      "plausiblyvanilla_machines:mob_farm"
+    ]
+  }
+}

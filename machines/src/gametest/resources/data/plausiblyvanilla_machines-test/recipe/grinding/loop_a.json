@@ -1,0 +1,6 @@
+{
+  "type": "plausiblyvanilla_machines:grinding",
+  "ingredient": "minecraft:poppy",
+  "min_tier": "wood",
+  "loot_table": "plausiblyvanilla_machines-test:grinding/loop_a"
+}

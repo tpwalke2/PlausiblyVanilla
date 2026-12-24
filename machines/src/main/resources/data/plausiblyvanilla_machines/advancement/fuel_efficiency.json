@@ -1,0 +1,61 @@
+{
+  "parent": "plausiblyvanilla_machines:blaze_power_core",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla_machines.fuel_efficiency.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla_machines.fuel_efficiency.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:enchanted_book"
+            ],
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "plausiblyvanilla_machines:fuel_efficiency"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "tool": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "plausiblyvanilla_machines:fuel_efficiency"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "book",
+      "tool"
+    ]
+  ]
+}

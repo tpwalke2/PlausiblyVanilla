@@ -1,0 +1,30 @@
+{
+  "parent": "plausiblyvanilla_machines:block_placer",
+  "display": {
+    "icon": {
+      "id": "plausiblyvanilla_machines:placer_arm_iron"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla_machines.block_placer_upgrade.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla_machines.block_placer_upgrade.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "arm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#plausiblyvanilla_machines:placer_arm/tier_stone"
+          }
+        ]
+      }
+    }
+  }
+}

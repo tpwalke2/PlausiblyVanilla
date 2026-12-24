@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "plausiblyvanilla_machines:blaze_power_core",
+    "I": "minecraft:iron_bars",
+    "N": "minecraft:nether_bricks",
+    "R": "minecraft:blaze_rod"
+  },
+  "pattern": [
+    "IRI",
+    "NBN",
+    "IRI"
+  ],
+  "result": {
+    "id": "plausiblyvanilla_machines:mob_farm"
+  }
+}

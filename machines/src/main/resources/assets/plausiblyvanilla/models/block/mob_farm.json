@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "plausiblyvanilla:block/mob_farm_front",
-    "side": "plausiblyvanilla:block/mob_farm_side",
-    "top": "plausiblyvanilla:block/mob_farm_top"
-  }
-}

@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "plausiblyvanilla:ore_grinder",
-    "plausiblyvanilla:item_press",
-    "plausiblyvanilla:block_breaker",
-    "plausiblyvanilla:block_placer",
-    "plausiblyvanilla:mob_farm"
+    "plausiblyvanilla_machines:ore_grinder",
+    "plausiblyvanilla_machines:item_press",
+    "plausiblyvanilla_machines:block_breaker",
+    "plausiblyvanilla_machines:block_placer",
+    "plausiblyvanilla_machines:mob_farm"
   ]
 }

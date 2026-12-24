@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "plausiblyvanilla_machines:blaze_power_core",
+    "C": "minecraft:cobblestone",
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:piston"
+  },
+  "pattern": [
+    "III",
+    "CBC",
+    "CPC"
+  ],
+  "result": {
+    "id": "plausiblyvanilla_machines:block_breaker"
+  }
+}

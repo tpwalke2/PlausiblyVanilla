@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "input": "plausiblyvanilla_machines:breaker_head_iron",
+  "material": "#minecraft:diamond_tool_materials",
+  "material_count": 8,
+  "result": {
+    "id": "plausiblyvanilla_machines:breaker_head_diamond"
+  }
+}

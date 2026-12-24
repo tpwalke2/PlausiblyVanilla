@@ -1,6 +1,6 @@
 loom {
     // Menu types have no public constructor; see the file for the two entries.
-    accessWidenerPath = file("src/main/resources/plausiblyvanilla.classtweaker")
+    accessWidenerPath = file("src/main/resources/plausiblyvanilla_machines.classtweaker")
 }
 
 dependencies {

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "#minecraft:planks",
+    "K": "minecraft:wooden_pickaxe"
+  },
+  "pattern": [
+    "PPP",
+    "PKP",
+    "PPP"
+  ],
+  "result": {
+    "id": "plausiblyvanilla_machines:breaker_head_wood"
+  }
+}
