@@ -21,7 +21,8 @@
       "com.tpwalke2.plausiblyvanilla.gametest.MobFarmGameTest",
       "com.tpwalke2.plausiblyvanilla.gametest.ItemPressRecipeFillGameTest",
       "com.tpwalke2.plausiblyvanilla.gametest.SilverfishScaleGameTest",
-      "com.tpwalke2.plausiblyvanilla.gametest.AdvancementTreeGameTest"
+      "com.tpwalke2.plausiblyvanilla.gametest.AdvancementTreeGameTest",
+      "com.tpwalke2.plausiblyvanilla.gametest.BlocksMotionGameTest"
     ],
     "main": [
       "com.tpwalke2.plausiblyvanilla.gametest.fixture.FixtureMachine",
