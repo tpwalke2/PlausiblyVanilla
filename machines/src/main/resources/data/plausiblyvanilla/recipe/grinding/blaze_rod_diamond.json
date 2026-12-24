@@ -1,6 +1,0 @@
-{
-  "type": "plausiblyvanilla:grinding",
-  "ingredient": "minecraft:blaze_rod",
-  "min_tier": "diamond",
-  "loot_table": "plausiblyvanilla:grinding/blaze_rod_diamond"
-}

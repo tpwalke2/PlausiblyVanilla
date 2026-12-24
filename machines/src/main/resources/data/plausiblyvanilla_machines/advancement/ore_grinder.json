@@ -1,0 +1,42 @@
+{
+  "parent": "plausiblyvanilla_machines:blaze_power_core",
+  "display": {
+    "icon": {
+      "id": "plausiblyvanilla_machines:ore_grinder"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla_machines.ore_grinder.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla_machines.ore_grinder.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "plausiblyvanilla_machines:ore_grinder"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "plausiblyvanilla_machines:grinding_gear_wood",
+      "plausiblyvanilla_machines:grinding_gear_stone",
+      "plausiblyvanilla_machines:grinding_gear_gold",
+      "plausiblyvanilla_machines:grinding_gear_iron",
+      "plausiblyvanilla_machines:grinding_gear_diamond",
+      "plausiblyvanilla_machines:grinding_gear_netherite"
+    ]
+  }
+}

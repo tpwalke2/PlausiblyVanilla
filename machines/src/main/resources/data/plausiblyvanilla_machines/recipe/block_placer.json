@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "plausiblyvanilla_machines:blaze_power_core",
+    "C": "minecraft:cobblestone",
+    "D": "minecraft:dropper",
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:piston"
+  },
+  "pattern": [
+    "IPI",
+    "CBC",
+    "CDC"
+  ],
+  "result": {
+    "id": "plausiblyvanilla_machines:block_placer"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "minecraft:nether/obtain_blaze_rod",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_rod"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla_machines.blaze_power.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla_machines.blaze_power.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "blaze_rod": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:blaze_rod"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "plausiblyvanilla_machines:blaze_power_core"
+    ]
+  }
+}

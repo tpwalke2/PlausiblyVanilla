@@ -1,0 +1,30 @@
+{
+  "parent": "plausiblyvanilla_machines:ore_grinder",
+  "display": {
+    "icon": {
+      "id": "plausiblyvanilla_machines:grinding_gear_stone"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla_machines.ore_grinder_upgrade.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla_machines.ore_grinder_upgrade.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#plausiblyvanilla_machines:grinding_gear/tier_stone"
+          }
+        ]
+      }
+    }
+  }
+}

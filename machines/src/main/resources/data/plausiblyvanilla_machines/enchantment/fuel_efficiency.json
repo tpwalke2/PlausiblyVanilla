@@ -1,0 +1,30 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.plausiblyvanilla_machines.fuel_efficiency"
+  },
+  "effects": {
+    "plausiblyvanilla_machines:fuel_surcharge_factor": {
+      "type": "minecraft:multiply",
+      "factor": {
+        "type": "minecraft:linear",
+        "base": 0.75,
+        "per_level_above_first": -0.25
+      }
+    }
+  },
+  "max_cost": {
+    "base": 60,
+    "per_level_above_first": 10
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "any"
+  ],
+  "supported_items": "#plausiblyvanilla_machines:enchantable/fuel_efficiency",
+  "weight": 2
+}

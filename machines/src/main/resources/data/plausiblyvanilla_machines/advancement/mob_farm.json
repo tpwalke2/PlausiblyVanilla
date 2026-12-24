@@ -1,0 +1,32 @@
+{
+  "parent": "plausiblyvanilla_machines:blaze_power_core",
+  "display": {
+    "icon": {
+      "id": "plausiblyvanilla_machines:mob_farm"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla_machines.mob_farm.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla_machines.mob_farm.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "plausiblyvanilla_machines:mob_farm"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

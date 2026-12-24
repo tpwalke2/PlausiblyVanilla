@@ -1,6 +1,0 @@
-{
-  "type": "plausiblyvanilla:grinding",
-  "ingredient": ["minecraft:lapis_ore", "minecraft:deepslate_lapis_ore"],
-  "min_tier": "stone",
-  "loot_table": "plausiblyvanilla:grinding/lapis"
-}

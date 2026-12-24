@@ -1,0 +1,6 @@
+{
+  "type": "plausiblyvanilla_machines:grinding",
+  "ingredient": "minecraft:nether_quartz_ore",
+  "min_tier": "wood",
+  "loot_table": "plausiblyvanilla_machines:grinding/nether_quartz"
+}

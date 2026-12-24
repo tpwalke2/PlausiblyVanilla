@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "plausiblyvanilla:block/item_press_front_on",
-    "side": "plausiblyvanilla:block/item_press_side",
-    "top": "plausiblyvanilla:block/item_press_top"
-  }
-}

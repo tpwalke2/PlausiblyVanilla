@@ -1,6 +1,0 @@
-{
-  "type": "plausiblyvanilla:grinding",
-  "ingredient": ["minecraft:coal_ore", "minecraft:deepslate_coal_ore"],
-  "min_tier": "wood",
-  "loot_table": "plausiblyvanilla:grinding/coal"
-}

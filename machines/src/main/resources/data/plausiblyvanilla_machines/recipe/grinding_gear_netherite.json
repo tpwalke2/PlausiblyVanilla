@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smithing_transform",
+  "category": "equipment",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "plausiblyvanilla_machines:grinding_gear_diamond",
+  "addition": "#minecraft:netherite_tool_materials",
+  "result": {
+    "id": "plausiblyvanilla_machines:grinding_gear_netherite"
+  }
+}

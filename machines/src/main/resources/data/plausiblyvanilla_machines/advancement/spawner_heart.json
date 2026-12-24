@@ -1,0 +1,32 @@
+{
+  "parent": "plausiblyvanilla_machines:block_breaker",
+  "display": {
+    "icon": {
+      "id": "plausiblyvanilla_machines:spawner_heart"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla_machines.spawner_heart.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla_machines.spawner_heart.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "heart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "plausiblyvanilla_machines:spawner_heart"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

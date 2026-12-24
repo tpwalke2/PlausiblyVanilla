@@ -1,0 +1,42 @@
+{
+  "parent": "plausiblyvanilla_machines:blaze_power_core",
+  "display": {
+    "icon": {
+      "id": "plausiblyvanilla_machines:item_press"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla_machines.item_press.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla_machines.item_press.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "plausiblyvanilla_machines:item_press"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "plausiblyvanilla_machines:printing_platen_wood",
+      "plausiblyvanilla_machines:printing_platen_stone",
+      "plausiblyvanilla_machines:printing_platen_gold",
+      "plausiblyvanilla_machines:printing_platen_iron",
+      "plausiblyvanilla_machines:printing_platen_diamond",
+      "plausiblyvanilla_machines:printing_platen_netherite"
+    ]
+  }
+}
