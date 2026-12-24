@@ -7,3 +7,7 @@ pluginManagement {
 }
 
 rootProject.name = 'PlausiblyVanilla'
+
+// One subproject per mod, plus unpublished test code shared by their test source sets (ADR 0002).
+include 'machines'
+include 'test-support'

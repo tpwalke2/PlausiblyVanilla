@@ -48,4 +48,4 @@ jobs:
             *) V="$BASE-$MODRINTH_VERSION_TYPE.$RUN_NUMBER" ;;
           esac
           echo "Publishing $V ($MODRINTH_VERSION_TYPE)"
-          ./gradlew build modrinth -Pmod_version="$V"
+          ./gradlew :machines:build :machines:modrinth -Pmod_version="$V"

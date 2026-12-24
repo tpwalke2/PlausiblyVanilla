@@ -21,7 +21,7 @@ jobs:
           java-version: 25
           distribution: microsoft
       - uses: gradle/actions/setup-gradle@v6
-      # build runs check: JUnit (core), ArchUnit layers, shipped-JSON check, headless server game tests.
+      # build runs check: JUnit (core, layers, shipped files), one headless game-test server per mod.
       - run: ./gradlew build
       - uses: actions/upload-artifact@v7
         if: failure()
@@ -29,5 +29,6 @@ jobs:
           name: reports
           path: |
             build/reports/
-            build/test-results/
-            build/run/gameTest/logs/
+            */build/reports/
+            */build/test-results/
+            */build/run/gameTest/logs/
