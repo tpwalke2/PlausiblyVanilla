@@ -3,6 +3,8 @@ label: wayfinder:map
 ---
 # PlausiblyVanilla Map
 
+> Pre-split history (Machines). Current rules: `docs/charter.md`, ADR 0002.
+
 ## Destination
 
 Three artifacts, then stop (no implementation):

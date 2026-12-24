@@ -1,6 +1,8 @@
 # Placeholder textures
 
-Every placeholder texture shipped, with its source. Rules: `docs/charter.md` "Assets". Placeholders use final filenames, so final art replaces the file only. Alpha/beta MAY ship placeholders; 1.0 MUST NOT (this list empty).
+Every placeholder texture shipped, with its source, one section per mod. Rules: `docs/charter.md` "Assets". A mod's section MUST be empty at its 1.0.
+
+## Machines
 
 | File | Placeholder source | Added |
 |------|--------------------|-------|
@@ -50,4 +52,15 @@ Every placeholder texture shipped, with its source. Rules: `docs/charter.md` "As
 | `assets/plausiblyvanilla/textures/block/mob_farm_front_on.png` | copy of `block_breaker_front_on.png`; needs its own art | ticket 14 |
 | `assets/plausiblyvanilla/textures/block/mob_farm_side.png` | copy of `block_breaker_side.png`; needs its own art | ticket 14 |
 | `assets/plausiblyvanilla/textures/block/mob_farm_top.png` | copy of `block_breaker_top.png`; needs its own art | ticket 14 |
+
+## Brewing
+
+Path moves with the Brewing split (issue #49).
+
+| File | Placeholder source | Added |
+|------|--------------------|-------|
 | `assets/plausiblyvanilla/textures/item/silverfish_scale.png` | copy of vanilla `item/iron_nugget`; needs its own scale art | ticket 15 |
+
+## Blocks
+
+None yet.

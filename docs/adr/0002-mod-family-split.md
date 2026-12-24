@@ -18,11 +18,11 @@ PlausiblyVanilla becomes a family of three standalone Fabric mods in one monorep
 - No mod creates an advancement tab. Brewing's one advancement (scale obtained) hangs off `minecraft:nether/brew_potion`. Blocks ships recipe-book unlocks only, as vanilla building blocks do.
 - Asset rules (vanilla-derived placeholders, final filenames, vanilla glint and GUI, no baked textures or colors in code) are family-wide; furnace look, tool recolor and Spawner Heart tint are Machines. Each mod's icon comes from its own signature texture. Stained glass uses per-color texture files, as vanilla does.
 - Old id `plausiblyvanilla` retired; no build was published, so no migration shim.
-- `docs/charter.md` becomes the family charter; per-mod charters in `docs/charters/`. A per-mod charter may add or tighten rules, never loosen or restate family ones.
-- An idea passes the family gate (vanilla-plausible, no new mobs, worldgen or energy system) or is out. Then it routes to the mod whose scope test it matches, or is parked as a possible sibling needing its own ADR.
-- Anything powered belongs in Machines. The Completion rule moves to Brewing and covers brew paths only.
+- `docs/charter.md` becomes the family charter; per-mod charters in `docs/charters/`. A per-mod charter may add or tighten rules, never loosen or restate family ones; an exception for one mod is made in the family charter. Rules carry no numbers; cite file plus heading. Old rule numbers survive only in frozen docs.
+- An idea passes the family gate (vanilla-plausible, no new mobs, worldgen or energy system) or is out. Then it routes to the mod whose scope test it matches, or is parked in `docs/future-ideas.md` as a possible sibling needing its own ADR.
+- Anything powered belongs in Machines. The Completion rule moves to Brewing, covers brew paths only, and its limit changes from one item to at most one new item per effect.
 - Blocks rule: copy a pattern Mojang already uses for a comparable block family; recombine existing behaviors, invent no new system. Hand-only quartz door and trapdoor are the one deliberate recombination: redstone and wind charges do not move them, and zombies and vindicators cannot break or open the door (mixin).
 - Glass faces cull against same color in any shape, vanilla glass included.
 - Brewery and Nitrate/Sulfur (wayfinder ticket 11) stay unscheduled possible siblings.
 
-See `.scratch/plausibly-vanilla-family/spec.md`.
+Tracking: GitHub issue #40. Local spec (gitignored): `.scratch/plausibly-vanilla-family/spec.md`.
