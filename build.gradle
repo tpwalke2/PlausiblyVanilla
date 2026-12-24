@@ -1,107 +1,115 @@
+// Shared build logic for the mod family. A mod's own build.gradle holds only what differs per mod.
 plugins {
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
-    id 'java'
-    id 'com.modrinth.minotaur' version '2.8.7'
+    id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+    id 'com.modrinth.minotaur' version "${minotaur_version}" apply false
 }
 
-version = "${project.mod_version}+${project.minecraft_version}"
-group = project.maven_group
+// Shipped mods. Adding one: include it in settings.gradle and list it here.
+def mods = [project(':machines')]
 
-base {
-    archivesName = project.archives_base_name
-}
+subprojects {
+    apply plugin: 'net.fabricmc.fabric-loom'
+    apply plugin: 'java'
 
+    group = project.maven_group
 
-dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
-    testImplementation platform("org.junit:junit-bom:${project.junit_version}")
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    testImplementation "com.tngtech.archunit:archunit-junit5:${project.archunit_version}"
-}
-
-loom {
-    // Menu types have no public constructor; see the file for the two entries.
-    accessWidenerPath = file("src/main/resources/plausiblyvanilla.classtweaker")
-}
-
-fabricApi {
-    configureTests {
-        createSourceSet = true
-        modId = "${project.mod_id}-test"
-        enableGameTests = true
-        enableClientGameTests = false
-        eula = true
-    }
-}
-
-dependencies {
-    // Fabric API is pulled per module so the list shows exactly which hooks the mod touches.
-    // resource-loader: reloadable tuning listener. The game-test module serves the gametest source set.
-    implementation fabricApi.module("fabric-resource-loader-v1", project.fabric_api_version)
-    implementation fabricApi.module("fabric-loot-api-v3", project.fabric_api_version)
-    // registry-sync: lets a mod register blocks on the client (vanilla has frozen block intrusive holders by then).
-    implementation fabricApi.module("fabric-registry-sync-v0", project.fabric_api_version)
-    gametestImplementation fabricApi.module("fabric-gametest-api-v1", project.fabric_api_version)
-}
-
-processResources {
-    inputs.property 'version', project.version
-    inputs.property 'minecraft_version', project.minecraft_version
-    inputs.property 'loader_version', project.loader_version
-    inputs.property 'mod_id', project.mod_id
-    inputs.property 'mod_name', project.mod_name
-    inputs.property 'mod_description', project.mod_description
-    inputs.property 'java_version', project.java_version
-
-    filesMatching('fabric.mod.json') {
-        expand project.properties.subMap(['version', 'minecraft_version', 'loader_version', 'mod_id', 'mod_name', 'mod_description', 'java_version'])
-    }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.release = Integer.parseInt(project.java_version)
-    options.encoding = 'UTF-8'
-}
-
-java {
-    withSourcesJar()
-}
-
-test {
-    useJUnitPlatform()
-}
-
-jar {
-    inputs.property 'archivesName', project.base.archivesName
-    from('LICENSE') {
-        rename { "${it}_${project.base.archivesName.get()}" }
-    }
-}
-
-tasks.named('processGametestResources') {
-    inputs.property 'version', project.version
-    inputs.property 'mod_id', project.mod_id
-    inputs.property 'mod_name', project.mod_name
-
-    filesMatching('fabric.mod.json') {
-        expand project.properties.subMap(['version', 'mod_id', 'mod_name'])
-    }
-}
-
-// Publishing: driven by .github/workflows/publish.yml (manual, environment-gated).
-// MODRINTH_TOKEN and MODRINTH_VERSION_TYPE (release|beta|alpha) come from the workflow.
-modrinth {
-    token = System.getenv('MODRINTH_TOKEN')
-    projectId = project.modrinth_project_id
-    versionNumber = project.version.toString()
-    versionType = System.getenv('MODRINTH_VERSION_TYPE') ?: 'alpha'
-    uploadFile = tasks.jar
-    gameVersions = [project.minecraft_version]
-    loaders = ['fabric']
     dependencies {
-        required.project 'fabric-api'
+        minecraft "com.mojang:minecraft:${project.minecraft_version}"
+
+        testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+        testImplementation "com.tngtech.archunit:archunit-junit5:${project.archunit_version}"
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.release = Integer.parseInt(project.java_version)
+        options.encoding = 'UTF-8'
+    }
+
+    tasks.named('test') {
+        useJUnitPlatform()
+    }
+}
+
+configure(mods) {
+    apply plugin: 'com.modrinth.minotaur'
+
+    version = "${project.mod_version}+${project.minecraft_version}"
+
+    base {
+        archivesName = project.archives_base_name
+    }
+
+    java {
+        withSourcesJar()
+    }
+
+    // Own src/gametest, test mod and server per mod. Siblings are never on its classpath, so only this mod loads.
+    fabricApi {
+        configureTests {
+            createSourceSet = true
+            modId = "${project.mod_id}-test"
+            enableGameTests = true
+            enableClientGameTests = false
+            eula = true
+        }
+    }
+
+    dependencies {
+        implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+        gametestImplementation fabricApi.module("fabric-gametest-api-v1", project.fabric_api_version)
+
+        // Test source sets only: test-support never reaches a shipped jar.
+        testImplementation project(':test-support')
+        gametestImplementation project(':test-support')
+        // The entrypoint check reads compiled game tests and the test mod's fabric.mod.json.
+        testRuntimeOnly sourceSets.gametest.output
+    }
+
+    processResources {
+        inputs.property 'version', project.version
+        inputs.property 'minecraft_version', project.minecraft_version
+        inputs.property 'loader_version', project.loader_version
+        inputs.property 'mod_id', project.mod_id
+        inputs.property 'mod_name', project.mod_name
+        inputs.property 'mod_description', project.mod_description
+        inputs.property 'java_version', project.java_version
+
+        filesMatching('fabric.mod.json') {
+            expand project.properties.subMap(['version', 'minecraft_version', 'loader_version', 'mod_id', 'mod_name', 'mod_description', 'java_version'])
+        }
+    }
+
+    tasks.named('processGametestResources') {
+        inputs.property 'version', project.version
+        inputs.property 'mod_id', project.mod_id
+        inputs.property 'mod_name', project.mod_name
+
+        filesMatching('fabric.mod.json') {
+            expand project.properties.subMap(['version', 'mod_id', 'mod_name'])
+        }
+    }
+
+    jar {
+        inputs.property 'archivesName', project.base.archivesName
+        from(rootProject.file('LICENSE')) {
+            rename { "${it}_${project.base.archivesName.get()}" }
+        }
+    }
+
+    // Publishing: driven by .github/workflows/publish.yml (manual, environment-gated).
+    // MODRINTH_TOKEN and MODRINTH_VERSION_TYPE (release|beta|alpha) come from the workflow.
+    modrinth {
+        token = System.getenv('MODRINTH_TOKEN')
+        projectId = project.modrinth_project_id
+        versionNumber = project.version.toString()
+        versionType = System.getenv('MODRINTH_VERSION_TYPE') ?: 'alpha'
+        uploadFile = tasks.jar
+        gameVersions = [project.minecraft_version]
+        loaders = ['fabric']
+        dependencies {
+            required.project 'fabric-api'
+        }
     }
 }

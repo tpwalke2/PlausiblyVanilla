@@ -1,0 +1,18 @@
+// Test code shared by every mod's test source sets. Not a mod, never published.
+
+dependencies {
+    // Compile-only: each consumer brings its own copy, so none of these leak into a mod's game-test server.
+    compileOnly "net.fabricmc:fabric-loader:${project.loader_version}"
+    compileOnly platform("org.junit:junit-bom:${project.junit_version}")
+    compileOnly 'org.junit.jupiter:junit-jupiter-api'
+    compileOnly "com.tngtech.archunit:archunit-junit5-api:${project.archunit_version}"
+
+    // Real @GameTest classes for the entrypoint check's own tests.
+    testImplementation fabricApi.module("fabric-gametest-api-v1", project.fabric_api_version)
+}
+
+// Loom adds client and server runs to every project it configures. There is no mod here to run.
+afterEvaluate {
+    loom.runs.configureEach { ideConfigGenerated = false }
+    tasks.withType(net.fabricmc.loom.task.AbstractRunTask).configureEach { enabled = false }
+}

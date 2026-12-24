@@ -54,7 +54,7 @@ Three top-level packages under the mod root, dependencies one-way: `fabric` → 
 
 - Every non-trivial logic class in `core` MUST have JUnit 5 tests.
 - Block entity and machine behavior MUST have Fabric server game tests (one happy path per machine, one per non-trivial rule). They run in CI via `build`.
-- CI MUST load every shipped JSON file and fail on any that does not parse or load. For recipes, loot tables and advancements, a game test MUST find each shipped file in the running server. Reason: a file with a wrong id parses, then is dropped at load.
+- CI MUST load every shipped JSON file and fail on any that does not parse or load. For recipes, loot tables and advancements, a game test MUST find each shipped file in the running server. Reason: a file in a wrong folder is ignored, one with an invalid name is only logged; the server starts either way.
 - Every game-test class MUST be listed in the test mod's entrypoints, and a check MUST fail the build on a missing one. Reason: an unlisted class never runs, silently.
 - In a repo with several mods, each mod MUST have its own game-test server with only that mod loaded, and one unpublished test project MUST boot all of them together. Reason: players install one mod or all of them.
 - Content generated from a table MUST have its data (drops, recipes, properties) tested for every row. In-world behavior MAY be sampled.

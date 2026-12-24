@@ -1,0 +1,13 @@
+loom {
+    // Menu types have no public constructor; see the file for the two entries.
+    accessWidenerPath = file("src/main/resources/plausiblyvanilla.classtweaker")
+}
+
+dependencies {
+    // Fabric API is pulled per module so the list shows exactly which hooks the mod touches.
+    // resource-loader: reloadable tuning listener.
+    implementation fabricApi.module("fabric-resource-loader-v1", project.fabric_api_version)
+    implementation fabricApi.module("fabric-loot-api-v3", project.fabric_api_version)
+    // registry-sync: lets a mod register blocks on the client (vanilla has frozen block intrusive holders by then).
+    implementation fabricApi.module("fabric-registry-sync-v0", project.fabric_api_version)
+}
