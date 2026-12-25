@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "plausiblyvanilla_blocks:block/pink_stained_glass_slab"
+    },
+    "type=double": {
+      "model": "minecraft:block/pink_stained_glass"
+    },
+    "type=top": {
+      "model": "plausiblyvanilla_blocks:block/pink_stained_glass_slab_top"
+    }
+  }
+}

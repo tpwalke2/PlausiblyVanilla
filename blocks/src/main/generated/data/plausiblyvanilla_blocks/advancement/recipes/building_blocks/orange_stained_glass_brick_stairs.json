@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_orange_stained_glass_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "plausiblyvanilla_blocks:orange_stained_glass_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "plausiblyvanilla_blocks:orange_stained_glass_brick_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_orange_stained_glass_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "plausiblyvanilla_blocks:orange_stained_glass_brick_stairs"
+    ]
+  }
+}
