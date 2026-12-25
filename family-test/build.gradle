@@ -1,0 +1,24 @@
+// Boots every shipped mod in one server and checks them together. Holds tests only, never published.
+// Not part of a publish run: those build one mod's project alone.
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'plausiblyvanilla_family-test'
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = true
+    }
+}
+
+dependencies {
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    gametestImplementation fabricApi.module("fabric-gametest-api-v1", project.fabric_api_version)
+
+    rootProject.ext.mods.each { mod -> gametestImplementation project(mod.path) }
+
+    testImplementation project(':test-support')
+    gametestImplementation project(':test-support')
+    // The entrypoint check reads compiled game tests and the test mod's fabric.mod.json.
+    testRuntimeOnly sourceSets.gametest.output
+}

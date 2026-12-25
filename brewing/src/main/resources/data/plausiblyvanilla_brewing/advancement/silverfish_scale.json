@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:nether/brew_potion",
+  "display": {
+    "icon": {
+      "id": "plausiblyvanilla_brewing:silverfish_scale"
+    },
+    "title": {
+      "translate": "advancement.plausiblyvanilla_brewing.silverfish_scale.title"
+    },
+    "description": {
+      "translate": "advancement.plausiblyvanilla_brewing.silverfish_scale.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "scale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "plausiblyvanilla_brewing:silverfish_scale"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

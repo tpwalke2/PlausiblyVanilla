@@ -7,7 +7,7 @@
   "authors": ["tpwalke2"],
   "license": "MIT",
   "environment": "*",
-  "classTweaker": "plausiblyvanilla_machines.classtweaker",
+  "accessWidener": "plausiblyvanilla_machines.classtweaker",
   "entrypoints": {
     "main": ["com.tpwalke2.plausiblyvanilla.machines.fabric.PlausiblyVanillaMod"],
     "client": ["com.tpwalke2.plausiblyvanilla.machines.fabric.PlausiblyVanillaClient"]

@@ -14,7 +14,8 @@ Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
 
 ## Layout
 
-- One Gradle subproject per mod (ADR 0002): `machines/` today. Each has own `src/main`, `src/test` (JUnit) and `src/gametest` (server game tests).
+- One Gradle subproject per mod (ADR 0002): `machines/`, `brewing/`. Each has own `src/main`, `src/test` (JUnit) and `src/gametest` (server game tests).
+- `family-test/`: boots every mod in root `mods` in one server; checks loading, loot injection and recipe loops across mods. Never shipped, not in publish runs.
 - `test-support/`: checks shared by mods' test source sets, never shipped. Package `com.tpwalke2.plausiblyvanilla.testsupport`, no mod id.
 - Shared build logic in root `build.gradle`; only per-mod differences in `<mod>/build.gradle`. Minecraft, loader and Fabric API versions in root `gradle.properties`; mod's id, name, `mod_version` and `modrinth_project_id` in `<mod>/gradle.properties`.
 - No `common` module: shipped code used by two mods is copied. A fix to one copy goes to every copy in same PR (`docs/architecture-charter.md`).
@@ -27,3 +28,4 @@ Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
 - `./gradlew build`: everything, as CI runs it, except publish rules.
 - `bash .github/scripts/publish-plan-test.sh`: publish rules (ref guard, version, changelog). CI runs it too.
 - `./gradlew :machines:test`: one mod's JUnit. `./gradlew :machines:runGameTest`: one mod's game tests.
+- `./gradlew :family-test:runGameTest`: cross-mod tests.

@@ -55,11 +55,9 @@ Every placeholder texture shipped, with its source, one section per mod. Rules: 
 
 ## Brewing
 
-Path moves with the Brewing split (issue #49).
-
 | File | Placeholder source | Added |
 |------|--------------------|-------|
-| `assets/plausiblyvanilla_machines/textures/item/silverfish_scale.png` | copy of vanilla `item/iron_nugget`; needs its own scale art | ticket 15 |
+| `assets/plausiblyvanilla_brewing/textures/item/silverfish_scale.png` | copy of vanilla `item/iron_nugget`; needs its own scale art | ticket 15 |
 
 ## Blocks
 

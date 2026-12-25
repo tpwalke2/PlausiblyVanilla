@@ -4,12 +4,12 @@ A family of Minecraft mods for Fabric with one ethos: if Mojang shipped it in a 
 
 ## Mods
 
-Each mod is standalone once split out, and needs only Fabric API. No mod is published yet.
+Each mod is standalone and needs only Fabric API. No mod is published yet.
 
 | Mod | Adds | Status | Links |
 |-----|------|--------|-------|
 | **Plausibly Vanilla: Machines** | Machines run by Blaze Powder: Ore Grinder, Item Press, Block Breaker, Block Placer, Mob Farm | In development, playable from source | [About](machines/README.md), [charter](docs/charters/machines.md), [feature map](docs/features/machines.md) |
-| **Plausibly Vanilla: Brewing** | Brew paths for vanilla effects that have none: Haste, Mining Fatigue | Built, still inside Machines; [move planned](https://github.com/tpwalke2/PlausiblyVanilla/issues/49) | [Charter](docs/charters/brewing.md) |
+| **Plausibly Vanilla: Brewing** | Brew paths for vanilla effects that have none: Haste, Mining Fatigue | In development, playable from source | [About](brewing/README.md), [charter](docs/charters/brewing.md), [feature map](docs/features/brewing.md) |
 | **Plausibly Vanilla: Blocks** | Block variants vanilla skipped: quartz door and trapdoor, glass family | [Planned](https://github.com/tpwalke2/PlausiblyVanilla/issues/50) | [Charter](docs/charters/blocks.md) |
 
 ## Build
@@ -21,7 +21,7 @@ Needs JDK 25. Minecraft and Fabric versions are in [`gradle.properties`](gradle.
 | `./gradlew build` | Builds every mod's jar into `<mod>/build/libs/`, runs every test of the mods |
 | `bash .github/scripts/publish-plan-test.sh` | Tests the publish rules: which ref publishes what, version, changelog |
 | `./gradlew test` | Unit tests only |
-| `./gradlew runGameTest` | Server game tests only, one server per mod |
+| `./gradlew runGameTest` | Server game tests only: one server per mod, plus one with all mods |
 | `./gradlew :machines:build` | Builds and tests one mod |
 | `./gradlew :machines:runClient` | Starts Minecraft with that mod loaded |
 
@@ -31,7 +31,9 @@ One Gradle project per mod.
 
 | Folder | Holds |
 |--------|-------|
-| [`machines/`](machines) | Plausibly Vanilla: Machines (and Brewing's content until its move) |
+| [`machines/`](machines) | Plausibly Vanilla: Machines |
+| [`brewing/`](brewing) | Plausibly Vanilla: Brewing |
+| [`family-test/`](family-test) | Tests that load every mod in one server. Never published |
 | [`test-support/`](test-support) | Checks shared by every mod's tests. Never published |
 | [`build.gradle`](build.gradle) | Build logic shared by all mods; a mod's own `build.gradle` holds only what differs |
 | [`docs/`](docs) | Design rules, decisions, feature maps, research |

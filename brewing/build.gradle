@@ -1,0 +1,8 @@
+dependencies {
+    // Fabric API is pulled per module so the list shows exactly which hooks the mod touches.
+    // resource-loader: loads the mod's own assets and data files.
+    implementation fabricApi.module("fabric-resource-loader-v1", project.fabric_api_version)
+    implementation fabricApi.module("fabric-loot-api-v3", project.fabric_api_version)
+    // registry-sync: lets a mod register items and potions on the client, where vanilla has frozen its registries by then.
+    implementation fabricApi.module("fabric-registry-sync-v0", project.fabric_api_version)
+}
