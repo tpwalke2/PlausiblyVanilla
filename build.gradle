@@ -5,7 +5,8 @@ plugins {
 }
 
 // Shipped mods. Adding one: see "New mod" in AGENTS.md.
-def mods = [project(':machines')]
+// family-test boots every mod in this list.
+ext.mods = [project(':machines'), project(':brewing')]
 
 subprojects {
     apply plugin: 'net.fabricmc.fabric-loom'

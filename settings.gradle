@@ -8,6 +8,8 @@ pluginManagement {
 
 rootProject.name = 'PlausiblyVanilla'
 
-// One subproject per mod, plus unpublished test code shared by their test source sets (ADR 0002).
+// One subproject per mod, plus two unpublished ones: tests of all mods together, and test code shared by the mods (ADR 0002).
 include 'machines'
+include 'brewing'
+include 'family-test'
 include 'test-support'

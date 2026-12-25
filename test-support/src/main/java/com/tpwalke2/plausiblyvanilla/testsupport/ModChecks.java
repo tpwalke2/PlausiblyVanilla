@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 /** Checks every mod's build must pass. A mod runs them by extending this with its own root package and id. */
 public abstract class ModChecks {
     /** Test mods are named {@code <modid>-test} by the shared Gradle logic. */
-    private static final String TEST_MOD_SUFFIX = "-test";
+    static final String TEST_MOD_SUFFIX = "-test";
 
     private final String rootPackage;
     private final String modId;

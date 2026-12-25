@@ -1,6 +1,8 @@
 package com.tpwalke2.plausiblyvanilla.machines.gametest;
 
 import com.tpwalke2.plausiblyvanilla.machines.core.ModInfo;
+import com.tpwalke2.plausiblyvanilla.testsupport.Siblings;
+import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,6 +21,12 @@ public class SmokeGameTest {
             helper.fail("Registries are not populated");
             return;
         }
+        helper.succeed();
+    }
+
+    @GameTest
+    public void modLoadsWithoutItsSiblings(GameTestHelper helper) {
+        helper.assertValueEqual(Siblings.loaded(ModInfo.MOD_ID), List.of(), "sibling mods on this mod's own server");
         helper.succeed();
     }
 }

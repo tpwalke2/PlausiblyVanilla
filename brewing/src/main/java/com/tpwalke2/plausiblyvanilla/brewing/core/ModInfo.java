@@ -1,0 +1,26 @@
+package com.tpwalke2.plausiblyvanilla.brewing.core;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/** Mod-wide constants. The single source for the mod id and logger names. */
+public final class ModInfo {
+    public static final String MOD_ID = "plausiblyvanilla_brewing";
+
+    /**
+     * Logger area: its own logger, {@code <MOD_ID>/<area>}, so admins can tune levels per area.
+     * Differs from Machines' copy on purpose: only the area Brewing logs to.
+     */
+    public static final String LOG_LOOT = "loot";
+
+    private ModInfo() {}
+
+    /** Logger named from {@link #MOD_ID}; pass the owning area, or null for the root logger. */
+    public static Logger logger() {
+        return logger(null);
+    }
+
+    public static Logger logger(String area) {
+        return LoggerFactory.getLogger(area == null || area.isEmpty() ? MOD_ID : MOD_ID + "/" + area);
+    }
+}

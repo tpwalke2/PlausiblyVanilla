@@ -11,7 +11,7 @@ import java.util.List;
 
 /** Locates a mod's processed resources on the test classpath. */
 public final class ModResources {
-    static final String MOD_JSON = "fabric.mod.json";
+    public static final String MOD_JSON = "fabric.mod.json";
 
     private ModResources() {}
 

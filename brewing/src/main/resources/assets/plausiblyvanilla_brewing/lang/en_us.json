@@ -1,0 +1,13 @@
+{
+  "item.plausiblyvanilla_brewing.silverfish_scale": "Silverfish Scale",
+  "item.minecraft.potion.effect.plausiblyvanilla_brewing.haste": "Potion of Haste",
+  "item.minecraft.splash_potion.effect.plausiblyvanilla_brewing.haste": "Splash Potion of Haste",
+  "item.minecraft.lingering_potion.effect.plausiblyvanilla_brewing.haste": "Lingering Potion of Haste",
+  "item.minecraft.tipped_arrow.effect.plausiblyvanilla_brewing.haste": "Arrow of Haste",
+  "item.minecraft.potion.effect.plausiblyvanilla_brewing.mining_fatigue": "Potion of Mining Fatigue",
+  "item.minecraft.splash_potion.effect.plausiblyvanilla_brewing.mining_fatigue": "Splash Potion of Mining Fatigue",
+  "item.minecraft.lingering_potion.effect.plausiblyvanilla_brewing.mining_fatigue": "Lingering Potion of Mining Fatigue",
+  "item.minecraft.tipped_arrow.effect.plausiblyvanilla_brewing.mining_fatigue": "Arrow of Mining Fatigue",
+  "advancement.plausiblyvanilla_brewing.silverfish_scale.title": "Pest Control Pays",
+  "advancement.plausiblyvanilla_brewing.silverfish_scale.description": "Obtain a Silverfish Scale"
+}

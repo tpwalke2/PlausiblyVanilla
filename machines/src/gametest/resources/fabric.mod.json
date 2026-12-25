@@ -20,7 +20,6 @@
       "com.tpwalke2.plausiblyvanilla.machines.gametest.BlockPlacerGameTest",
       "com.tpwalke2.plausiblyvanilla.machines.gametest.MobFarmGameTest",
       "com.tpwalke2.plausiblyvanilla.machines.gametest.ItemPressRecipeFillGameTest",
-      "com.tpwalke2.plausiblyvanilla.machines.gametest.SilverfishScaleGameTest",
       "com.tpwalke2.plausiblyvanilla.machines.gametest.AdvancementTreeGameTest",
       "com.tpwalke2.plausiblyvanilla.machines.gametest.BlocksMotionGameTest",
       "com.tpwalke2.plausiblyvanilla.machines.gametest.ShippedDataGameTest"
