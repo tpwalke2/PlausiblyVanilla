@@ -1,0 +1,7 @@
+dependencies {
+    // Fabric API is pulled per module so the list shows exactly which hooks the mod touches.
+    // resource-loader: loads the mod's own assets and data files.
+    implementation fabricApi.module("fabric-resource-loader-v1", project.fabric_api_version)
+    // registry-sync: lets a mod register blocks on the client (vanilla has frozen block intrusive holders by then).
+    implementation fabricApi.module("fabric-registry-sync-v0", project.fabric_api_version)
+}

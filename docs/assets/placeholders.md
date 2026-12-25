@@ -61,4 +61,9 @@ Every placeholder texture shipped, with its source, one section per mod. Rules: 
 
 ## Blocks
 
-None yet.
+| File | Placeholder source | Added |
+|------|--------------------|-------|
+| `assets/plausiblyvanilla_blocks/textures/block/quartz_door_top.png` | vanilla `block/iron_door_top`, greys mapped to vanilla quartz colors | family ticket 04 |
+| `assets/plausiblyvanilla_blocks/textures/block/quartz_door_bottom.png` | vanilla `block/iron_door_bottom`, greys mapped to vanilla quartz colors | family ticket 04 |
+| `assets/plausiblyvanilla_blocks/textures/block/quartz_trapdoor.png` | vanilla `block/iron_trapdoor`, greys mapped to vanilla quartz colors | family ticket 04 |
+| `assets/plausiblyvanilla_blocks/textures/item/quartz_door.png` | vanilla `item/iron_door`, greys mapped to vanilla quartz colors | family ticket 04 |

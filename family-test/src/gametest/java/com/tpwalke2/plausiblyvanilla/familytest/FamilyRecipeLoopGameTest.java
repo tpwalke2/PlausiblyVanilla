@@ -19,7 +19,8 @@ public class FamilyRecipeLoopGameTest {
     @GameTest
     public void noShippedRecipeLeadsBackToItsOwnInput(GameTestHelper helper) {
         List<NoLoop.Edge> recipes = ShippedRecipes.edges(helper.getLevel(), Family.mods());
-        for (String known : List.of(Family.MACHINES + ":blaze_power_core", Family.MACHINES + ":grinding/ore_iron")) {
+        for (String known : List.of(Family.MACHINES + ":blaze_power_core", Family.MACHINES + ":grinding/ore_iron",
+                Family.BLOCKS + ":quartz_door", Family.BLOCKS + ":quartz_trapdoor")) {
             helper.assertTrue(recipes.stream().anyMatch(recipe -> recipe.id().equals(known)), known + " is checked");
         }
         Set<String> looping = new TreeSet<>(NoLoop.rejected(recipes));

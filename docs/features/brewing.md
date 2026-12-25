@@ -6,7 +6,7 @@ Build-ready scope per feature. Vocabulary in `GLOSSARY.md`; rules in `docs/chart
 
 - Registration loop: `ContentCatalog` (items, potions) declared in `content`, registered by `fabric/ContentRegistrar`.
 - Loot injection: Machines' convention under Brewing's own namespace, `plausiblyvanilla_brewing:inject/<ns>/<path>`. Same limit: inject tables are indexed from loaded mods at startup, so those in world datapacks are not picked up.
-- Copied from Machines (ADR 0002): `ModInfo`, `IdPath`, `Declaration`, `ContentRegistrar`, `Guard`, `InjectPath`, `LootInjection`. A fix to one copy goes to both; deliberate differences carry a comment.
+- Copied from Machines (ADR 0002): `ModInfo`, `IdPath`, `Declaration`, `ContentRegistrar`, `Guard`, `InjectPath`, `LootInjection`. A fix to one copy goes to every mod that has it; deliberate differences carry a comment.
 - Hooks: `LootTableEvents.MODIFY` (`fabric-loot-api-v3`; appends the inject pool, runs through `Guard`). Mixins: none.
 - Fabric API modules without a hook: `fabric-resource-loader-v1` (loads the mod's assets and data), `fabric-registry-sync-v0` (lets items and potions register on the client).
 - Code over data: loot-injection loop (data cannot express it).

@@ -6,7 +6,7 @@ plugins {
 
 // Shipped mods. Adding one: see "New mod" in AGENTS.md.
 // family-test boots every mod in this list.
-ext.mods = [project(':machines'), project(':brewing')]
+ext.mods = [project(':machines'), project(':brewing'), project(':blocks')]
 
 subprojects {
     apply plugin: 'net.fabricmc.fabric-loom'
@@ -77,7 +77,7 @@ configure(mods) {
         inputs.property 'mod_description', project.mod_description
         inputs.property 'java_version', project.java_version
 
-        filesMatching('fabric.mod.json') {
+        filesMatching(['fabric.mod.json', '*.mixins.json']) {
             expand project.properties.subMap(['version', 'minecraft_version', 'loader_version', 'mod_id', 'mod_name', 'mod_description', 'java_version'])
         }
     }

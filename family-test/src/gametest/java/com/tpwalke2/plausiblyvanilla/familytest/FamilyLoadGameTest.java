@@ -9,7 +9,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 public class FamilyLoadGameTest {
     @GameTest
     public void everyModLoadsWithAllItsData(GameTestHelper helper) {
-        helper.assertTrue(Family.mods().containsAll(List.of(Family.MACHINES, Family.BREWING)), "Machines and Brewing are loaded: " + Family.mods());
+        helper.assertTrue(Family.mods().containsAll(List.of(Family.MACHINES, Family.BREWING, Family.BLOCKS)), "every mod is loaded: " + Family.mods());
         for (String mod : Family.mods()) {
             helper.assertValueEqual(LoadCheck.missing(helper.getLevel().getServer(), mod), List.of(), mod + " data missing from the server");
         }

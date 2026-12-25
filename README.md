@@ -10,7 +10,7 @@ Each mod is standalone and needs only Fabric API. No mod is published yet.
 |-----|------|--------|-------|
 | **Plausibly Vanilla: Machines** | Machines run by Blaze Powder: Ore Grinder, Item Press, Block Breaker, Block Placer, Mob Farm | In development, playable from source | [About](machines/README.md), [charter](docs/charters/machines.md), [feature map](docs/features/machines.md) |
 | **Plausibly Vanilla: Brewing** | Brew paths for vanilla effects that have none: Haste, Mining Fatigue | In development, playable from source | [About](brewing/README.md), [charter](docs/charters/brewing.md), [feature map](docs/features/brewing.md) |
-| **Plausibly Vanilla: Blocks** | Block variants vanilla skipped: quartz door and trapdoor, glass family | [Planned](https://github.com/tpwalke2/PlausiblyVanilla/issues/50) | [Charter](docs/charters/blocks.md) |
+| **Plausibly Vanilla: Blocks** | Block variants vanilla skipped: quartz door and trapdoor. Glass family planned | In development, playable from source | [About](blocks/README.md), [charter](docs/charters/blocks.md), [feature map](docs/features/blocks.md) |
 
 ## Build
 
@@ -33,6 +33,7 @@ One Gradle project per mod.
 |--------|-------|
 | [`machines/`](machines) | Plausibly Vanilla: Machines |
 | [`brewing/`](brewing) | Plausibly Vanilla: Brewing |
+| [`blocks/`](blocks) | Plausibly Vanilla: Blocks |
 | [`family-test/`](family-test) | Tests that load every mod in one server. Never published |
 | [`test-support/`](test-support) | Checks shared by every mod's tests. Never published |
 | [`build.gradle`](build.gradle) | Build logic shared by all mods; a mod's own `build.gradle` holds only what differs |
