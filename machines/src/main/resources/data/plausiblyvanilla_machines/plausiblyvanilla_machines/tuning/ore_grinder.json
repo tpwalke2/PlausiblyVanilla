@@ -2,5 +2,6 @@
   "base_ticks": 300,
   "time_multiplier": 0.8,
   "fuel_cost": 1,
-  "fuel_surcharge_per_fortune_level": 1
+  "fuel_surcharge_per_fortune_level": 1,
+  "fuel_surcharge_per_efficiency_level": 1
 }

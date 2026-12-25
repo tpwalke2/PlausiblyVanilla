@@ -49,4 +49,20 @@ class FuelCostTest {
         assertEquals(4, FuelCost.total(1, 4, 0.75f)); // 0.75f widened to double is exact; guard against 3.0000001
         assertEquals(2, FuelCost.total(1, 10, 0.1f)); // 0.1f is 0.100000001...: 1.0000000149 must not round to 2
     }
+
+    @Test
+    void levelZeroAddsNoSurcharge() {
+        assertEquals(0, FuelCost.perLevel(0, 3));
+    }
+
+    @Test
+    void surchargeGrowsWithTheLevel() {
+        assertEquals(6, FuelCost.perLevel(3, 2));
+    }
+
+    @Test
+    void aNegativePriceOrLevelCountsAsZero() {
+        assertEquals(0, FuelCost.perLevel(3, -1));
+        assertEquals(0, FuelCost.perLevel(-3, 1));
+    }
 }

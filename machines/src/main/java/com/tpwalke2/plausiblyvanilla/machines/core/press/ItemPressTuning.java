@@ -19,5 +19,9 @@ public final class ItemPressTuning {
     public static final String INGREDIENTS_PER_SURCHARGE_UNIT = "item_press.ingredients_per_surcharge_unit";
     public static final int DEFAULT_INGREDIENTS_PER_SURCHARGE_UNIT = 3;
 
+    /** Extra fuel units per Efficiency level on the tool; Fuel Efficiency scales this, never the baseline. */
+    public static final String FUEL_SURCHARGE_PER_EFFICIENCY = "item_press.fuel_surcharge_per_efficiency_level";
+    public static final int DEFAULT_FUEL_SURCHARGE_PER_EFFICIENCY = 1;
+
     private ItemPressTuning() {}
 }

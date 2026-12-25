@@ -50,9 +50,9 @@ Vocabulary of the Plausibly Vanilla mod family. A term used by two or more mods 
 
 **Breaker Head**: Tool item of the Block Breaker. Tiers follow vanilla tools; its tier gates which blocks the Breaker can harvest.
 
-**Block Placer**: Machine that places one block per cycle from its hopper-fed inventory into the space at its face, using its own tool item (Tier sets speed only).
+**Block Placer**: Machine that places one block per cycle from its hopper-fed inventory into the space at its face, using its own tool item (tier and Efficiency set speed only).
 
-**Placer Arm**: Tool item of the Block Placer. Tiers follow vanilla tools; tier sets speed only.
+**Placer Arm**: Tool item of the Block Placer. Tiers follow vanilla tools; tier and Efficiency set speed only.
 
 **Mob Farm**: Placeable Machine that spawns real mobs like a vanilla spawner, running on Blaze Power. Mob type comes from its Spawner Heart.
 

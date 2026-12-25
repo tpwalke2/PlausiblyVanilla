@@ -30,7 +30,7 @@ Vanilla-feeling automation Mojang could plausibly ship. Five machines that look 
 
 Grinding Gears, Printing Platens, Breaker Heads and Placer Arms come in wood, stone, gold, iron, diamond and netherite. A better tier handles more recipes or blocks, or works faster. Upgrade a tool by surrounding it with the next material; netherite uses the smithing table.
 
-**Fuel Efficiency** (I to III) is an enchantment that cuts the extra fuel a tool costs: for Fortune, Silk Touch or Efficiency, or for big recipes in the Item Press. It never cuts the basic cost of 1, so it does nothing on a Placer Arm. Find it at the enchanting table, from librarians, in mineshafts and nether fortresses, or by fishing.
+**Fuel Efficiency** (I to III) is an enchantment that cuts the extra fuel a tool costs: for Fortune, Silk Touch or Efficiency, or for big recipes in the Item Press. It never cuts the basic cost of 1, so on a Placer Arm it only matters with Efficiency. Find it at the enchanting table, from librarians, in mineshafts and nether fortresses, or by fishing.
 
 ## Spawner Hearts
 

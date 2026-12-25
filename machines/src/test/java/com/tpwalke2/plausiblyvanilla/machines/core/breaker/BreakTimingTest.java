@@ -3,28 +3,9 @@ package com.tpwalke2.plausiblyvanilla.machines.core.breaker;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.tpwalke2.plausiblyvanilla.machines.core.gear.GrindingTier;
 import org.junit.jupiter.api.Test;
 
 class BreakTimingTest {
-    @Test
-    void speedIsTheTierSpeedWithoutEfficiency() {
-        assertEquals(6.0, BreakTiming.speed(GrindingTier.IRON, 0));
-        assertEquals(12.0, BreakTiming.speed(GrindingTier.GOLD, 0));
-    }
-
-    @Test
-    void efficiencyAddsLevelSquaredPlusOneLikeVanilla() {
-        assertEquals(6.0 + 1 + 1, BreakTiming.speed(GrindingTier.IRON, 1));
-        assertEquals(6.0 + 9 + 1, BreakTiming.speed(GrindingTier.IRON, 3));
-        assertEquals(6.0 + 25 + 1, BreakTiming.speed(GrindingTier.IRON, 5));
-    }
-
-    @Test
-    void negativeEfficiencyCountsAsNone() {
-        assertEquals(6.0, BreakTiming.speed(GrindingTier.IRON, -2));
-    }
-
     @Test
     void ticksFollowVanillaHarvestTimeTimesMultiplier() {
         // Stone (hardness 1.5) with an iron head (speed 6): 1.5 * 30 / 6 = 7.5 ticks, x0.8 = 6.

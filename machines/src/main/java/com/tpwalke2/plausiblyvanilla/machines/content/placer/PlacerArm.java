@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Placer Arm tiers, all from tags so datapacks retune them. An arm's tier is its membership in the
  * cumulative {@code #plausiblyvanilla_machines:placer_arm/tier_<id>} tags ("this tier or better", like Breaker
- * Heads). The tier sets cycle speed only; it never gates what can be placed.
+ * Heads). Tier and Efficiency set cycle speed only; neither gates what can be placed.
  */
 public final class PlacerArm {
     private static final String ARM_TAG_PREFIX = "placer_arm/tier_";

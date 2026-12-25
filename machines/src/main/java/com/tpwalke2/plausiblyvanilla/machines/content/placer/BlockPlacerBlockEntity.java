@@ -1,8 +1,10 @@
 package com.tpwalke2.plausiblyvanilla.machines.content.placer;
 
+import com.tpwalke2.plausiblyvanilla.machines.content.ToolEnchantments;
 import com.tpwalke2.plausiblyvanilla.machines.content.Tunings;
 import com.tpwalke2.plausiblyvanilla.machines.content.machine.MachineBlock;
 import com.tpwalke2.plausiblyvanilla.machines.content.machine.MachineBlockEntity;
+import com.tpwalke2.plausiblyvanilla.machines.content.efficiency.FuelEfficiency;
 import com.tpwalke2.plausiblyvanilla.machines.core.blazepower.FuelCost;
 import com.tpwalke2.plausiblyvanilla.machines.core.blazepower.MachineSlots;
 import com.tpwalke2.plausiblyvanilla.machines.core.gear.GrindingTier;
@@ -18,6 +20,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
@@ -26,8 +29,8 @@ import org.jspecify.annotations.Nullable;
  * The Block Placer: nine hopper-fed block slots (top face), a fuel slot and one Placer Arm slot, no
  * outputs. Each Operation places one block from the first block slot that holds one into the space at the
  * machine's face, exactly as a dispenser places a block. When the face is occupied, or the block cannot
- * go there, the machine waits and spends nothing. The arm's tier sets the cycle length only and never
- * gates what is placed. One arm durability per placement (Unbreaking applies); the arm stops working with
+ * go there, the machine waits and spends nothing. The arm's tier and Efficiency set the cycle length only and never
+ * gates what is placed. Efficiency also adds a fuel surcharge. One arm durability per placement (Unbreaking applies); the arm stops working with
  * one point left and is never lost. A redstone signal pauses the machine. It runs on its own cycle, so the
  * no-loop rule does not apply, and it buffers no output.
  */
@@ -39,9 +42,6 @@ public class BlockPlacerBlockEntity extends MachineBlockEntity {
     public static final int ARM = SLOTS.firstTool();
 
     private static final int ARM_WEAR_PER_OPERATION = 1;
-    /** Placing has no surcharge for Fuel Efficiency to cut: the cost is the flat baseline. */
-    private static final int NO_SURCHARGE = 0;
-    private static final double NO_SURCHARGE_FACTOR = 1.0;
 
     public BlockPlacerBlockEntity(BlockPos pos, BlockState state) {
         super(BlockPlacer.blockEntityType(), pos, state, SLOTS);
@@ -73,8 +73,12 @@ public class BlockPlacerBlockEntity extends MachineBlockEntity {
             return null;
         }
         var tuning = Tunings.current();
-        int cost = FuelCost.total(tuning.getInt(BlockPlacerTuning.FUEL_COST, BlockPlacerTuning.DEFAULT_FUEL_COST), NO_SURCHARGE, NO_SURCHARGE_FACTOR);
-        int duration = PlaceTiming.ticks(tier.get(),
+        int efficiency = ToolEnchantments.level(level, arm, Enchantments.EFFICIENCY);
+        int surcharge = FuelCost.perLevel(efficiency,
+                tuning.getInt(BlockPlacerTuning.FUEL_SURCHARGE_PER_EFFICIENCY, BlockPlacerTuning.DEFAULT_FUEL_SURCHARGE_PER_EFFICIENCY));
+        int cost = FuelCost.total(tuning.getInt(BlockPlacerTuning.FUEL_COST, BlockPlacerTuning.DEFAULT_FUEL_COST),
+                surcharge, FuelEfficiency.surchargeFactor(level, arm));
+        int duration = PlaceTiming.ticks(tier.get(), efficiency,
                 tuning.getInt(BlockPlacerTuning.TICKS_AT_SPEED_ONE, BlockPlacerTuning.DEFAULT_TICKS_AT_SPEED_ONE),
                 tuning.getDouble(BlockPlacerTuning.TIME_MULTIPLIER, BlockPlacerTuning.DEFAULT_TIME_MULTIPLIER));
         return new Operation(cost, duration);

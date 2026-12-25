@@ -20,5 +20,9 @@ public final class OreGrinderTuning {
     public static final String FUEL_SURCHARGE_PER_FORTUNE = "ore_grinder.fuel_surcharge_per_fortune_level";
     public static final int DEFAULT_FUEL_SURCHARGE_PER_FORTUNE = 1;
 
+    /** Extra fuel units per Efficiency level on the tool; Fuel Efficiency scales this, never the baseline. */
+    public static final String FUEL_SURCHARGE_PER_EFFICIENCY = "ore_grinder.fuel_surcharge_per_efficiency_level";
+    public static final int DEFAULT_FUEL_SURCHARGE_PER_EFFICIENCY = 1;
+
     private OreGrinderTuning() {}
 }

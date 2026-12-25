@@ -1,5 +1,6 @@
 package com.tpwalke2.plausiblyvanilla.machines.content.grinder;
 
+import com.tpwalke2.plausiblyvanilla.machines.content.ToolEnchantments;
 import com.tpwalke2.plausiblyvanilla.machines.content.Tunings;
 import com.tpwalke2.plausiblyvanilla.machines.content.machine.MachineBlockEntity;
 import com.tpwalke2.plausiblyvanilla.machines.content.efficiency.FuelEfficiency;
@@ -18,6 +19,7 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
@@ -49,11 +51,14 @@ public class OreGrinderBlockEntity extends MachineBlockEntity {
             return null;
         }
         var tuning = Tunings.current();
-        int surcharge = GrindingLoot.fortuneLevel(level, gear)
-                * tuning.getInt(OreGrinderTuning.FUEL_SURCHARGE_PER_FORTUNE, OreGrinderTuning.DEFAULT_FUEL_SURCHARGE_PER_FORTUNE);
+        int efficiency = ToolEnchantments.level(level, gear, Enchantments.EFFICIENCY);
+        int surcharge = FuelCost.perLevel(GrindingLoot.fortuneLevel(level, gear),
+                tuning.getInt(OreGrinderTuning.FUEL_SURCHARGE_PER_FORTUNE, OreGrinderTuning.DEFAULT_FUEL_SURCHARGE_PER_FORTUNE))
+                + FuelCost.perLevel(efficiency,
+                tuning.getInt(OreGrinderTuning.FUEL_SURCHARGE_PER_EFFICIENCY, OreGrinderTuning.DEFAULT_FUEL_SURCHARGE_PER_EFFICIENCY));
         int cost = FuelCost.total(tuning.getInt(OreGrinderTuning.FUEL_COST, OreGrinderTuning.DEFAULT_FUEL_COST),
                 surcharge, FuelEfficiency.surchargeFactor(level, gear));
-        int duration = GrindingTiming.ticks(tier.get(),
+        int duration = GrindingTiming.ticks(tier.get(), efficiency,
                 tuning.getInt(OreGrinderTuning.BASE_TICKS, OreGrinderTuning.DEFAULT_BASE_TICKS),
                 tuning.getDouble(OreGrinderTuning.TIME_MULTIPLIER, OreGrinderTuning.DEFAULT_TIME_MULTIPLIER));
         return new Operation(cost, duration);

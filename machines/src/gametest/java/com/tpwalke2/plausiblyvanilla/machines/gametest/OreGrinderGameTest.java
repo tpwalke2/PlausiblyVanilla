@@ -4,6 +4,7 @@ import com.tpwalke2.plausiblyvanilla.machines.content.Tunings;
 import com.tpwalke2.plausiblyvanilla.machines.content.grinder.GrindingLoot;
 import com.tpwalke2.plausiblyvanilla.machines.content.grinder.GrindingRecipe;
 import com.tpwalke2.plausiblyvanilla.machines.content.grinder.GrindingRecipes;
+import com.tpwalke2.plausiblyvanilla.machines.content.efficiency.FuelEfficiency;
 import com.tpwalke2.plausiblyvanilla.machines.content.grinder.OreGrinder;
 import com.tpwalke2.plausiblyvanilla.machines.content.grinder.OreGrinderBlockEntity;
 import com.tpwalke2.plausiblyvanilla.machines.content.machine.MachineBlock;
@@ -346,6 +347,7 @@ public class OreGrinderGameTest {
         helper.assertValueEqual(Tunings.current().getInt(OreGrinderTuning.BASE_TICKS, -1), 300, "base_ticks");
         helper.assertValueEqual(Tunings.current().getDouble(OreGrinderTuning.TIME_MULTIPLIER, -1), 0.8, "time_multiplier");
         helper.assertValueEqual(Tunings.current().getInt(OreGrinderTuning.FUEL_COST, -1), 1, "fuel_cost");
+        helper.assertValueEqual(Tunings.current().getInt(OreGrinderTuning.FUEL_SURCHARGE_PER_EFFICIENCY, -1), 1, "fuel_surcharge_per_efficiency_level");
         helper.succeed();
     }
 
@@ -357,6 +359,45 @@ public class OreGrinderGameTest {
                         .anyMatch(holder -> holder.id().identifier().equals(Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, "ore_grinder"))),
                 "crafting recipe loaded");
         helper.succeed();
+    }
+
+    // ---- Efficiency ---------------------------------------------------------------------------------
+
+    @GameTest(maxTicks = 200)
+    public void efficiencyGrindsSoonerAndCostsMoreFuel(GameTestHelper helper) {
+        // Wooden gear takes 120 ticks plain and 20 with Efficiency III: at tick 60 only the latter is done.
+        OreGrinderBlockEntity plain = loaded(helper, new BlockPos(1, 2, 2), gear(GrindingTier.WOOD));
+        OreGrinderBlockEntity efficient = loaded(helper, new BlockPos(4, 2, 2),
+                enchanted(helper.getLevel(), gear(GrindingTier.WOOD), Enchantments.EFFICIENCY, 3));
+        helper.runAfterDelay(60, () -> {
+            helper.assertFalse(efficient.getItem(OUTPUT).isEmpty(), "Efficiency gear is done");
+            helper.assertTrue(plain.getItem(OUTPUT).isEmpty(), "plain gear is still grinding");
+        });
+        helper.succeedWhen(() -> {
+            helper.assertFalse(plain.getItem(OUTPUT).isEmpty(), "plain gear finished");
+            helper.assertValueEqual(plain.reserveUnits(), 19, "plain: the 1-unit baseline");
+            helper.assertValueEqual(efficient.reserveUnits(), 16, "Efficiency III: 1 + 3 units");
+        });
+    }
+
+    @GameTest(maxTicks = 100)
+    public void fuelEfficiencyCutsTheEfficiencySurchargeButNotTheBaseline(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ItemStack gear = enchanted(level, gear(GrindingTier.NETHERITE), Enchantments.EFFICIENCY, 3);
+        OreGrinderBlockEntity machine = loaded(helper, MACHINE, enchanted(level, gear, FuelEfficiency.ENCHANTMENT, 2));
+        helper.succeedWhen(() -> {
+            helper.assertFalse(machine.getItem(OUTPUT).isEmpty(), "grind finished");
+            helper.assertValueEqual(machine.reserveUnits(), 17, "1 + ceil(3 x 0.5) = 3 units");
+        });
+    }
+
+    private static OreGrinderBlockEntity loaded(GameTestHelper helper, BlockPos pos, ItemStack gear) {
+        helper.setBlock(pos, OreGrinder.block());
+        OreGrinderBlockEntity machine = helper.getBlockEntity(pos, OreGrinderBlockEntity.class);
+        machine.setItem(FUEL, new ItemStack(Items.BLAZE_POWDER));
+        machine.setItem(INPUT, new ItemStack(Items.COAL_ORE)); // wooden gear can grind it
+        machine.setItem(GEAR, gear);
+        return machine;
     }
 
     // ---- helpers ------------------------------------------------------------------------------------

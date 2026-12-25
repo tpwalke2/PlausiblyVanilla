@@ -16,5 +16,9 @@ public final class BlockPlacerTuning {
     public static final String FUEL_COST = "block_placer.fuel_cost";
     public static final int DEFAULT_FUEL_COST = 1;
 
+    /** Extra fuel units per Efficiency level on the tool; Fuel Efficiency scales this, never the baseline. */
+    public static final String FUEL_SURCHARGE_PER_EFFICIENCY = "block_placer.fuel_surcharge_per_efficiency_level";
+    public static final int DEFAULT_FUEL_SURCHARGE_PER_EFFICIENCY = 1;
+
     private BlockPlacerTuning() {}
 }

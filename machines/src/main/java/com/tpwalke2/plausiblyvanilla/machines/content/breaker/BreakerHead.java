@@ -6,13 +6,10 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -108,12 +105,5 @@ public final class BreakerHead {
                 && (spawner
                         ? tier.ordinal() >= SPAWNER_MIN_TIER.ordinal()
                         : !state.requiresCorrectToolForDrops() || !state.is(incorrectTag(tier)));
-    }
-
-    /** Level of {@code enchantment} on {@code head}; 0 when it is absent or not in the loaded datapacks. */
-    public static int enchantmentLevel(ServerLevel level, ItemStack head, ResourceKey<Enchantment> enchantment) {
-        return level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(enchantment)
-                .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, head))
-                .orElse(0);
     }
 }

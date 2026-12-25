@@ -1,8 +1,8 @@
 package com.tpwalke2.plausiblyvanilla.machines.content.farm;
 
 import com.tpwalke2.plausiblyvanilla.machines.content.Tuning;
+import com.tpwalke2.plausiblyvanilla.machines.content.ToolEnchantments;
 import com.tpwalke2.plausiblyvanilla.machines.content.Tunings;
-import com.tpwalke2.plausiblyvanilla.machines.content.breaker.BreakerHead;
 import com.tpwalke2.plausiblyvanilla.machines.content.breaker.SpawnerHeart;
 import com.tpwalke2.plausiblyvanilla.machines.content.efficiency.FuelEfficiency;
 import com.tpwalke2.plausiblyvanilla.machines.content.machine.MachineBlockEntity;
@@ -79,7 +79,7 @@ public class MobFarmBlockEntity extends MachineBlockEntity {
                     tuning.getInt(MobFarmTuning.MAX_SPAWN_DELAY, MobFarmTuning.DEFAULT_MAX_SPAWN_DELAY),
                     level.getRandom()::nextInt);
         }
-        int efficiency = BreakerHead.enchantmentLevel(level, heart, Enchantments.EFFICIENCY);
+        int efficiency = ToolEnchantments.level(level, heart, Enchantments.EFFICIENCY);
         int surcharge = MobFarmCycle.surcharge(efficiency, tuning.getInt(MobFarmTuning.FUEL_SURCHARGE_PER_EFFICIENCY_LEVEL,
                 MobFarmTuning.DEFAULT_FUEL_SURCHARGE_PER_EFFICIENCY_LEVEL));
         int cost = FuelCost.total(tuning.getInt(MobFarmTuning.FUEL_COST, MobFarmTuning.DEFAULT_FUEL_COST),

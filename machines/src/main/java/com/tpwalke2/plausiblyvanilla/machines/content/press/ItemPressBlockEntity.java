@@ -1,5 +1,6 @@
 package com.tpwalke2.plausiblyvanilla.machines.content.press;
 
+import com.tpwalke2.plausiblyvanilla.machines.content.ToolEnchantments;
 import com.tpwalke2.plausiblyvanilla.machines.content.Tunings;
 import com.tpwalke2.plausiblyvanilla.machines.content.efficiency.FuelEfficiency;
 import com.tpwalke2.plausiblyvanilla.machines.content.machine.MachineBlockEntity;
@@ -22,6 +23,7 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -36,7 +38,8 @@ import org.jspecify.annotations.Nullable;
  * {@link GhostGrid} that fixes the crafting-table recipe. Each Operation is one craft: it runs when the
  * input slots hold exactly the ghost items (components and names included), the platen meets the
  * recipe's tier and the outputs have room. Inputs are consumed on completion; remainders (buckets) go to
- * the outputs. Fuel is 1 plus one unit per three ingredients, the surcharge reduced by Fuel Efficiency.
+ * the outputs. Fuel is 1 plus one unit per three ingredients and one per Efficiency level, the surcharge reduced by Fuel
+ * Efficiency.
  * One platen durability per Operation. Hoppers reach inputs, fuel and outputs but never the platen.
  */
 public class ItemPressBlockEntity extends MachineBlockEntity {
@@ -73,11 +76,14 @@ public class ItemPressBlockEntity extends MachineBlockEntity {
             return null;
         }
         var tuning = Tunings.current();
+        int efficiency = ToolEnchantments.level(level, platen, Enchantments.EFFICIENCY);
         int surcharge = PressCost.surcharge(ExactMatching.ingredientCount(pattern),
-                tuning.getInt(ItemPressTuning.INGREDIENTS_PER_SURCHARGE_UNIT, ItemPressTuning.DEFAULT_INGREDIENTS_PER_SURCHARGE_UNIT));
+                tuning.getInt(ItemPressTuning.INGREDIENTS_PER_SURCHARGE_UNIT, ItemPressTuning.DEFAULT_INGREDIENTS_PER_SURCHARGE_UNIT))
+                + FuelCost.perLevel(efficiency,
+                tuning.getInt(ItemPressTuning.FUEL_SURCHARGE_PER_EFFICIENCY, ItemPressTuning.DEFAULT_FUEL_SURCHARGE_PER_EFFICIENCY));
         int cost = FuelCost.total(tuning.getInt(ItemPressTuning.FUEL_COST, ItemPressTuning.DEFAULT_FUEL_COST),
                 surcharge, FuelEfficiency.surchargeFactor(level, platen));
-        int duration = GrindingTiming.ticks(tier.get(),
+        int duration = GrindingTiming.ticks(tier.get(), efficiency,
                 tuning.getInt(ItemPressTuning.BASE_TICKS, ItemPressTuning.DEFAULT_BASE_TICKS),
                 tuning.getDouble(ItemPressTuning.TIME_MULTIPLIER, ItemPressTuning.DEFAULT_TIME_MULTIPLIER));
         return new Operation(cost, duration);
