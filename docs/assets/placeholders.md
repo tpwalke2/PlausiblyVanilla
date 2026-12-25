@@ -67,3 +67,9 @@ Every placeholder texture shipped, with its source, one section per mod. Rules: 
 | `assets/plausiblyvanilla_blocks/textures/block/quartz_door_bottom.png` | vanilla `block/iron_door_bottom`, greys mapped to vanilla quartz colors | family ticket 04 |
 | `assets/plausiblyvanilla_blocks/textures/block/quartz_trapdoor.png` | vanilla `block/iron_trapdoor`, greys mapped to vanilla quartz colors | family ticket 04 |
 | `assets/plausiblyvanilla_blocks/textures/item/quartz_door.png` | vanilla `item/iron_door`, greys mapped to vanilla quartz colors | family ticket 04 |
+| `assets/plausiblyvanilla_blocks/textures/block/glass_bricks.png` | line pattern of vanilla `block/quartz_bricks` in the frame colors of vanilla `block/glass`; `.mcmeta` copied from vanilla glass | family ticket 05b |
+| `assets/plausiblyvanilla_blocks/textures/block/chiseled_glass.png` | line pattern of vanilla `block/chiseled_quartz_block` in the frame colors of vanilla `block/glass`; `.mcmeta` copied from vanilla glass | family ticket 05b |
+| `assets/plausiblyvanilla_blocks/textures/block/red_stained_glass_bricks.png` | line pattern of vanilla `block/quartz_bricks` in the colors of vanilla `block/red_stained_glass` | family ticket 05b |
+| `assets/plausiblyvanilla_blocks/textures/block/chiseled_red_stained_glass.png` | line pattern of vanilla `block/chiseled_quartz_block` in the colors of vanilla `block/red_stained_glass` | family ticket 05b |
+
+Glass textures are drawn by `blocks/scripts/PlaceholderGlassTextures.java`, which never overwrites a file. Glass slabs and stairs use the vanilla glass texture itself, no copy.

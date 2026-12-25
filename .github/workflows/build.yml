@@ -23,7 +23,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       # Publish guard, version and changelog rules. Not part of the Gradle build.
       - run: bash .github/scripts/publish-plan-test.sh
-      # build runs check: JUnit (core, layers, shipped files), one headless game-test server per mod, one with all mods.
+      # build runs check: JUnit (core, layers, shipped files), one headless game-test server per mod, one with all mods,
+      # and a fresh run of the Blocks data generator against the committed JSON.
       - run: ./gradlew build
       - uses: actions/upload-artifact@v7
         if: failure()

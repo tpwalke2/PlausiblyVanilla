@@ -1,11 +1,11 @@
 package com.tpwalke2.plausiblyvanilla.blocks.content.quartz;
 
+import com.tpwalke2.plausiblyvanilla.blocks.content.BlockItems;
 import com.tpwalke2.plausiblyvanilla.blocks.content.Declaration;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -42,19 +42,14 @@ public final class QuartzDoors {
             id -> new QuartzTrapdoorBlock(quartz(id).isValidSpawn((state, level, pos, type) -> false)));
 
     public static final Declaration<Item> DOOR_ITEM = new Declaration<>(DOOR_PATH,
-            id -> new DoubleHighBlockItem(BuiltInRegistries.BLOCK.getValue(id), blockItem(id)));
+            id -> new DoubleHighBlockItem(BuiltInRegistries.BLOCK.getValue(id), BlockItems.properties(id)));
 
-    public static final Declaration<Item> TRAPDOOR_ITEM = new Declaration<>(TRAPDOOR_PATH,
-            id -> new BlockItem(BuiltInRegistries.BLOCK.getValue(id), blockItem(id)));
+    public static final Declaration<Item> TRAPDOOR_ITEM = BlockItems.declare(TRAPDOOR_PATH);
 
     private QuartzDoors() {}
 
     /** Copied from the quartz block, so break time, tool, sound and map color follow it. */
     private static BlockBehaviour.Properties quartz(Identifier id) {
         return BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK).noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id));
-    }
-
-    private static Item.Properties blockItem(Identifier id) {
-        return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).useBlockDescriptionPrefix();
     }
 }

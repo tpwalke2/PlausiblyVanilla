@@ -1,7 +1,9 @@
 package com.tpwalke2.plausiblyvanilla.blocks.content;
 
+import com.tpwalke2.plausiblyvanilla.blocks.content.glass.GlassTable;
 import com.tpwalke2.plausiblyvanilla.blocks.content.quartz.QuartzDoors;
 import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -13,10 +15,10 @@ public final class ContentCatalog {
     private ContentCatalog() {}
 
     public static List<Declaration<Block>> blocks() {
-        return List.of(QuartzDoors.DOOR, QuartzDoors.TRAPDOOR);
+        return Stream.concat(Stream.of(QuartzDoors.DOOR, QuartzDoors.TRAPDOOR), GlassTable.blocks().stream()).toList();
     }
 
     public static List<Declaration<Item>> items() {
-        return List.of(QuartzDoors.DOOR_ITEM, QuartzDoors.TRAPDOOR_ITEM);
+        return Stream.concat(Stream.of(QuartzDoors.DOOR_ITEM, QuartzDoors.TRAPDOOR_ITEM), GlassTable.items().stream()).toList();
     }
 }

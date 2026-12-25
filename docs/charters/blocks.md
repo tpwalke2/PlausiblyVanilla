@@ -23,3 +23,4 @@ Every block that departs from the vanilla behavior of its base block or its shap
 
 - **Quartz door**: hand-only. Players and villagers open it; redstone and wind charges do not move it; zombies and vindicators cannot break or open it.
 - **Quartz trapdoor**: hand-only. Players open it; redstone and wind charges do not move it.
+- **Glass slab, stairs, bricks, brick slab, brick stairs, chiseled**, every glass type: hide a face that the same glass fully covers, in any shape, vanilla glass included. Slabs and stairs drop only with Silk Touch, as glass, unlike other slabs and stairs.

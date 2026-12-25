@@ -21,7 +21,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -47,10 +46,7 @@ public class QuartzDoorDataGameTest {
 
     private static void assertCrafts(GameTestHelper helper, int width, int height, Item result, int count) {
         CraftingInput grid = CraftingInput.of(width, height, Collections.nCopies(QUARTZ_PER_RECIPE, new ItemStack(Items.QUARTZ)));
-        var match = helper.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel());
-        helper.assertTrue(match.isPresent(), width + "x" + height + " quartz matches a recipe");
-        ItemStack crafted = match.get().value().assemble(grid);
-        helper.assertTrue(crafted.is(result) && crafted.getCount() == count, "crafts " + count + " " + result + ", got " + crafted);
+        Crafting.assertCrafts(helper, grid, result, count);
     }
 
     @GameTest

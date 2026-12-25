@@ -1,7 +1,80 @@
+// Glass blocks come from one table, their JSON from src/datagen. `./gradlew :blocks:runDatagen` rewrites
+// src/main/generated, which is committed and shipped.
+fabricApi {
+    configureDataGeneration {
+        createSourceSet = true
+        modId = "${project.mod_id}-datagen"
+        // Block models are client data.
+        client = true
+    }
+}
+
+loom {
+    // Opens the private model and recipe helpers the generator builds on; see the file.
+    accessWidenerPath = file('src/datagen/resources/plausiblyvanilla_blocks-datagen.classtweaker')
+}
+
 dependencies {
     // Fabric API is pulled per module so the list shows exactly which hooks the mod touches.
     // resource-loader: loads the mod's own assets and data files.
     implementation fabricApi.module("fabric-resource-loader-v1", project.fabric_api_version)
     // registry-sync: lets a mod register blocks on the client (vanilla has frozen block intrusive holders by then).
     implementation fabricApi.module("fabric-registry-sync-v0", project.fabric_api_version)
+    // rendering-fluids: water overlay on glass slabs and stairs.
+    implementation fabricApi.module("fabric-rendering-fluids-v1", project.fabric_api_version)
+
+    // Generator only: never reaches the shipped jar.
+    datagenImplementation fabricApi.module("fabric-data-generation-api-v1", project.fabric_api_version)
+}
+
+tasks.named('processDatagenResources') {
+    inputs.property 'version', project.version
+    inputs.property 'mod_id', project.mod_id
+    inputs.property 'mod_name', project.mod_name
+
+    filesMatching('fabric.mod.json') {
+        expand project.properties.subMap(['version', 'mod_id', 'mod_name'])
+    }
+}
+
+// Runs the generator again into build/ and compares, so a change to the table or the generator cannot ship old JSON.
+def committedJson = file('src/main/generated')
+def freshJson = layout.buildDirectory.dir('datagenCheck')
+
+loom.runs {
+    datagenCheck {
+        inherit datagen
+        displayName = 'Data Generation Check'
+        ideConfigGenerated = false
+        systemProperties.put('fabric-api.datagen.output-dir', freshJson.get().asFile.absolutePath)
+        runDir 'build/run/datagenCheck'
+    }
+}
+
+def checkGenerated = tasks.register('checkGenerated') {
+    group = 'verification'
+    description = 'Fails when src/main/generated differs from what the generator writes.'
+    dependsOn 'runDatagenCheck'
+    doLast {
+        def contents = { File root ->
+            def files = [:] as TreeMap
+            root.eachFileRecurse(groovy.io.FileType.FILES) { file ->
+                def path = root.toPath().relativize(file.toPath()).toString().replace('\\', '/')
+                if (!path.startsWith('.cache/')) {
+                    files[path] = file.getText('UTF-8')
+                }
+            }
+            return files
+        }
+        def committed = contents(committedJson)
+        def fresh = contents(freshJson.get().asFile)
+        def stale = (committed.keySet() + fresh.keySet()).findAll { committed[it] != fresh[it] }
+        if (stale) {
+            throw new GradleException("Run ./gradlew :blocks:runDatagen and commit the result. Stale in src/main/generated:\n" + stale.join('\n'))
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn checkGenerated
 }

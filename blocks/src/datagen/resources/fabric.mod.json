@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}-datagen",
+  "version": "${version}",
+  "name": "${mod_name} data generator",
+  "environment": "*",
+  "accessWidener": "plausiblyvanilla_blocks-datagen.classtweaker",
+  "entrypoints": {
+    "fabric-datagen": ["com.tpwalke2.plausiblyvanilla.blocks.datagen.BlocksDataGenerator"]
+  },
+  "depends": {
+    "${mod_id}": "*",
+    "fabric-data-generation-api-v1": "*"
+  }
+}
