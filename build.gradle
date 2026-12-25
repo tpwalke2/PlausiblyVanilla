@@ -4,7 +4,7 @@ plugins {
     id 'com.modrinth.minotaur' version "${minotaur_version}" apply false
 }
 
-// Shipped mods. Adding one: include it in settings.gradle and list it here.
+// Shipped mods. Adding one: see "New mod" in AGENTS.md.
 def mods = [project(':machines')]
 
 subprojects {
@@ -38,7 +38,7 @@ configure(mods) {
     version = "${project.mod_version}+${project.minecraft_version}"
 
     base {
-        archivesName = project.archives_base_name
+        archivesName = "plausiblyvanilla-${project.name}"
     }
 
     java {
@@ -98,13 +98,17 @@ configure(mods) {
         }
     }
 
-    // Publishing: driven by .github/workflows/publish.yml (manual, environment-gated).
-    // MODRINTH_TOKEN and MODRINTH_VERSION_TYPE (release|beta|alpha) come from the workflow.
+    // Publishing: driven by .github/workflows/publish.yml (manual, environment-gated, one mod per run).
+    // MODRINTH_TOKEN, MODRINTH_VERSION_TYPE (release|beta|alpha) and MODRINTH_CHANGELOG_FILE come from the workflow.
     modrinth {
         token = System.getenv('MODRINTH_TOKEN')
         projectId = project.modrinth_project_id
         versionNumber = project.version.toString()
         versionType = System.getenv('MODRINTH_VERSION_TYPE') ?: 'alpha'
+        def changelogFile = System.getenv('MODRINTH_CHANGELOG_FILE')
+        if (changelogFile) {
+            changelog = new File(changelogFile).getText('UTF-8')
+        }
         uploadFile = tasks.jar
         gameVersions = [project.minecraft_version]
         loaders = ['fabric']

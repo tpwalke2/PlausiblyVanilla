@@ -16,12 +16,14 @@ Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
 
 - One Gradle subproject per mod (ADR 0002): `machines/` today. Each has own `src/main`, `src/test` (JUnit) and `src/gametest` (server game tests).
 - `test-support/`: checks shared by mods' test source sets, never shipped. Package `com.tpwalke2.plausiblyvanilla.testsupport`, no mod id.
-- Shared build logic in root `build.gradle`; only per-mod differences in `<mod>/build.gradle`. Versions in root `gradle.properties`.
+- Shared build logic in root `build.gradle`; only per-mod differences in `<mod>/build.gradle`. Minecraft, loader and Fabric API versions in root `gradle.properties`; mod's id, name, `mod_version` and `modrinth_project_id` in `<mod>/gradle.properties`.
 - No `common` module: shipped code used by two mods is copied. A fix to one copy goes to every copy in same PR (`docs/architecture-charter.md`).
-- New mod: include in `settings.gradle`, add to `mods` in root `build.gradle`, then add thin test classes extending `ModChecks`, using `LayerRules`, calling `LoadCheck` (see `machines/src/test`, `ShippedDataGameTest`).
+- New mod: include in `settings.gradle`, add to `mods` in root `build.gradle` and to `mod` options in `.github/workflows/publish.yml`, add `<mod>/gradle.properties` and `<mod>/CHANGELOG.md`, then add thin test classes extending `ModChecks`, using `LayerRules`, calling `LoadCheck` (see `machines/src/test`, `ShippedDataGameTest`).
 - New game-test class: list in `src/gametest/resources/fabric.mod.json`, or build fails.
+- Player-visible change: add line under "Unreleased" in `<mod>/CHANGELOG.md`.
 
 ## Commands
 
-- `./gradlew build`: everything, as CI runs it.
+- `./gradlew build`: everything, as CI runs it, except publish rules.
+- `bash .github/scripts/publish-plan-test.sh`: publish rules (ref guard, version, changelog). CI runs it too.
 - `./gradlew :machines:test`: one mod's JUnit. `./gradlew :machines:runGameTest`: one mod's game tests.
