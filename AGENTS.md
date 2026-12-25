@@ -14,7 +14,7 @@ Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
 
 ## Layout
 
-- One Gradle subproject per mod (ADR 0002): `machines/`, `brewing/`. Each has own `src/main`, `src/test` (JUnit) and `src/gametest` (server game tests).
+- One Gradle subproject per mod (ADR 0002): `machines/`, `brewing/`, `blocks/`. Each has own `src/main`, `src/test` (JUnit) and `src/gametest` (server game tests).
 - `family-test/`: boots every mod in root `mods` in one server; checks loading, loot injection and recipe loops across mods. Never shipped, not in publish runs.
 - `test-support/`: checks shared by mods' test source sets, never shipped. Package `com.tpwalke2.plausiblyvanilla.testsupport`, no mod id.
 - Shared build logic in root `build.gradle`; only per-mod differences in `<mod>/build.gradle`. Minecraft, loader and Fabric API versions in root `gradle.properties`; mod's id, name, `mod_version` and `modrinth_project_id` in `<mod>/gradle.properties`.

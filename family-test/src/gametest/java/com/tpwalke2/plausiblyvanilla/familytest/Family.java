@@ -7,6 +7,7 @@ import java.util.List;
 final class Family {
     static final String MACHINES = com.tpwalke2.plausiblyvanilla.machines.core.ModInfo.MOD_ID;
     static final String BREWING = com.tpwalke2.plausiblyvanilla.brewing.core.ModInfo.MOD_ID;
+    static final String BLOCKS = com.tpwalke2.plausiblyvanilla.blocks.core.ModInfo.MOD_ID;
     static final String TEST_MOD_ID = "plausiblyvanilla_family-test";
 
     private Family() {}

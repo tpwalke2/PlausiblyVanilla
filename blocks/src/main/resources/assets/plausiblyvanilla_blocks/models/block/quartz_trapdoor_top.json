@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_trapdoor_top",
+  "textures": {
+    "texture": "plausiblyvanilla_blocks:block/quartz_trapdoor"
+  }
+}

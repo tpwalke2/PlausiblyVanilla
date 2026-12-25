@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}-test",
+  "version": "${version}",
+  "name": "${mod_name} game tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.tpwalke2.plausiblyvanilla.blocks.gametest.SmokeGameTest",
+      "com.tpwalke2.plausiblyvanilla.blocks.gametest.HandOnlyGameTest",
+      "com.tpwalke2.plausiblyvanilla.blocks.gametest.MobDoorGameTest",
+      "com.tpwalke2.plausiblyvanilla.blocks.gametest.QuartzDoorDataGameTest",
+      "com.tpwalke2.plausiblyvanilla.blocks.gametest.ShippedDataGameTest"
+    ]
+  },
+  "depends": {
+    "${mod_id}": "*"
+  }
+}

@@ -14,6 +14,7 @@ on:
         options:
           - machines
           - brewing
+          - blocks
 
 permissions:
   contents: read

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right_open",
+  "textures": {
+    "bottom": "plausiblyvanilla_blocks:block/quartz_door_bottom",
+    "top": "plausiblyvanilla_blocks:block/quartz_door_top"
+  }
+}

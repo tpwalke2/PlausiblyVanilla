@@ -13,6 +13,7 @@
   },
   "depends": {
     "plausiblyvanilla_machines": "*",
-    "plausiblyvanilla_brewing": "*"
+    "plausiblyvanilla_brewing": "*",
+    "plausiblyvanilla_blocks": "*"
   }
 }
