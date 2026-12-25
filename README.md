@@ -18,7 +18,8 @@ Needs JDK 25. Minecraft and Fabric versions are in [`gradle.properties`](gradle.
 
 | Command | Does |
 |---------|------|
-| `./gradlew build` | Builds every mod's jar into `<mod>/build/libs/`, runs every test |
+| `./gradlew build` | Builds every mod's jar into `<mod>/build/libs/`, runs every test of the mods |
+| `bash .github/scripts/publish-plan-test.sh` | Tests the publish rules: which ref publishes what, version, changelog |
 | `./gradlew test` | Unit tests only |
 | `./gradlew runGameTest` | Server game tests only, one server per mod |
 | `./gradlew :machines:build` | Builds and tests one mod |
