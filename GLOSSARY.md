@@ -67,3 +67,7 @@ Vocabulary of the Plausibly Vanilla mod family. A term used by two or more mods 
 ## Blocks
 
 **Pattern-copy rule**: Blocks' scope test. A block qualifies if Mojang already makes that pattern for a comparable block family; it may recombine existing behaviors but invents no new system.
+
+**Glass type**: A vanilla glass block (plain, or one stained color) that Blocks gives more shapes. Two blocks count as the same glass when their type matches, vanilla block included.
+
+**Glass shape**: One of six forms every glass type comes in: slab, stairs, bricks, brick slab, brick stairs, chiseled.

@@ -1,2 +1,4 @@
 # Bash rejects CRLF, also in Git Bash on Windows.
 *.sh text eol=lf
+# Written with LF on every platform; the build compares it byte for byte with a fresh run.
+blocks/src/main/generated/** text eol=lf

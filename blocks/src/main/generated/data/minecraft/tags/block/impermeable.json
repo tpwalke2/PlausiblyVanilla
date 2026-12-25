@@ -1,0 +1,16 @@
+{
+  "values": [
+    "plausiblyvanilla_blocks:glass_slab",
+    "plausiblyvanilla_blocks:glass_stairs",
+    "plausiblyvanilla_blocks:glass_bricks",
+    "plausiblyvanilla_blocks:glass_brick_slab",
+    "plausiblyvanilla_blocks:glass_brick_stairs",
+    "plausiblyvanilla_blocks:chiseled_glass",
+    "plausiblyvanilla_blocks:red_stained_glass_slab",
+    "plausiblyvanilla_blocks:red_stained_glass_stairs",
+    "plausiblyvanilla_blocks:red_stained_glass_bricks",
+    "plausiblyvanilla_blocks:red_stained_glass_brick_slab",
+    "plausiblyvanilla_blocks:red_stained_glass_brick_stairs",
+    "plausiblyvanilla_blocks:chiseled_red_stained_glass"
+  ]
+}

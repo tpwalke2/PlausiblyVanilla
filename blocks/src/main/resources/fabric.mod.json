@@ -9,12 +9,14 @@
   "environment": "*",
   "mixins": ["plausiblyvanilla_blocks.mixins.json"],
   "entrypoints": {
-    "main": ["com.tpwalke2.plausiblyvanilla.blocks.fabric.PlausiblyVanillaMod"]
+    "main": ["com.tpwalke2.plausiblyvanilla.blocks.fabric.PlausiblyVanillaMod"],
+    "client": ["com.tpwalke2.plausiblyvanilla.blocks.fabric.PlausiblyVanillaClient"]
   },
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-resource-loader-v1": "*",
     "fabric-registry-sync-v0": "*",
+    "fabric-rendering-fluids-v1": "*",
     "minecraft": "~${minecraft_version}",
     "java": ">=${java_version}"
   }

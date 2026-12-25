@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "plausiblyvanilla_blocks:block/glass_slab"
+    },
+    "type=double": {
+      "model": "minecraft:block/glass"
+    },
+    "type=top": {
+      "model": "plausiblyvanilla_blocks:block/glass_slab_top"
+    }
+  }
+}

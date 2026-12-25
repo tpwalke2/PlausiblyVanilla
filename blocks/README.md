@@ -19,6 +19,26 @@ Both have the shape of any other door or trapdoor. They mine like a Block of Qua
 - Villagers open the door and close it behind them. So do other mobs that use doors, such as piglins.
 - Zombies and vindicators cannot break or open the door. They may still walk up to it and wait there.
 
+## Glass
+
+Glass and Red Stained Glass each come in six more shapes. Other colors are planned.
+
+| Block | Recipe | Makes |
+|-------|--------|-------|
+| **Slab** | 3 glass in a row | 6 |
+| **Stairs** | 6 glass in a stair shape | 4 |
+| **Bricks** | 4 glass in a square | 4 |
+| **Brick Slab** | 3 glass bricks in a row | 6 |
+| **Brick Stairs** | 6 glass bricks in a stair shape | 4 |
+| **Chiseled** | 2 matching glass slabs, stacked | 1 |
+
+They behave like the glass they are made of.
+
+- They break without a drop unless the tool has Silk Touch.
+- Light passes through, and mobs do not spawn on them.
+- A face fully covered by the same glass is hidden, whatever the two shapes. A vanilla glass block still draws its own side toward them.
+- Red shapes tint a beacon beam, plain ones do not.
+
 ## For modpacks
 
 Recipes, drops and tags are datapack files. To remove a block from play, override its recipe.
