@@ -15,7 +15,22 @@ import net.minecraft.world.level.block.Block;
 public final class GlassTable {
     public static final List<GlassType> TYPES = List.of(
             GlassType.plain(),
-            GlassType.stained(DyeColor.RED));
+            GlassType.stained(DyeColor.WHITE),
+            GlassType.stained(DyeColor.ORANGE),
+            GlassType.stained(DyeColor.MAGENTA),
+            GlassType.stained(DyeColor.LIGHT_BLUE),
+            GlassType.stained(DyeColor.YELLOW),
+            GlassType.stained(DyeColor.LIME),
+            GlassType.stained(DyeColor.PINK),
+            GlassType.stained(DyeColor.GRAY),
+            GlassType.stained(DyeColor.LIGHT_GRAY),
+            GlassType.stained(DyeColor.CYAN),
+            GlassType.stained(DyeColor.PURPLE),
+            GlassType.stained(DyeColor.BLUE),
+            GlassType.stained(DyeColor.BROWN),
+            GlassType.stained(DyeColor.GREEN),
+            GlassType.stained(DyeColor.RED),
+            GlassType.stained(DyeColor.BLACK));
 
     public static final List<GlassVariant> VARIANTS = TYPES.stream()
             .flatMap(type -> Stream.of(GlassShape.values()).map(shape -> new GlassVariant(type, shape)))

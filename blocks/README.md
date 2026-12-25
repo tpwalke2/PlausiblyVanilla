@@ -21,7 +21,7 @@ Both have the shape of any other door or trapdoor. They mine like a Block of Qua
 
 ## Glass
 
-Glass and Red Stained Glass each come in six more shapes. Other colors are planned.
+Glass and all 16 colors of Stained Glass each come in six more shapes.
 
 | Block | Recipe | Makes |
 |-------|--------|-------|
@@ -37,7 +37,7 @@ They behave like the glass they are made of.
 - They break without a drop unless the tool has Silk Touch.
 - Light passes through, and mobs do not spawn on them.
 - A face fully covered by the same glass is hidden, whatever the two shapes. A vanilla glass block still draws its own side toward them.
-- Red shapes tint a beacon beam, plain ones do not.
+- Stained shapes tint a beacon beam in their color, plain ones do not.
 
 ## For modpacks
 

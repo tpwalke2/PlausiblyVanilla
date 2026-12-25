@@ -23,7 +23,9 @@ final class GlassBlocks {
     private static Map<String, Block> vanilla() {
         Map<String, Block> glasses = new LinkedHashMap<>();
         glasses.put("glass", Blocks.GLASS);
-        glasses.put("red_stained_glass", Blocks.STAINED_GLASS.pick(DyeColor.RED));
+        for (DyeColor color : DyeColor.values()) {
+            glasses.put(color.getName() + "_stained_glass", Blocks.STAINED_GLASS.pick(color));
+        }
         return glasses;
     }
 

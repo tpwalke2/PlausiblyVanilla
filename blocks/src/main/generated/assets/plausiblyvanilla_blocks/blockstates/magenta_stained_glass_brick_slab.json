@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "plausiblyvanilla_blocks:block/magenta_stained_glass_brick_slab"
+    },
+    "type=double": {
+      "model": "plausiblyvanilla_blocks:block/magenta_stained_glass_bricks"
+    },
+    "type=top": {
+      "model": "plausiblyvanilla_blocks:block/magenta_stained_glass_brick_slab_top"
+    }
+  }
+}

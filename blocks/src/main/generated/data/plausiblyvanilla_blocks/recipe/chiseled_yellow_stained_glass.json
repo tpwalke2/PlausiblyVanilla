@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "plausiblyvanilla_blocks:yellow_stained_glass_slab"
+  },
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "result": {
+    "id": "plausiblyvanilla_blocks:chiseled_yellow_stained_glass"
+  }
+}

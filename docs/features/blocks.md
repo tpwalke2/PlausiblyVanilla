@@ -27,8 +27,8 @@ Built behavior per feature. Vocabulary in `GLOSSARY.md`; rules in `docs/charter.
 
 ## Glass
 
-- Scope: plain and red stained glass, each as slab, stairs, bricks, brick slab, brick stairs, chiseled (12 blocks). Other colors: family ticket 05c. Research: `docs/research/glass-rendering.md`.
-- Code: `content/glass`. `GlassTable` lists every `GlassType` in every `GlassShape`; registration, items, client hook and data generator loop over it. New color = one row in `GlassTable.TYPES`, two textures (listed in `docs/assets/placeholders.md`), `./gradlew :blocks:runDatagen`, one row in the game tests' own list `GlassBlocks.VANILLA`.
+- Scope: plain glass and all 16 stained colors, each as slab, stairs, bricks, brick slab, brick stairs, chiseled (102 blocks). Research: `docs/research/glass-rendering.md`.
+- Code: `content/glass`. `GlassTable` lists every `GlassType` in every `GlassShape`; registration, items, client hook and data generator loop over it. New glass type = one row in `GlassTable.TYPES`, two textures (listed in `docs/assets/placeholders.md`), `./gradlew :blocks:runDatagen`, one row in the game tests' own list `GlassBlocks.VANILLA`.
 - Properties: full copy of the vanilla glass (hardness, sound, map color, note block instrument, no spawning, no suffocation, no redstone conduction).
 - Hidden faces: `GlassShapeBlock.isCoveredBySameGlass`, called from `skipRendering`. A face is hidden when the neighbor is the same glass (any shape, vanilla block included) and covers all of it. Partly covered faces are drawn whole.
 - Light: slabs and stairs repeat the overrides of vanilla's `TransparentBlock`, which they cannot extend. Without them a double slab dims skylight. Water inside a waterlogged shape dims light as water does.
