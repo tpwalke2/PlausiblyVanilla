@@ -10,6 +10,11 @@ public final class FuelCost {
 
     private FuelCost() {}
 
+    /** Surcharge units from an enchantment's level, before Fuel Efficiency; a negative level or price counts as 0. */
+    public static int perLevel(int level, int unitsPerLevel) {
+        return Math.max(0, level) * Math.max(0, unitsPerLevel);
+    }
+
     /**
      * @param baseline        units every operation pays; lifted to at least 1
      * @param surcharge       extra units before Fuel Efficiency; negative counts as 0

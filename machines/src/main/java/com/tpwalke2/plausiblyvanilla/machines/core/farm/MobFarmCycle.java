@@ -1,5 +1,6 @@
 package com.tpwalke2.plausiblyvanilla.machines.core.farm;
 
+import com.tpwalke2.plausiblyvanilla.machines.core.blazepower.FuelCost;
 import java.util.function.IntUnaryOperator;
 
 /**
@@ -30,6 +31,6 @@ public final class MobFarmCycle {
 
     /** Fuel surcharge before Fuel Efficiency: units per Efficiency level; negatives count as 0. */
     public static int surcharge(int efficiencyLevel, int unitsPerLevel) {
-        return Math.max(0, efficiencyLevel) * Math.max(0, unitsPerLevel);
+        return FuelCost.perLevel(efficiencyLevel, unitsPerLevel);
     }
 }

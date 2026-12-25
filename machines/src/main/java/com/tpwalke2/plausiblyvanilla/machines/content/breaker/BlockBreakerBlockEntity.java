@@ -1,5 +1,6 @@
 package com.tpwalke2.plausiblyvanilla.machines.content.breaker;
 
+import com.tpwalke2.plausiblyvanilla.machines.content.ToolEnchantments;
 import com.tpwalke2.plausiblyvanilla.machines.content.Tunings;
 import com.tpwalke2.plausiblyvanilla.machines.content.efficiency.FuelEfficiency;
 import com.tpwalke2.plausiblyvanilla.machines.content.machine.MachineBlock;
@@ -10,6 +11,7 @@ import com.tpwalke2.plausiblyvanilla.machines.core.breaker.BlockBreakerTuning;
 import com.tpwalke2.plausiblyvanilla.machines.core.breaker.BreakCost;
 import com.tpwalke2.plausiblyvanilla.machines.core.breaker.BreakTiming;
 import com.tpwalke2.plausiblyvanilla.machines.core.gear.GrindingTier;
+import com.tpwalke2.plausiblyvanilla.machines.core.gear.ToolSpeed;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -71,9 +73,9 @@ public class BlockBreakerBlockEntity extends MachineBlockEntity {
         if (!BreakerHead.canBreak(level, target, state, tier.get()) || (BreakerHead.isSpawner(state) && !SpawnerHeartLoot.canDrop(level, level.getBlockEntity(target)))) {
             return null;
         }
-        int efficiency = BreakerHead.enchantmentLevel(level, head, Enchantments.EFFICIENCY);
-        int fortune = BreakerHead.enchantmentLevel(level, head, Enchantments.FORTUNE);
-        boolean silkTouch = BreakerHead.enchantmentLevel(level, head, Enchantments.SILK_TOUCH) > 0;
+        int efficiency = ToolEnchantments.level(level, head, Enchantments.EFFICIENCY);
+        int fortune = ToolEnchantments.level(level, head, Enchantments.FORTUNE);
+        boolean silkTouch = ToolEnchantments.level(level, head, Enchantments.SILK_TOUCH) > 0;
         var tuning = Tunings.current();
         int surcharge = BreakCost.surcharge(BreakCost.surchargeLevels(efficiency, fortune, silkTouch),
                 tuning.getInt(BlockBreakerTuning.FUEL_SURCHARGE_PER_LEVEL, BlockBreakerTuning.DEFAULT_FUEL_SURCHARGE_PER_LEVEL));
@@ -81,7 +83,7 @@ public class BlockBreakerBlockEntity extends MachineBlockEntity {
                 ? Math.max(1, tuning.getInt(BlockBreakerTuning.SPAWNER_FUEL_COST, BlockBreakerTuning.DEFAULT_SPAWNER_FUEL_COST))
                 : FuelCost.total(tuning.getInt(BlockBreakerTuning.FUEL_COST, BlockBreakerTuning.DEFAULT_FUEL_COST),
                 surcharge, FuelEfficiency.surchargeFactor(level, head));
-        int duration = BreakTiming.ticks(state.getDestroySpeed(level, target), BreakTiming.speed(tier.get(), efficiency),
+        int duration = BreakTiming.ticks(state.getDestroySpeed(level, target), ToolSpeed.of(tier.get(), efficiency),
                 tuning.getDouble(BlockBreakerTuning.TIME_MULTIPLIER, BlockBreakerTuning.DEFAULT_TIME_MULTIPLIER));
         return new Operation(cost, duration);
     }

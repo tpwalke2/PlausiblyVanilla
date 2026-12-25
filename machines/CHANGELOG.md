@@ -9,6 +9,7 @@ First version.
 - Five machines run on Blaze Powder and work with hoppers: Ore Grinder, Item Press, Block Breaker, Block Placer and Mob Farm.
 - Blaze Power Core, the part every machine recipe needs.
 - Tools for the machines, from wood to netherite: Grinding Gear, Printing Platen, Breaker Head and Placer Arm.
+- Efficiency on a Grinding Gear, Printing Platen or Placer Arm speeds up its machine for extra fuel, as it does for the Breaker Head and Spawner Heart.
 - Fuel Efficiency I to III, an enchantment that cuts the extra fuel a tool costs.
 - Spawner Hearts: a diamond or netherite Breaker Head takes one from a monster spawner, and a Mob Farm spawns its mob.
 - Silverfish Scale, with potions of Haste and Mining Fatigue. These move to Plausibly Vanilla: Brewing before the first beta.

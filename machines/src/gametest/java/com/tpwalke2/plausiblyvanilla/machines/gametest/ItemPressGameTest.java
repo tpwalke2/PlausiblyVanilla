@@ -1,6 +1,7 @@
 package com.tpwalke2.plausiblyvanilla.machines.gametest;
 
 import com.tpwalke2.plausiblyvanilla.machines.content.Tunings;
+import com.tpwalke2.plausiblyvanilla.machines.content.efficiency.FuelEfficiency;
 import com.tpwalke2.plausiblyvanilla.machines.content.machine.MachineBlockEntity;
 import com.tpwalke2.plausiblyvanilla.machines.content.press.GhostGrid;
 import com.tpwalke2.plausiblyvanilla.machines.content.press.ItemPress;
@@ -32,6 +33,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
@@ -359,6 +361,7 @@ public class ItemPressGameTest {
         helper.assertValueEqual(Tunings.current().getInt(ItemPressTuning.BASE_TICKS, -1), 200, "base_ticks");
         helper.assertValueEqual(Tunings.current().getDouble(ItemPressTuning.TIME_MULTIPLIER, -1), 0.8, "time_multiplier");
         helper.assertValueEqual(Tunings.current().getInt(ItemPressTuning.FUEL_COST, -1), 1, "fuel_cost");
+        helper.assertValueEqual(Tunings.current().getInt(ItemPressTuning.FUEL_SURCHARGE_PER_EFFICIENCY, -1), 1, "fuel_surcharge_per_efficiency_level");
         helper.assertValueEqual(Tunings.current().getInt(ItemPressTuning.INGREDIENTS_PER_SURCHARGE_UNIT, -1), 3, "ingredients_per_surcharge_unit");
         helper.succeed();
     }
@@ -377,6 +380,54 @@ public class ItemPressGameTest {
                     recipe + " recipe loaded");
         }
         helper.succeed();
+    }
+
+    // ---- Efficiency ---------------------------------------------------------------------------------
+
+    @GameTest(maxTicks = 100)
+    public void efficiencyPressesSoonerAndCostsMoreFuel(GameTestHelper helper) {
+        // A stone platen takes 40 ticks plain and 11 with Efficiency III: at tick 25 only the latter is done.
+        ItemPressBlockEntity plain = loaded(helper, new BlockPos(1, 2, 2), platen(GrindingTier.STONE));
+        ItemPressBlockEntity efficient = loaded(helper, new BlockPos(4, 2, 2),
+                enchanted(helper.getLevel(), platen(GrindingTier.STONE), Enchantments.EFFICIENCY, 3));
+        helper.runAfterDelay(25, () -> {
+            helper.assertFalse(efficient.getItem(FIRST_OUTPUT).isEmpty(), "Efficiency platen is done");
+            helper.assertTrue(plain.getItem(FIRST_OUTPUT).isEmpty(), "plain platen is still pressing");
+        });
+        helper.succeedWhen(() -> {
+            helper.assertFalse(plain.getItem(FIRST_OUTPUT).isEmpty(), "plain platen finished");
+            helper.assertValueEqual(plain.reserveUnits(), 18, "plain: 1 + 4 ingredients / 3 = 2 units");
+            helper.assertValueEqual(efficient.reserveUnits(), 15, "Efficiency III: 3 more units");
+        });
+    }
+
+    @GameTest(maxTicks = 100)
+    public void fuelEfficiencyCutsTheEfficiencySurchargeButNotTheBaseline(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ItemStack platen = enchanted(level, platen(GrindingTier.STONE), Enchantments.EFFICIENCY, 3);
+        ItemPressBlockEntity press = loaded(helper, MACHINE, enchanted(level, platen, FuelEfficiency.ENCHANTMENT, 2));
+        helper.succeedWhen(() -> {
+            helper.assertFalse(press.getItem(FIRST_OUTPUT).isEmpty(), "craft finished");
+            helper.assertValueEqual(press.reserveUnits(), 17, "1 + ceil((1 + 3) x 0.5) = 3 units");
+        });
+    }
+
+    private static ItemPressBlockEntity loaded(GameTestHelper helper, BlockPos pos, ItemStack platen) {
+        helper.setBlock(pos, ItemPress.block());
+        ItemPressBlockEntity press = helper.getBlockEntity(pos, ItemPressBlockEntity.class);
+        ghost(press, Items.OAK_PLANKS, CRAFTING_TABLE_CELLS);
+        press.setItem(0, new ItemStack(Items.OAK_PLANKS, 4));
+        press.setItem(FUEL, new ItemStack(Items.BLAZE_POWDER));
+        press.setItem(PLATEN, platen);
+        return press;
+    }
+
+    private static ItemStack enchanted(ServerLevel level, ItemStack stack, ResourceKey<Enchantment> enchantment, int levelValue) {
+        Holder<Enchantment> holder = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(enchantment);
+        ItemEnchantments.Mutable all = new ItemEnchantments.Mutable(stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY));
+        all.set(holder, levelValue);
+        stack.set(DataComponents.ENCHANTMENTS, all.toImmutable());
+        return stack;
     }
 
     // ---- helpers ------------------------------------------------------------------------------------

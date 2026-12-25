@@ -217,7 +217,7 @@ public class BlockPlacerGameTest {
     // ---- fuel ---------------------------------------------------------------------------------------
 
     @GameTest(maxTicks = 100)
-    public void fuelEfficiencyHasNoSurchargeToCutSoTheCostStaysOneUnit(GameTestHelper helper) {
+    public void withoutEfficiencyFuelEfficiencyHasNothingToCut(GameTestHelper helper) {
         BlockPlacerBlockEntity machine = placeMachine(helper, Direction.NORTH);
         machine.setItem(FIRST_BLOCK, new ItemStack(Items.STONE, 3));
         arm(machine, enchanted(helper.getLevel(), armOf(GrindingTier.NETHERITE), fuelEfficiency(), 3));
@@ -227,10 +227,45 @@ public class BlockPlacerGameTest {
         });
     }
 
+    @GameTest(maxTicks = 100)
+    public void efficiencyPlacesSoonerAndCostsMoreFuel(GameTestHelper helper) {
+        // A wooden arm takes 20 ticks plain and 3 with Efficiency III: at tick 10 only the latter has placed.
+        BlockPos plainMachine = new BlockPos(1, 2, 2);
+        BlockPos efficientMachine = new BlockPos(4, 2, 2);
+        BlockPlacerBlockEntity plain = placeMachine(helper, plainMachine, Direction.NORTH);
+        BlockPlacerBlockEntity efficient = placeMachine(helper, efficientMachine, Direction.NORTH);
+        plain.setItem(FIRST_BLOCK, new ItemStack(Items.STONE, 3));
+        efficient.setItem(FIRST_BLOCK, new ItemStack(Items.STONE, 3));
+        arm(plain, armOf(GrindingTier.WOOD));
+        arm(efficient, enchanted(helper.getLevel(), armOf(GrindingTier.WOOD), Enchantments.EFFICIENCY, 3));
+        helper.runAfterDelay(10, () -> {
+            helper.assertBlockPresent(Blocks.STONE, efficientMachine.north());
+            helper.assertBlockNotPresent(Blocks.STONE, plainMachine.north());
+        });
+        helper.succeedWhen(() -> {
+            helper.assertBlockPresent(Blocks.STONE, plainMachine.north());
+            helper.assertValueEqual(plain.reserveUnits(), 19, "plain: the 1-unit baseline");
+            helper.assertValueEqual(efficient.reserveUnits(), 16, "Efficiency III: 1 + 3 units");
+        });
+    }
+
+    @GameTest(maxTicks = 100)
+    public void fuelEfficiencyCutsTheEfficiencySurchargeButNotTheBaseline(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPlacerBlockEntity machine = placeMachine(helper, Direction.NORTH);
+        machine.setItem(FIRST_BLOCK, new ItemStack(Items.STONE, 3));
+        ItemStack efficient = enchanted(level, armOf(GrindingTier.NETHERITE), Enchantments.EFFICIENCY, 3);
+        arm(machine, enchanted(level, efficient, fuelEfficiency(), 2));
+        helper.succeedWhen(() -> {
+            helper.assertBlockPresent(Blocks.STONE, TARGET);
+            helper.assertValueEqual(machine.reserveUnits(), 17, "1 + ceil(3 x 0.5) = 3 units");
+        });
+    }
+
     @GameTest
     public void everyArmTierAcceptsTheListedEnchantments(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        List<ResourceKey<Enchantment>> listed = List.of(Enchantments.UNBREAKING, Enchantments.MENDING, fuelEfficiency());
+        List<ResourceKey<Enchantment>> listed = List.of(Enchantments.EFFICIENCY, Enchantments.UNBREAKING, Enchantments.MENDING, fuelEfficiency());
         for (GrindingTier tier : GrindingTier.values()) {
             for (ResourceKey<Enchantment> key : listed) {
                 Holder<Enchantment> holder = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key);
@@ -301,6 +336,7 @@ public class BlockPlacerGameTest {
         helper.assertValueEqual(Tunings.current().getInt(BlockPlacerTuning.TICKS_AT_SPEED_ONE, -1), 40, "ticks_at_speed_one");
         helper.assertValueEqual(Tunings.current().getDouble(BlockPlacerTuning.TIME_MULTIPLIER, -1), 1.0, "time_multiplier");
         helper.assertValueEqual(Tunings.current().getInt(BlockPlacerTuning.FUEL_COST, -1), 1, "fuel_cost");
+        helper.assertValueEqual(Tunings.current().getInt(BlockPlacerTuning.FUEL_SURCHARGE_PER_EFFICIENCY, -1), 1, "fuel_surcharge_per_efficiency_level");
         helper.succeed();
     }
 
