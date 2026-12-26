@@ -6,8 +6,8 @@ Build-ready scope per feature. Vocabulary in `GLOSSARY.md`; rules in `docs/chart
 
 - Registration loop: `ContentCatalog` (items, potions) declared in `content`, registered by `fabric/ContentRegistrar`.
 - Loot injection: Machines' convention under Brewing's own namespace, `plausiblyvanilla_brewing:inject/<ns>/<path>`. Same limit: inject tables are indexed from loaded mods at startup, so those in world datapacks are not picked up.
-- Copied from Machines (ADR 0002): `ModInfo`, `IdPath`, `Declaration`, `ContentRegistrar`, `Guard`, `InjectPath`, `LootInjection`. A fix to one copy goes to every mod that has it; deliberate differences carry a comment.
-- Hooks: `LootTableEvents.MODIFY` (`fabric-loot-api-v3`; appends the inject pool, runs through `Guard`). Mixins: none.
+- Copied from Machines (ADR 0002): `ModInfo`, `IdPath`, `Declaration`, `ContentRegistrar`, `Guard`, `InjectPath`, `LootInjection`, `TabPlacement`, `CreativeTabRegistrar`. A fix to one copy goes to every mod that has it; deliberate differences carry a comment.
+- Hooks: `LootTableEvents.MODIFY` (`fabric-loot-api-v3`; appends the inject pool, runs through `Guard`), and one under "Creative menu". Mixins: none.
 - Fabric API modules without a hook: `fabric-resource-loader-v1` (loads the mod's assets and data), `fabric-registry-sync-v0` (lets items and potions register on the client).
 - Code over data: loot-injection loop (data cannot express it).
 
@@ -22,6 +22,14 @@ Build-ready scope per feature. Vocabulary in `GLOSSARY.md`; rules in `docs/chart
 - Advancement: `silverfish_scale` (`inventory_changed` on the scale), child of `minecraft:nether/brew_potion`. No own tab, no other Brewing advancement.
 - Placeholder scale art: `docs/assets/placeholders.md`.
 - Game tests: `SilverfishScaleGameTest` (drop on player kill only, Looting scaling shown with a level that pushes the chance past 100%, every brew path through the real brewing recipes, translated names), `AdvancementGameTest` (parent, only advancement, trigger).
+
+## Creative menu
+
+- Scope: Silverfish Scale in Ingredients after Phantom Membrane. Potions and tipped arrows are already listed: vanilla fills them from the potion registry.
+- Code: `content/CreativePlacements` declares the rows (`TabPlacement`: tab, anchor, stacks); `fabric/CreativeTabRegistrar` loops over them.
+- Hook: `CreativeModeTabEvents.modifyOutputEvent` (`fabric-creative-tab-api-v1`; inserts after the anchor, runs through `Guard`). Reason: vanilla builds its tabs in code, and the event avoids a mixin of ours.
+- Code over data: the placement rows (vanilla has no data-driven tabs).
+- Game tests: `CreativeTabGameTest` (every item in a tab and in search, the Scale right after its anchor).
 
 ## Recipe loops
 

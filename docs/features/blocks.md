@@ -5,8 +5,8 @@ Built behavior per feature. Vocabulary in `GLOSSARY.md`; rules in `docs/charter.
 ## Foundation
 
 - Registration loop: `ContentCatalog` (blocks, items) declared in `content`, registered by `fabric/ContentRegistrar`.
-- Copied from siblings (ADR 0002): `ModInfo`, `IdPath`, `Declaration`, `ContentRegistrar`, `Guard`. A fix to one copy goes to every mod that has it; deliberate differences carry a comment.
-- Hooks: one, client only, see "Glass". Mixins: one, see "Quartz door and trapdoor".
+- Copied from siblings (ADR 0002): `ModInfo`, `IdPath`, `Declaration`, `ContentRegistrar`, `Guard`, `TabPlacement`, `CreativeTabRegistrar`. A fix to one copy goes to every mod that has it; deliberate differences carry a comment.
+- Hooks: two, see "Creative menu" and, client only, "Glass". Mixins: one, see "Quartz door and trapdoor".
 - Fabric API modules without a hook: `fabric-resource-loader-v1` (loads the mod's assets and data), `fabric-registry-sync-v0` (lets blocks and items register on the client).
 
 ## Quartz door and trapdoor
@@ -44,6 +44,14 @@ Built behavior per feature. Vocabulary in `GLOSSARY.md`; rules in `docs/charter.
 - Progression: recipe-book unlock on the direct ingredient, no toast, no advancement tab.
 - Placeholder art: `docs/assets/placeholders.md`, drawn by `blocks/scripts/PlaceholderGlassTextures.java`. Colors are texture files, no tints.
 - Game tests: `GlassDataGameTest` (table, recipes, unlocks, drops, tags), `GlassParityGameTest` (light, properties and beam color of every state against vanilla glass), `GlassInWorldGameTest` (hidden faces, spawning with stone as control, one real beacon beam per block). Water overlay has no automated test.
+
+## Creative menu
+
+- Scope: door and trapdoor in Building Blocks after Smooth Quartz Slab; all 102 glass blocks in Colored Blocks after Pink Stained Glass Pane, by shape (stairs, slab, bricks, brick stairs, brick slab, chiseled), then vanilla menu color order, plain first. Creative search follows.
+- Code: `content/CreativePlacements` declares the rows (`TabPlacement`: tab, anchor, stacks); `fabric/CreativeTabRegistrar` loops over them.
+- Hook: `CreativeModeTabEvents.modifyOutputEvent` (`fabric-creative-tab-api-v1`; inserts after the anchor, runs through `Guard`). Reason: vanilla builds its tabs in code, and the event avoids a mixin of ours.
+- Code over data: the placement rows (vanilla has no data-driven tabs).
+- Game tests: `CreativeTabGameTest` (every item in a tab and in search, each row right after its anchor, in order).
 
 ## Recipe loops
 

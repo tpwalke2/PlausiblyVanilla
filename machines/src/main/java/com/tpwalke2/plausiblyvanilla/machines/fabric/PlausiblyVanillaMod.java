@@ -10,6 +10,7 @@ public final class PlausiblyVanillaMod implements ModInitializer {
         ContentRegistrar.registerAll();
         TuningReloadListener.register();
         LootInjection.register();
+        CreativeTabRegistrar.register();
         ModInfo.logger().info("Loaded {}", ModInfo.MOD_ID);
     }
 }

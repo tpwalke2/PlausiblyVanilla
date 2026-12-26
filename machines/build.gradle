@@ -10,4 +10,6 @@ dependencies {
     implementation fabricApi.module("fabric-loot-api-v3", project.fabric_api_version)
     // registry-sync: lets a mod register blocks on the client (vanilla has frozen block intrusive holders by then).
     implementation fabricApi.module("fabric-registry-sync-v0", project.fabric_api_version)
+    // creative-tab-api: puts the mod's items in vanilla creative tabs; vanilla has no data-driven tabs.
+    implementation fabricApi.module("fabric-creative-tab-api-v1", project.fabric_api_version)
 }

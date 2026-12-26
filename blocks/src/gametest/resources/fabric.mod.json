@@ -13,6 +13,7 @@
       "com.tpwalke2.plausiblyvanilla.blocks.gametest.GlassDataGameTest",
       "com.tpwalke2.plausiblyvanilla.blocks.gametest.GlassParityGameTest",
       "com.tpwalke2.plausiblyvanilla.blocks.gametest.GlassInWorldGameTest",
+      "com.tpwalke2.plausiblyvanilla.blocks.gametest.CreativeTabGameTest",
       "com.tpwalke2.plausiblyvanilla.blocks.gametest.ShippedDataGameTest"
     ]
   },

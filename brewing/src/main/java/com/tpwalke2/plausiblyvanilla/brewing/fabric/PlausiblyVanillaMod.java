@@ -9,6 +9,7 @@ public final class PlausiblyVanillaMod implements ModInitializer {
     public void onInitialize() {
         ContentRegistrar.registerAll();
         LootInjection.register();
+        CreativeTabRegistrar.register();
         ModInfo.logger().info("Loaded {}", ModInfo.MOD_ID);
     }
 }

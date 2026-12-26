@@ -5,11 +5,15 @@ import com.tpwalke2.plausiblyvanilla.machines.core.ModInfo;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
@@ -22,8 +26,9 @@ import net.minecraft.world.item.component.CustomModelData;
 /**
  * The Spawner Heart: the Mob Farm's tool item, one item carrying a mob type, enchantable, no durability.
  * The mob type is the spawner's own {@code SpawnData} and {@code SpawnPotentials} NBT, copied into the
- * Heart's {@code custom_data} by the mod-owned loot table (datapack only). The one piece of code is the
- * icon: the Breaker stamps the mob id into {@code custom_model_data} so the item model can tint per mob type.
+ * Heart's {@code custom_data} by the mod-owned loot table (datapack only). Code adds the icon (the Breaker stamps
+ * the mob id into {@code custom_model_data} so the item model can tint per mob type), the tooltip line and the
+ * creative menu's one Heart per mob.
  */
 public final class SpawnerHeart {
     public static final String PATH = "spawner_heart";
@@ -38,7 +43,7 @@ public final class SpawnerHeart {
     private static final int ENCHANTABILITY = 15;
     private static final String ALLOWED_MOBS_TAG = "spawner_heart_mobs";
 
-    public static final Declaration<Item> ITEM = new Declaration<>(PATH, id -> new Item(new Item.Properties()
+    public static final Declaration<Item> ITEM = new Declaration<>(PATH, id -> new SpawnerHeartItem(new Item.Properties()
             .setId(ResourceKey.create(Registries.ITEM, id))
             .stacksTo(1)
             .enchantable(ENCHANTABILITY)));
@@ -59,7 +64,7 @@ public final class SpawnerHeart {
      * Empty for a Heart with neither, or for a malformed one; never throws.
      */
     public static Optional<String> mobId(ItemStack heart) {
-        return mobId(heart.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag());
+        return mobId(customData(heart));
     }
 
     /** Same as {@link #mobId(ItemStack)}, for a spawner's saved block entity tag or a Heart's {@code custom_data}. */
@@ -106,6 +111,43 @@ public final class SpawnerHeart {
                 new CustomModelData(List.of(), List.of(), List.of(id), List.of())));
     }
 
+    /**
+     * The tooltip line naming the one registered mob a Heart carries; empty when it names none, several or an
+     * unknown one. Never throws.
+     */
+    public static Optional<Component> mobTooltipLine(ItemStack heart) {
+        return soleMobId(customData(heart))
+                .map(Identifier::tryParse)
+                .flatMap(BuiltInRegistries.ENTITY_TYPE::getOptional)
+                .map(type -> Component.translatable(type.getDescriptionId()).withStyle(ChatFormatting.GRAY));
+    }
+
+    /**
+     * The Hearts the creative menu lists: one per mob in {@link #allowedMobsTag()}, in tag order, datapack
+     * additions included. No plain Heart: it would name no mob and run nothing.
+     */
+    public static List<ItemStack> creativeStacks(HolderLookup.Provider holders) {
+        return holders.lookupOrThrow(Registries.ENTITY_TYPE).get(allowedMobsTag()).stream()
+                .flatMap(HolderSet::stream)
+                .flatMap(mob -> mob.unwrapKey().stream())
+                .map(key -> withMob(key.identifier().toString()))
+                .toList();
+    }
+
+    /** A Heart as a spawner of {@code mobId} drops it: its {@code SpawnData} and the icon stamp. */
+    private static ItemStack withMob(String mobId) {
+        CompoundTag entity = new CompoundTag();
+        entity.putString(ID_KEY, mobId);
+        CompoundTag spawnData = new CompoundTag();
+        spawnData.put(ENTITY_KEY, entity);
+        CompoundTag data = new CompoundTag();
+        data.put(SPAWN_DATA_KEY, spawnData);
+        ItemStack heart = new ItemStack(BuiltInRegistries.ITEM.getValue(id()));
+        heart.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
+        stampIcon(heart);
+        return heart;
+    }
+
     /** Entity-type tag of the mobs a Spawner Heart may exist for: those vanilla spawners naturally hold. Datapacks extend it. */
     public static TagKey<EntityType<?>> allowedMobsTag() {
         return TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, ALLOWED_MOBS_TAG));
@@ -115,6 +157,10 @@ public final class SpawnerHeart {
     public static boolean isAllowedMob(String mobId) {
         Identifier id = Identifier.tryParse(mobId);
         return id != null && BuiltInRegistries.ENTITY_TYPE.get(id).map(type -> type.is(allowedMobsTag())).orElse(false);
+    }
+
+    private static CompoundTag customData(ItemStack heart) {
+        return heart.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
     }
 
     private static Optional<String> entityId(CompoundTag spawnData) {

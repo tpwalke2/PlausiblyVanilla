@@ -22,6 +22,8 @@ dependencies {
     implementation fabricApi.module("fabric-registry-sync-v0", project.fabric_api_version)
     // rendering-fluids: water overlay on glass slabs and stairs.
     implementation fabricApi.module("fabric-rendering-fluids-v1", project.fabric_api_version)
+    // creative-tab-api: puts the mod's items in vanilla creative tabs; vanilla has no data-driven tabs.
+    implementation fabricApi.module("fabric-creative-tab-api-v1", project.fabric_api_version)
 
     // Generator only: never reaches the shipped jar.
     datagenImplementation fabricApi.module("fabric-data-generation-api-v1", project.fabric_api_version)

@@ -19,7 +19,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
@@ -52,6 +54,8 @@ public class SpawnerHeartGameTest {
             helper.assertTrue(data.contains(SpawnerHeart.SPAWN_DATA_KEY) && data.contains(SpawnerHeart.SPAWN_POTENTIALS_KEY),
                     "custom_data carries SpawnData and SpawnPotentials");
             helper.assertTrue(heart.has(DataComponents.CUSTOM_MODEL_DATA), "icon stamped");
+            helper.assertTrue(heart.getTooltipLines(Item.TooltipContext.of(helper.getLevel()), null, TooltipFlag.NORMAL).stream()
+                    .anyMatch(line -> line.getString().equals(EntityTypes.ZOMBIE.getDescription().getString())), "tooltip names the mob");
             helper.assertValueEqual(machine.reserveUnits(), 0, "fixed 20 units spent");
         });
     }
