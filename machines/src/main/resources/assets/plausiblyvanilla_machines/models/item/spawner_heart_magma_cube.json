@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "plausiblyvanilla_machines:item/spawner_heart",
+    "layer1": "plausiblyvanilla_machines:item/spawner_heart_magma_cube"
+  }
+}

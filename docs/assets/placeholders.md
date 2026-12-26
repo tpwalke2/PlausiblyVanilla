@@ -44,6 +44,13 @@ Every placeholder texture shipped, with its source, one section per mod. Rules: 
 | `assets/plausiblyvanilla_machines/textures/item/placer_arm_diamond.png` | copy of `breaker_head_diamond.png`; needs its own arm art | ticket 12 |
 | `assets/plausiblyvanilla_machines/textures/item/placer_arm_netherite.png` | copy of `breaker_head_netherite.png`; needs its own arm art | ticket 12 |
 | `assets/plausiblyvanilla_machines/textures/item/spawner_heart.png` | copy of `breaker_head_diamond.png`; needs its own heart art (the item model tints it per mob type) | ticket 13 |
+| `assets/plausiblyvanilla_machines/textures/item/spawner_heart_zombie.png` | crop of vanilla `entity/zombie/zombie` face, eyes and nose | family ticket 12 |
+| `assets/plausiblyvanilla_machines/textures/item/spawner_heart_skeleton.png` | crop of vanilla `entity/skeleton/skeleton` face, eyes and mouth, eye row doubled | family ticket 12 |
+| `assets/plausiblyvanilla_machines/textures/item/spawner_heart_spider.png` | crop of vanilla `entity/spider/spider` eyes | family ticket 12 |
+| `assets/plausiblyvanilla_machines/textures/item/spawner_heart_cave_spider.png` | crop of vanilla `entity/spider/cave_spider` eyes | family ticket 12 |
+| `assets/plausiblyvanilla_machines/textures/item/spawner_heart_silverfish.png` | crop of vanilla `entity/silverfish/silverfish` head and eyes | family ticket 12 |
+| `assets/plausiblyvanilla_machines/textures/item/spawner_heart_blaze.png` | crop of vanilla `entity/blaze/blaze` eyes | family ticket 12 |
+| `assets/plausiblyvanilla_machines/textures/item/spawner_heart_magma_cube.png` | crop of vanilla `entity/slime/magmacube` eyes | family ticket 12 |
 | `assets/plausiblyvanilla_machines/textures/block/block_placer_front.png` | copy of `block_breaker_front.png`; needs its own art | ticket 12 |
 | `assets/plausiblyvanilla_machines/textures/block/block_placer_front_on.png` | copy of `block_breaker_front_on.png`; needs its own art | ticket 12 |
 | `assets/plausiblyvanilla_machines/textures/block/block_placer_side.png` | copy of `block_breaker_side.png`; needs its own art | ticket 12 |
