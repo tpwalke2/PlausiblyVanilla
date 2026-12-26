@@ -66,6 +66,11 @@ Match: eligible for that mod, not scheduled. No match: parked in `docs/future-id
 - MUST NOT create an advancement tab; advancements hang off vanilla tabs.
 - MUST NOT ship a guidebook. Tooltips stay minimal (vanilla-style lore only).
 
+### Creative menu
+- MUST NOT create a creative tab; items go into vanilla tabs, next to their closest vanilla relative.
+- Every item a mod registers MUST be in at least one tab. An item that works only with data on it MUST be listed in working forms only (e.g. one Spawner Heart per mob, no plain one).
+- Position MUST be set against vanilla items or the mod's own, never a sibling's. Reason: mods stay standalone.
+
 ### Configurability
 - Blocks, items and mechanics MUST keep modpack configurability in mind.
 - SHOULD be data-driven (datapack recipes, loot tables, tags) over hardcoded values.

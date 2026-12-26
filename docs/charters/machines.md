@@ -36,6 +36,6 @@ Seed gaps: ore doubling, item processing, autocrafting, mob farming. Gaps are a 
 - Machines MUST share the furnace-derived base (sides, top) plus one common Blaze Power accent, and differ by front-face icon showing the function.
 - Machines MUST have lit/unlit blockstate variants (furnace-style). Animated `.mcmeta` textures MAY be used, never required.
 - Tool items MUST use one head shape per tool with per-tier recolor from the vanilla tier palettes.
-- Spawner Heart SHOULD tint one base texture per mob type via a data-driven item-model selector, with fallback to the base icon for unknown or modded mobs.
+- Spawner Heart SHOULD tint one base texture per mob type and show a small mark of the mob on top, via a data-driven item-model selector, with fallback to the plain base icon for unknown or modded mobs.
 - Machine GUIs MUST show fuel with the brewing-stand gauge look.
 - Mod icon: signature texture is the Blaze Power Core.
