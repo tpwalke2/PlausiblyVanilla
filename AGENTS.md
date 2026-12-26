@@ -20,7 +20,7 @@ Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
 - Shared build logic in root `build.gradle`; only per-mod differences in `<mod>/build.gradle`. Minecraft, loader and Fabric API versions in root `gradle.properties`; mod's id, name, `mod_version` and `modrinth_project_id` in `<mod>/gradle.properties`.
 - `blocks/`: `src/datagen` writes glass JSON (from `GlassTable`) and the language file (from `ContentCatalog`, so every block) into `src/main/generated`. Never edit that folder; change table, catalog or generator, then run `:blocks:runDatagen`. Stale output fails the build.
 - No `common` module: shipped code used by two mods is copied. A fix to one copy goes to every copy in same PR (`docs/architecture-charter.md`).
-- New mod: include in `settings.gradle`, add to `mods` in root `build.gradle` and to `mod` options in `.github/workflows/publish.yml`, add `<mod>/gradle.properties` and `<mod>/CHANGELOG.md`, then add thin test classes extending `ModChecks`, using `LayerRules`, calling `LoadCheck` (see `machines/src/test`, `ShippedDataGameTest`).
+- New mod: include in `settings.gradle`, add to `mods` in root `build.gradle` and to `mod` options in `.github/workflows/publish.yml`, add `<mod>/gradle.properties` and `<mod>/CHANGELOG.md`, then add thin test classes extending `ModChecks`, using `LayerRules`, calling `LoadCheck` and `CreativeTabs.unlisted` (see `machines/src/test`, `ShippedDataGameTest`, `CreativeTabGameTest`).
 - New game-test class: list in `src/gametest/resources/fabric.mod.json`, or build fails.
 - Player-visible change: add line under "Unreleased" in `<mod>/CHANGELOG.md`.
 

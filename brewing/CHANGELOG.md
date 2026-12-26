@@ -10,4 +10,5 @@ First version.
 - Potion of Haste, brewed from an Awkward Potion and a Silverfish Scale. Redstone extends it, Glowstone Dust makes it Haste II.
 - Potion of Mining Fatigue, brewed from a Potion of Haste and a Fermented Spider Eye. Redstone extends it.
 - Splash and lingering forms of both.
+- The Silverfish Scale is in the creative menu and its search.
 - Recipes and the drop are datapack files.

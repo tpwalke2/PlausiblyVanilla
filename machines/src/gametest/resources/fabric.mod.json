@@ -17,6 +17,8 @@
       "com.tpwalke2.plausiblyvanilla.machines.gametest.ItemPressGameTest",
       "com.tpwalke2.plausiblyvanilla.machines.gametest.BlockBreakerGameTest",
       "com.tpwalke2.plausiblyvanilla.machines.gametest.SpawnerHeartGameTest",
+      "com.tpwalke2.plausiblyvanilla.machines.gametest.SpawnerHeartTooltipGameTest",
+      "com.tpwalke2.plausiblyvanilla.machines.gametest.CreativeTabGameTest",
       "com.tpwalke2.plausiblyvanilla.machines.gametest.BlockPlacerGameTest",
       "com.tpwalke2.plausiblyvanilla.machines.gametest.MobFarmGameTest",
       "com.tpwalke2.plausiblyvanilla.machines.gametest.ItemPressRecipeFillGameTest",

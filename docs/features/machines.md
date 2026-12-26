@@ -109,6 +109,15 @@ All datapack JSON, vanilla criteria only, no new root tab (hang off vanilla tabs
 - Custom criterion only as a named exception (none planned). Detail: `docs/wayfinder/tickets/16-advancement-tree.md`.
 - Built (ticket 16): 12 advancements under `data/plausiblyvanilla_machines/advancement/`, all `inventory_changed`, no code. Chain: `blaze_power` (parent `minecraft:nether/obtain_blaze_rod`, blaze rod, unlocks Core recipe) > `blaze_power_core` (unlocks the 5 Machine recipes) > one per Machine (unlocks its 6 tool recipes; Mob Farm has none) with `*_upgrade` children for Grinder, Breaker, Placer (any tier-stone-or-better tool tag); `fuel_efficiency` (book or enchanted item), `spawner_heart` (hidden, goal frame, child of `block_breaker`; completes on obtaining a Heart, which only a Breaker destroying a spawner yields). Tree is 12 not ~10: Blaze Power entry and Core are separate so the rod hint and the Machine unlock each have a trigger. Game tests: `AdvancementTreeGameTest` (load check, parents, hidden flag, reward recipes exist, unlock chain, hidden trigger).
 
+## Creative menu
+
+- Scope: the five Machines in Functional Blocks after Blast Furnace and again in Redstone Blocks after Furnace; the 24 tool items in Tools & Utilities after Netherite Hoe, by machine, then vanilla menu tier order (iron before gold); Blaze Power Core in Ingredients after Heavy Core; one Spawner Heart per mob of `#plausiblyvanilla_machines:spawner_heart_mobs`, in tag order, in Spawn Eggs after Creaking Heart, no plain one. Creative search follows. Fuel Efficiency books are already listed by vanilla.
+- Code: `content/CreativePlacements` declares the rows (`TabPlacement`: tab, anchor, stacks); `fabric/CreativeTabRegistrar` loops over them (both copied to the siblings, ADR 0002). `SpawnerHeart.creativeStacks` builds each Heart as a dropped one is (`SpawnData`, icon stamp).
+- Tooltip: `SpawnerHeartItem` adds one gray line with the mob's vanilla name to any Heart naming one registered mob; none for a Heart naming none, several or an unknown one. Creative search reads it.
+- Hook: `CreativeModeTabEvents.modifyOutputEvent` (`fabric-creative-tab-api-v1`; inserts after the anchor, runs through `Guard`). Reason: vanilla builds its tabs in code, and the event avoids a mixin of ours. Mixins: none.
+- Code over data: the placement rows (vanilla has no data-driven tabs), the tooltip line (it depends on each stack's `custom_data`, which no data file can turn into a line).
+- Game tests: `CreativeTabGameTest`, `SpawnerHeartTooltipGameTest`, and in `MobFarmGameTest` a listed Heart runs a farm.
+
 ## Testing per feature
 
 JUnit 5 for `core` logic. Server game test: one happy path per machine, one per non-trivial rule. Client game tests not required.

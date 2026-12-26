@@ -10,6 +10,7 @@ import com.tpwalke2.plausiblyvanilla.machines.content.machine.MachineBlock;
 import com.tpwalke2.plausiblyvanilla.machines.core.farm.MobFarmTuning;
 import com.tpwalke2.plausiblyvanilla.machines.gametest.fixture.FarmSession;
 import java.util.List;
+import java.util.Optional;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,6 +26,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
@@ -86,6 +88,18 @@ public class MobFarmGameTest {
             helper.assertFalse(zombies.isEmpty(), "a zombie spawned");
             helper.assertTrue(zombies.stream().noneMatch(Zombie::isPersistenceRequired), "spawned zombies may despawn");
         });
+    }
+
+    @GameTest(environment = FarmSession.ENVIRONMENT, maxTicks = 300)
+    public void aHeartFromTheCreativeMenuRunsTheFarm(GameTestHelper helper) {
+        FarmSession.begin(helper, PLAYER_NEAR);
+        // The skeleton Heart as the creative menu lists it.
+        CreativeModeTabs.tryRebuildTabContents(helper.getLevel().enabledFeatures(), false, helper.getLevel().registryAccess());
+        ItemStack listed = CreativeModeTabs.searchTab().getDisplayItems().stream()
+                .filter(stack -> SpawnerHeart.mobId(stack).equals(Optional.of("minecraft:skeleton")))
+                .findFirst().orElseThrow().copy();
+        placeFarm(helper, listed);
+        helper.succeedWhen(() -> helper.assertEntityPresent(EntityTypes.SKELETON, FARM, SEARCH_RADIUS));
     }
 
     // ---- fuel and Efficiency ---------------------------------------------------------------------------

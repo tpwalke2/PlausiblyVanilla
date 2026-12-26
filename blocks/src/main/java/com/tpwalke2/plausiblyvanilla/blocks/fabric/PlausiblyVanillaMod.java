@@ -8,6 +8,7 @@ public final class PlausiblyVanillaMod implements ModInitializer {
     @Override
     public void onInitialize() {
         ContentRegistrar.registerAll();
+        CreativeTabRegistrar.register();
         ModInfo.logger().info("Loaded {}", ModInfo.MOD_ID);
     }
 }

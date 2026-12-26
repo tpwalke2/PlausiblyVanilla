@@ -9,6 +9,7 @@
       "com.tpwalke2.plausiblyvanilla.brewing.gametest.SmokeGameTest",
       "com.tpwalke2.plausiblyvanilla.brewing.gametest.SilverfishScaleGameTest",
       "com.tpwalke2.plausiblyvanilla.brewing.gametest.AdvancementGameTest",
+      "com.tpwalke2.plausiblyvanilla.brewing.gametest.CreativeTabGameTest",
       "com.tpwalke2.plausiblyvanilla.brewing.gametest.ShippedDataGameTest"
     ]
   },
